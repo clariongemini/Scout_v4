@@ -1,9 +1,10 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+const nextConfig = {
   output: "standalone",
+  serverExternalPackages: ["playwright"],
   experimental: {
-    serverComponentsExternalPackages: ["playwright"],
+    outputFileTracingIncludes: {
+      "/*": ["./.scraped/**/*"],
+    },
   },
 };
 
