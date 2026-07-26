@@ -1,0 +1,93 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Davinson Sánchez",
+        "firstName": "Davinson",
+        "lastName": "Sanchez",
+        "slug": "davinson-sanchez",
+        "shortName": "D. Sánchez",
+        "position": "D",
+        "jerseyNumber": "6",
+        "userCount": 14580,
+        "gender": "M",
+        "sofascoreId": "DAVINSON",
+        "id": 566102,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "دافينسون سانشيز",
+            "bn": "ডেভিনসন সানচেজ",
+            "hi": "डेविंसन सांचेज़",
+            "ru": "Давинсон Санчес"
+          },
+          "shortNameTranslation": {
+            "ar": "د. سانشيز",
+            "bn": "ডি. সানচেজ",
+            "hi": "डी. सांचेज़",
+            "ru": "Д. Санчес"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "miss",
+      "situation": "corner",
+      "playerCoordinates": {
+        "x": 8.2,
+        "y": 47.7,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "right",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 34.6,
+        "z": 9.7
+      },
+      "xg": 0.07740730047226,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Bilal Bayazit",
+        "firstName": "Bilal",
+        "lastName": "Bayazit",
+        "slug": "bilal-bayazit",
+        "shortName": "B. Bayazit",
+        "position": "G",
+        "userCount": 252,
+        "gender": "M",
+        "sofascoreId": "tury25",
+        "id": 825850,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "بلال بايازيت",
+            "ru": "Билал Байазит"
+          },
+          "shortNameTranslation": {
+            "ar": "ب. بايازيت",
+            "ru": "Б. Байазит"
+          }
+        }
+      },
+      "id": 6626392,
+      "time": 41,
+      "timeSeconds": 2457,
+      "draw": {
+        "start": {
+          "x": 47.7,
+          "y": 8.2
+        },
+        "end": {
+          "x": 65.4,
+          "y": 0
+        },
+        "goal": {
+          "x": 65.4,
+          "y": 90.3
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 5,
+      "reversedPeriodTimeSeconds": 243,
+      "periodTimeSeconds": 2457
+    }
+  ]
+}

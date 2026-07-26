@@ -1,0 +1,41 @@
+{
+  "statistics": [
+    {
+      "team": {
+        "name": "Italy",
+        "slug": "italy",
+        "shortName": "Italy",
+        "gender": "M",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "userCount": 809594,
+        "nameCode": "ITA",
+        "ranking": 15,
+        "disabled": false,
+        "national": true,
+        "type": 0,
+        "id": 4707,
+        "teamColors": {
+          "primary": "#0066ff",
+          "secondary": "#ffffff",
+          "text": "#ffffff"
+        },
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيطاليا",
+            "bn": "ইতালি",
+            "hi": "इटली",
+            "ru": "Италия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "appearances": 83,
+      "goals": 0,
+      "debutTimestamp": 1472688000
+    }
+  ]
+}

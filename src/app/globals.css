@@ -12,15 +12,39 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: #F8F9FA;
+  color: #141C3A;
+  font-family: var(--font-inter), 'SF Pro', Arial, Helvetica, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .report {
+    padding: 0 !important;
+    background: white !important;
+  }
+  .page {
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+    margin: 0 auto;
+  }
+  .watermark {
+    opacity: 0.03 !important;
+  }
+  @page {
+    size: A4;
+    margin: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media screen {
+  .report {
+    background: #F8F9FA;
+  }
 }

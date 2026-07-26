@@ -1,0 +1,86 @@
+# =============================================================================
+# FSRS v8.1 — Docker Compose (Next.js + Playwright + Supabase local)
+# =============================================================================
+
+services:
+  # ── Database ────────────────────────────────────────────────────────────────
+  supabase-db:
+    image: supabase/postgres:15.8.1.049
+    container_name: fsrs-supabase-db
+    ports:
+      - "54322:5432"
+    environment:
+      POSTGRES_DB: supabase
+      POSTGRES_USER: supabase
+      POSTGRES_PASSWORD: supabase
+    volumes:
+      - supabase-db-data:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d/migrations:ro
+      - ./scripts/seed.sql:/docker-entrypoint-initdb.d/999-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supabase"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Application ─────────────────────────────────────────────────────────────
+  app:
+    build: .
+    container_name: fsrs-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SUPABASE_URL: http://kong:8000
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGV2IiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAwCiAgfQ.dQ_d1MkYIUoMCljGc5BxQ0Fpk8R4wUB6I7NLn0bs5MI
+      SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZXYiLAogICAgImlhdCI6IDE2NDE3NjkyMDAsCiAgICAiZXhwIjogMTc5OTUzNTYwMDAKICB9.dQ_d1MkYIUoMCljGc5BxQ0Fpk8R4wUB6I7NLn0bs5MI
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      kong:
+        condition: service_started
+
+  # ── Supabase Stack ──────────────────────────────────────────────────────────
+  kong:
+    image: kong:2.8.1
+    container_name: fsrs-kong
+    ports:
+      - "54321:8000"
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /etc/kong/kong.yml
+      KONG_DNS_ORDER: LAST
+      KONG_PLUGINS: request-transformer,cors,key-auth,rate-limiting
+    volumes:
+      - ./supabase/kong.yml:/etc/kong/kong.yml:ro
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  auth:
+    image: supabase/gotrue:v2.164.1
+    container_name: fsrs-auth
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase:supabase@supabase-db:5432/supabase
+      GOTRUE_SITE_URL: http://localhost:3000
+      GOTRUE_JWT_SECRET: ultra-secret-jwt-key-phrase-change-in-production
+
+  rest:
+    image: postgrest/postgrest:v12.2.4
+    container_name: fsrs-rest
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://supabase:supabase@supabase-db:5432/supabase
+      PGRST_DB_SCHEMA: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ultra-secret-jwt-key-phrase-change-in-production
+
+volumes:
+  supabase-db-data:

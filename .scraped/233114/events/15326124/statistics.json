@@ -1,0 +1,110 @@
+{
+  "player": {
+    "name": "Mauro Icardi",
+    "firstName": "Mauro",
+    "lastName": "Icardi",
+    "slug": "mauro-icardi",
+    "shortName": "M. Icardi",
+    "position": "F",
+    "height": 181,
+    "userCount": 41839,
+    "gender": "M",
+    "sofascoreId": "MauroIcardi",
+    "id": 233114,
+    "marketValueCurrency": "EUR",
+    "dateOfBirthTimestamp": 730080000,
+    "proposedMarketValueRaw": {
+      "value": 4200000,
+      "currency": "EUR"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "ماورو إيكاردي",
+        "bn": "মাউরো ইকার্দি",
+        "hi": "माउरो इकार्डी",
+        "ru": "Мауро Икарди"
+      },
+      "shortNameTranslation": {
+        "ar": "م. إيكاردي",
+        "bn": "এম. ইকার্দি",
+        "hi": "एम. इकार्डी",
+        "ru": "М. Икарди"
+      }
+    }
+  },
+  "team": {
+    "name": "Galatasaray",
+    "slug": "galatasaray",
+    "shortName": "Galatasaray",
+    "gender": "M",
+    "sport": {
+      "name": "Football",
+      "slug": "football",
+      "id": 1
+    },
+    "userCount": 1013738,
+    "nameCode": "GAL",
+    "disabled": false,
+    "national": false,
+    "type": 0,
+    "id": 3061,
+    "teamColors": {
+      "primary": "#ff9900",
+      "secondary": "#ff0000",
+      "text": "#ff0000"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "غلطة سراي",
+        "bn": "গালাতাসারায়",
+        "hi": "गैलातसराय",
+        "ru": "Галатасарай"
+      },
+      "shortNameTranslation": {}
+    }
+  },
+  "statistics": {
+    "totalPass": 7,
+    "accuratePass": 4,
+    "goalAssist": 0,
+    "accurateOwnHalfPasses": 2,
+    "totalOwnHalfPasses": 2,
+    "accurateOppositionHalfPasses": 2,
+    "totalOppositionHalfPasses": 5,
+    "aerialLost": 1,
+    "aerialWon": 2,
+    "duelLost": 2,
+    "duelWon": 4,
+    "shotOffTarget": 1,
+    "blockedScoringAttempt": 1,
+    "ballRecovery": 1,
+    "totalTackle": 1,
+    "unsuccessfulTouch": 1,
+    "wasFouled": 1,
+    "fouls": 1,
+    "totalOffside": 1,
+    "minutesPlayed": 90,
+    "touches": 16,
+    "rating": 6.4,
+    "possessionLostCtrl": 4,
+    "totalBallCarriesDistance": 13.67961636889,
+    "ballCarriesCount": 1,
+    "totalProgression": -10.08,
+    "bestBallCarryProgression": -10.08,
+    "ratingVersions": {
+      "original": 6.4,
+      "alternative": 6.8
+    },
+    "totalShots": 2,
+    "shotValueNormalized": -0.44,
+    "passValueNormalized": -0.16,
+    "dribbleValueNormalized": -0.01,
+    "defensiveValueNormalized": 0.13,
+    "statisticsType": {
+      "sportSlug": "football",
+      "statisticsType": "player"
+    }
+  },
+  "position": "F",
+  "extra": null
+}

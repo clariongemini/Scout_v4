@@ -1,0 +1,75 @@
+{
+  "player": {
+    "name": "Mauro Icardi",
+    "firstName": "Mauro",
+    "lastName": "Icardi",
+    "slug": "mauro-icardi",
+    "shortName": "M. Icardi",
+    "position": "F",
+    "height": 181,
+    "userCount": 41839,
+    "gender": "M",
+    "sofascoreId": "MauroIcardi",
+    "id": 233114,
+    "marketValueCurrency": "EUR",
+    "dateOfBirthTimestamp": 730080000,
+    "proposedMarketValueRaw": {
+      "value": 4200000,
+      "currency": "EUR"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "ماورو إيكاردي",
+        "bn": "মাউরো ইকার্দি",
+        "hi": "माउरो इकार्डी",
+        "ru": "Мауро Икарди"
+      },
+      "shortNameTranslation": {
+        "ar": "م. إيكاردي",
+        "bn": "এম. ইকার্দি",
+        "hi": "एम. इकार्डी",
+        "ru": "М. Икарди"
+      }
+    }
+  },
+  "team": {
+    "name": "Galatasaray",
+    "slug": "galatasaray",
+    "shortName": "Galatasaray",
+    "gender": "M",
+    "sport": {
+      "name": "Football",
+      "slug": "football",
+      "id": 1
+    },
+    "userCount": 1013738,
+    "nameCode": "GAL",
+    "disabled": false,
+    "national": false,
+    "type": 0,
+    "id": 3061,
+    "teamColors": {
+      "primary": "#ff9900",
+      "secondary": "#ff0000",
+      "text": "#ff0000"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "غلطة سراي",
+        "bn": "গালাতাসারায়",
+        "hi": "गैलातसराय",
+        "ru": "Галатасарай"
+      },
+      "shortNameTranslation": {}
+    }
+  },
+  "statistics": {
+    "totalShots": 0,
+    "statisticsType": {
+      "sportSlug": "football",
+      "statisticsType": "player"
+    }
+  },
+  "position": "F",
+  "extra": null
+}

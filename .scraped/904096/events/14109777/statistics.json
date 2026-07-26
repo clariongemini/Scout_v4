@@ -1,0 +1,124 @@
+{
+  "player": {
+    "name": "Barış Alper Yılmaz",
+    "firstName": "Baris",
+    "lastName": "Yilmaz",
+    "slug": "baris-alper-yilmaz",
+    "shortName": "B. A. Yılmaz",
+    "position": "M",
+    "jerseyNumber": "53",
+    "height": 186,
+    "userCount": 16408,
+    "gender": "M",
+    "sofascoreId": "barisalperyilmaz",
+    "id": 904096,
+    "marketValueCurrency": "EUR",
+    "dateOfBirthTimestamp": 959040000,
+    "proposedMarketValueRaw": {
+      "value": 32000000,
+      "currency": "EUR"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "باريس ألبر يلماز",
+        "bn": "বারিস আলপার উইল্মাজ",
+        "hi": "बारिश अलपर यिलमाज़",
+        "ru": "Барыш Алпер Йылмаз"
+      },
+      "shortNameTranslation": {
+        "ar": "ب. أ.يلماز",
+        "bn": "বি. এ. উইল্মাজ",
+        "hi": "बी.ए. यिलमाज़",
+        "ru": "Б. Йылмаз"
+      }
+    }
+  },
+  "team": {
+    "name": "Galatasaray",
+    "slug": "galatasaray",
+    "shortName": "Galatasaray",
+    "gender": "M",
+    "sport": {
+      "name": "Football",
+      "slug": "football",
+      "id": 1
+    },
+    "userCount": 1013738,
+    "nameCode": "GAL",
+    "disabled": false,
+    "national": false,
+    "type": 0,
+    "id": 3061,
+    "teamColors": {
+      "primary": "#ff9900",
+      "secondary": "#ff0000",
+      "text": "#ff0000"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "غلطة سراي",
+        "bn": "গালাতাসারায়",
+        "hi": "गैलातसराय",
+        "ru": "Галатасарай"
+      },
+      "shortNameTranslation": {}
+    }
+  },
+  "statistics": {
+    "totalPass": 36,
+    "accuratePass": 31,
+    "totalLongBalls": 1,
+    "goalAssist": 0,
+    "accurateOwnHalfPasses": 9,
+    "totalOwnHalfPasses": 11,
+    "accurateOppositionHalfPasses": 22,
+    "totalOppositionHalfPasses": 25,
+    "totalCross": 7,
+    "accurateCross": 2,
+    "aerialLost": 2,
+    "aerialWon": 1,
+    "duelLost": 9,
+    "duelWon": 5,
+    "dispossessed": 1,
+    "totalContest": 4,
+    "wonContest": 1,
+    "ballRecovery": 3,
+    "totalTackle": 1,
+    "wonTackle": 1,
+    "unsuccessfulTouch": 1,
+    "wasFouled": 2,
+    "fouls": 3,
+    "minutesPlayed": 90,
+    "touches": 55,
+    "rating": 6.2,
+    "possessionLostCtrl": 15,
+    "expectedAssists": 0.0651202,
+    "topSpeed": 34.8,
+    "kilometersCovered": 10.85,
+    "numberOfSprints": 29,
+    "totalBallCarriesDistance": 145.90881461318,
+    "ballCarriesCount": 16,
+    "totalProgression": 56.385,
+    "bestBallCarryProgression": 27.195,
+    "totalProgressiveBallCarriesDistance": 71.182216963048,
+    "progressiveBallCarriesCount": 3,
+    "keyPass": 2,
+    "ratingVersions": {
+      "original": 6.2,
+      "alternative": 6.7
+    },
+    "totalShots": 0,
+    "passValueNormalized": -0.46,
+    "dribbleValueNormalized": 0.44,
+    "defensiveValueNormalized": -0.06,
+    "metersCoveredRunningKm": 1.61,
+    "metersCoveredHighSpeedRunningKm": 0.8,
+    "metersCoveredSprintingKm": 0.41,
+    "statisticsType": {
+      "sportSlug": "football",
+      "statisticsType": "player"
+    }
+  },
+  "position": "M",
+  "extra": null
+}

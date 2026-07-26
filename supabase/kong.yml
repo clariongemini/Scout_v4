@@ -1,0 +1,33 @@
+_format_version: "2.1"
+_transform: true
+
+services:
+  - name: auth
+    url: http://auth:9999
+    routes:
+      - name: auth-all
+        paths:
+          - /auth/v1/
+  - name: rest
+    url: http://rest:3000
+    routes:
+      - name: rest-all
+        paths:
+          - /rest/v1/
+  - name: meta
+    url: http://supabase-db:5432
+    routes:
+      - name: meta-all
+        paths:
+          - /pg/
+  - name: render-api
+    url: http://app:3000
+    routes:
+      - name: render-route
+        paths:
+          - /api/render
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 10
+          policy: local

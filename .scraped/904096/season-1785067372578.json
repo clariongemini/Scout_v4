@@ -1,0 +1,699 @@
+{
+  "uniqueTournaments": [
+    {
+      "name": "FIFA World Cup",
+      "slug": "world-championship",
+      "primaryColorHex": "#d20a11",
+      "secondaryColorHex": "#e8bb57",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "hi": "विश्व",
+            "bn": "বিশ্ব",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 2024128,
+      "gender": "M",
+      "id": 16,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "pt-pt": "Mundial",
+          "ar": "كأس العالم",
+          "bn": "ওয়ার্ল্ড চ্যাম্পিয়নশিপ",
+          "hi": "वर्ल्ड चैंपियनशिप",
+          "hr": "FIFA Svjetsko prvenstvo",
+          "az": "FİFA Dünya Kuboku",
+          "nl": "Wereldkampioenschap",
+          "fr": "Coupe du monde",
+          "de": "Weltmeisterschaft",
+          "el": "Παγκόσμιο Κύπελλο",
+          "hu": "FIFA Világbajnokság",
+          "id": "Piala Dunia FIFA",
+          "it": "Coppa del Mondo FIFA",
+          "ja": "FIFAワールドカップ",
+          "ko": "FIFA 월드컵",
+          "no": "Verdensmesterskapet",
+          "pl": "Mistrzostwa Świata",
+          "pt": "Copa do Mundo FIFA",
+          "ro": "Campionatul Mondial",
+          "es": "Copa Mundial",
+          "es-la": "Copa Mundial",
+          "sv": "Världsmästerskapet",
+          "th": "ฟุตบอลโลก",
+          "tr": "FIFA Dünya Kupası",
+          "vi": "Giải Vô Địch Thế Giới",
+          "ru": "Чемпионат мира",
+          "sr": "Светско првенство"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "International Friendly Games",
+      "slug": "int-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "hi": "विश्व",
+            "bn": "বিশ্ব",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 118842,
+      "gender": "M",
+      "id": 851,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "مباريات ودية دولية",
+          "hi": "इंटरनेशनल फ्रेंडली गेम्स",
+          "bn": "ইন্টারন্যাশনাল ফ্রেন্ডলি গেমস",
+          "ru": "Международные товарищеские игры"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Trendyol Süper Lig",
+      "slug": "trendyol-super-lig",
+      "primaryColorHex": "#e51937",
+      "secondaryColorHex": "#adacac",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 116212,
+      "gender": "M",
+      "id": 52,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "دوري تريندول الممتاز",
+          "bn": "ট্রেন্ডিওল সুপার লিগ",
+          "hi": "ट्रेंडयोल सुपर लिग",
+          "ru": "Суперлига Trendyol"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Türkiye Kupası",
+      "slug": "turkiye-kupasi",
+      "secondaryColorHex": "#ed1d25",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 19072,
+      "gender": "M",
+      "id": 96,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس تركيا",
+          "bn": "তুর্কিয়ে কুপাসি",
+          "hi": "तुर्किये कपासी",
+          "ru": "Кубок Турции"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "World Cup Qual. UEFA",
+      "slug": "world-championship-qual-uefa",
+      "primaryColorHex": "#9a1133",
+      "secondaryColorHex": "#c11541",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 213755,
+      "gender": "M",
+      "id": 11,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "تصفيات كأس العالم للاتحاد الأوروبي لكرة القدم",
+          "bn": "ওয়ার্ল্ড চ্যাম্পিয়নশিপ কোয়াল. উয়েফা",
+          "hi": "वर्ल्ड चैंपियनशिप क्वालीफाइंग यूईएफए",
+          "ru": "Квалификация к Кубку мира УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Champions League",
+      "slug": "uefa-champions-league",
+      "primaryColorHex": "#062b5c",
+      "secondaryColorHex": "#086aab",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 1128265,
+      "gender": "M",
+      "id": 7,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "উয়েফা চ্যাম্পিয়ন্স লীগ",
+          "ar": "دوري أبطال أوروبا",
+          "hi": "यूईएफए चैंपियंस लीग",
+          "hr": "UEFA Liga prvaka",
+          "ru": "Лига чемпионов УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "TFF Süper Kupa",
+      "slug": "tff-super-kupa",
+      "primaryColorHex": "#9bd5e1",
+      "secondaryColorHex": "#019ac4",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 7067,
+      "gender": "M",
+      "id": 505,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس السوبر التابع للاتحاد التركي لكرة القدم",
+          "bn": "টিএফএফ সুপার কুপা",
+          "hi": "टीएफएफ सुपर कपा",
+          "ru": "Суперкубок TFF"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Club Friendly Games",
+      "slug": "club-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "hi": "विश्व",
+            "bn": "বিশ্ব",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 35109,
+      "gender": "M",
+      "id": 853,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "ক্লাব ফ্রেন্ডলি গেমস",
+          "ar": "مباريات ودية للأندية",
+          "hi": "क्लब फ्रेंडली गेम्स",
+          "ru": "Товарищеские игры клубов"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Nations League",
+      "slug": "uefa-nations-league",
+      "primaryColorHex": "#3a4179",
+      "secondaryColorHex": "#e5a422",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 278802,
+      "gender": "M",
+      "id": 10783,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "دوري أمم أوروبا",
+          "bn": "উয়েফা নেশনস লিগ",
+          "hi": "यूईएफए नेशंस लीग",
+          "ru": "Лига наций УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Europa League",
+      "slug": "uefa-europa-league",
+      "secondaryColorHex": "#f37d25",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 458693,
+      "gender": "M",
+      "id": 679,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "উয়েফা ইউরোপা লীগ",
+          "ar": "الدوري الأوروبي",
+          "hi": "यूईएफए यूरोपा लीग",
+          "ru": "Лига Европы УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "EURO",
+      "slug": "european-championship",
+      "primaryColorHex": "#293cdb",
+      "secondaryColorHex": "#00ba5d",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 724092,
+      "gender": "M",
+      "id": 1,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة أمم أوروبا",
+          "bn": "ইউরো",
+          "hi": "यूरो",
+          "ru": "ЕВРО"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "EURO, Qualification",
+      "slug": "european-championship-qualification",
+      "primaryColorHex": "#182026",
+      "secondaryColorHex": "#730000",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 145162,
+      "gender": "M",
+      "id": 27,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة أوروبا، تصفيات",
+          "hi": "यूरोपीयन चैंपियनशिप, क्वालिफिकेशन",
+          "bn": "ইউরোপীয় চ্যাম্পিয়নশিপ, কোয়ালিফিকেশন",
+          "ru": "ЕВРО, Квалификация"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "U21 Euro Qualification",
+      "slug": "u21-euro-qualification",
+      "primaryColorHex": "#4593ba",
+      "secondaryColorHex": "#117493",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "hi": "यूरोप",
+            "bn": "ইউরোপ",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 8963,
+      "gender": "M",
+      "id": 26,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "تصفيات أمم أوروبا تحت 21 سنة",
+          "bn": "আন্ডার21 ইউরো কোয়ালিফিকেশন",
+          "hi": "U21 यूरो क्वालीफिकेशन",
+          "ru": "Квалификация до 21 года ЕВРО"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "U21 Friendly Games",
+      "slug": "u21-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "hi": "विश्व",
+            "bn": "বিশ্ব",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 2696,
+      "gender": "M",
+      "id": 854,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "مباريات ودية تحت 21 عامًا",
+          "bn": "আন্ডার21 ফ্রেন্ডলি গেমস",
+          "hi": "U21 फ्रेंडली गेम्स",
+          "ru": "Товарищеские игры до 21 года"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Trendyol 1.Lig",
+      "slug": "trendyol-1lig",
+      "primaryColorHex": "#c8c6c9",
+      "secondaryColorHex": "#d72d42",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 11069,
+      "gender": "M",
+      "id": 98,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "الدوري التركي - ترينديول الدرجة الأولى",
+          "bn": "ট্রেন্ডিওল 1. লীগ",
+          "hi": "ट्रेंडयोल 1.लीग",
+          "ru": "Лига 1 Trendyol"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "U20 Friendly Games",
+      "slug": "u20-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "hi": "विश्व",
+            "bn": "বিশ্ব",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 2909,
+      "gender": "M",
+      "id": 855,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "আন্ডার20 ফ্রেন্ডলি গেমস",
+          "ar": "مباريات ودية تحت 20 سنة",
+          "hi": "अंडर-20 फ्रेंडली गेम्स",
+          "ru": "Товарищеские игры до 20 лет"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Nesine 2. Lig",
+      "slug": "tff-2-lig",
+      "primaryColorHex": "#dc042b",
+      "secondaryColorHex": "#838182",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 1680,
+      "gender": "M",
+      "id": 97,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "الدرجة الثانية نيسين",
+          "ru": "Лига 2 Nesine"
+        },
+        "shortNameTranslation": {}
+      }
+    }
+  ]
+}

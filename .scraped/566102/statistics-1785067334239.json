@@ -1,0 +1,41 @@
+{
+  "statistics": [
+    {
+      "team": {
+        "name": "Colombia",
+        "slug": "colombia",
+        "shortName": "Colombia",
+        "gender": "M",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "userCount": 536662,
+        "nameCode": "COL",
+        "ranking": 11,
+        "disabled": false,
+        "national": true,
+        "type": 0,
+        "id": 4820,
+        "teamColors": {
+          "primary": "#ffd808",
+          "secondary": "#000066",
+          "text": "#000066"
+        },
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "كولومبيا",
+            "bn": "কলম্বিয়া",
+            "hi": "कोलंबिया",
+            "ru": "Колумбия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "appearances": 84,
+      "goals": 4,
+      "debutTimestamp": 1479254400
+    }
+  ]
+}

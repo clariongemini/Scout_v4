@@ -1,0 +1,114 @@
+{
+  "player": {
+    "name": "Gianluigi Donnarumma",
+    "slug": "gianluigi-donnarumma",
+    "shortName": "G. Donnarumma",
+    "position": "G",
+    "jerseyNumber": "25",
+    "height": 196,
+    "userCount": 74907,
+    "gender": "M",
+    "sofascoreId": "donnarumma",
+    "id": 824509,
+    "marketValueCurrency": "EUR",
+    "dateOfBirthTimestamp": 919900800,
+    "proposedMarketValueRaw": {
+      "value": 46000000,
+      "currency": "EUR"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "جيانلويجي دوناروما",
+        "bn": "জিয়ানলুইগি ডোনারুম্মা",
+        "hi": "जियानलुइगी डोनारुम्मा",
+        "ru": "Джанлуиджи Доннарумма"
+      },
+      "shortNameTranslation": {
+        "ar": "ج. دوناروما",
+        "bn": "জি. ডোনারুম্মা",
+        "hi": "जी. डोनारुम्मा",
+        "ru": "Д. Доннарумма"
+      }
+    }
+  },
+  "team": {
+    "name": "Manchester City",
+    "slug": "manchester-city",
+    "shortName": "Man City",
+    "gender": "M",
+    "sport": {
+      "name": "Football",
+      "slug": "football",
+      "id": 1
+    },
+    "userCount": 4466854,
+    "nameCode": "MCI",
+    "disabled": false,
+    "national": false,
+    "type": 0,
+    "id": 17,
+    "teamColors": {
+      "primary": "#66ccff",
+      "secondary": "#ffffff",
+      "text": "#ffffff"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "مانشستر سيتي",
+        "hi": "मेनचेस्टर सिटी ऍफ़सी",
+        "ru": "Манчестер Сити"
+      },
+      "shortNameTranslation": {
+        "ar": "مان سيتي",
+        "bn": "ম্যান সিটি",
+        "hi": "मैन सिटी"
+      }
+    }
+  },
+  "statistics": {
+    "totalPass": 40,
+    "accuratePass": 26,
+    "totalLongBalls": 25,
+    "accurateLongBalls": 11,
+    "goalAssist": 0,
+    "accurateOwnHalfPasses": 23,
+    "totalOwnHalfPasses": 24,
+    "accurateOppositionHalfPasses": 3,
+    "totalOppositionHalfPasses": 16,
+    "aerialWon": 3,
+    "duelWon": 3,
+    "totalClearance": 5,
+    "ballRecovery": 9,
+    "errorLeadToAShot": 1,
+    "goodHighClaim": 1,
+    "savedShotsFromInsideTheBox": 1,
+    "saves": 3,
+    "punches": 4,
+    "minutesPlayed": 90,
+    "touches": 51,
+    "rating": 7.2,
+    "possessionLostCtrl": 14,
+    "expectedAssists": 0.00181423,
+    "totalBallCarriesDistance": 91.384212139321,
+    "ballCarriesCount": 15,
+    "totalProgression": 61.927286962348,
+    "progressiveBallCarriesCount": 0,
+    "keeperSaveValue": 0.1727,
+    "ratingVersions": {
+      "original": 7.2,
+      "alternative": 7
+    },
+    "totalShots": 0,
+    "goalsPrevented": -0.5016,
+    "passValueNormalized": 0.12,
+    "dribbleValueNormalized": 0.02,
+    "defensiveValueNormalized": -0.15,
+    "goalkeeperValueNormalized": -0.32,
+    "statisticsType": {
+      "sportSlug": "football",
+      "statisticsType": "player"
+    }
+  },
+  "position": "G",
+  "extra": null
+}

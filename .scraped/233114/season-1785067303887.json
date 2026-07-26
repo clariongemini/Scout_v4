@@ -1,0 +1,525 @@
+{
+  "uniqueTournaments": [
+    {
+      "name": "Trendyol Süper Lig",
+      "slug": "trendyol-super-lig",
+      "primaryColorHex": "#e51937",
+      "secondaryColorHex": "#adacac",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 116212,
+      "gender": "M",
+      "id": 52,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "دوري تريندول الممتاز",
+          "bn": "ট্রেন্ডিওল সুপার লিগ",
+          "hi": "ट्रेंडयोल सुपर लिग",
+          "ru": "Суперлига Trendyol"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Türkiye Kupası",
+      "slug": "turkiye-kupasi",
+      "secondaryColorHex": "#ed1d25",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 19072,
+      "gender": "M",
+      "id": 96,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس تركيا",
+          "bn": "তুর্কিয়ে কুপাসি",
+          "hi": "तुर्किये कपासी",
+          "ru": "Кубок Турции"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Champions League",
+      "slug": "uefa-champions-league",
+      "primaryColorHex": "#062b5c",
+      "secondaryColorHex": "#086aab",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 1128265,
+      "gender": "M",
+      "id": 7,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "উয়েফা চ্যাম্পিয়ন্স লীগ",
+          "ar": "دوري أبطال أوروبا",
+          "hi": "यूईएफए चैंपियंस लीग",
+          "hr": "UEFA Liga prvaka",
+          "ru": "Лига чемпионов УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "TFF Süper Kupa",
+      "slug": "tff-super-kupa",
+      "primaryColorHex": "#9bd5e1",
+      "secondaryColorHex": "#019ac4",
+      "category": {
+        "name": "Turkey",
+        "slug": "turkey",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 0,
+        "id": 46,
+        "flag": "turkey",
+        "alpha2": "TR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 7067,
+      "gender": "M",
+      "id": 505,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس السوبر التابع للاتحاد التركي لكرة القدم",
+          "bn": "টিএফএফ সুপার কুপা",
+          "hi": "टीएफएफ सुपर कपा",
+          "ru": "Суперкубок TFF"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Europa League",
+      "slug": "uefa-europa-league",
+      "secondaryColorHex": "#f37d25",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 458693,
+      "gender": "M",
+      "id": 679,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "উয়েফা ইউরোপা লীগ",
+          "ar": "الدوري الأوروبي",
+          "hi": "यूईएफए यूरोपा लीग",
+          "ru": "Лига Европы УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Club Friendly Games",
+      "slug": "club-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "bn": "বিশ্ব",
+            "hi": "विश्व",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 35109,
+      "gender": "M",
+      "id": 853,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "ক্লাব ফ্রেন্ডলি গেমস",
+          "ar": "مباريات ودية للأندية",
+          "hi": "क्लब फ्रेंडली गेम्स",
+          "ru": "Товарищеские игры клубов"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Trophée des Champions",
+      "slug": "trophee-des-champions",
+      "primaryColorHex": "#d49623",
+      "secondaryColorHex": "#d9b159",
+      "category": {
+        "name": "France",
+        "slug": "france",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 6,
+        "id": 7,
+        "flag": "france",
+        "alpha2": "FR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "فرنسا",
+            "bn": "ফ্রান্স",
+            "hi": "फ्रांस",
+            "ru": "Франция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 16519,
+      "gender": "M",
+      "id": 339,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس الأبطال",
+          "bn": "চ্যাম্পিয়ন্স ট্রফি",
+          "hi": "ट्रॉफी दे चैंपियंस",
+          "ru": "Трофей чемпионов"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Ligue 1",
+      "slug": "ligue-1",
+      "primaryColorHex": "#091c3e",
+      "secondaryColorHex": "#a9c011",
+      "category": {
+        "name": "France",
+        "slug": "france",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 6,
+        "id": 7,
+        "flag": "france",
+        "alpha2": "FR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "فرنسا",
+            "bn": "ফ্রান্স",
+            "hi": "फ्रांस",
+            "ru": "Франция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 452577,
+      "gender": "M",
+      "id": 34,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "লীগ 1",
+          "ar": "الدوري الفرنسي",
+          "hi": "लीग 1",
+          "ru": "Лига 1"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Coupe de France",
+      "slug": "coupe-de-france",
+      "primaryColorHex": "#062b5c",
+      "secondaryColorHex": "#ff0000",
+      "category": {
+        "name": "France",
+        "slug": "france",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 6,
+        "id": 7,
+        "flag": "france",
+        "alpha2": "FR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "فرنسا",
+            "bn": "ফ্রান্স",
+            "hi": "फ्रांस",
+            "ru": "Франция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 54201,
+      "gender": "M",
+      "id": 335,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس فرنسا",
+          "bn": "কুপে ডি ফ্রান্স",
+          "hi": "कूप डी फ्रांस",
+          "ru": "Кубок Франции"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Serie A",
+      "slug": "serie-a",
+      "primaryColorHex": "#09519e",
+      "secondaryColorHex": "#008fd7",
+      "category": {
+        "name": "Italy",
+        "slug": "italy",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 7,
+        "id": 31,
+        "flag": "italy",
+        "alpha2": "IT",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيطاليا",
+            "bn": "ইতালি",
+            "hi": "इटली",
+            "ru": "Италия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 671882,
+      "gender": "M",
+      "id": 23,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "الدوري الإيطالي",
+          "hi": "सीरी ए",
+          "bn": "সিরি আ",
+          "ru": "Серия А"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Coppa Italia",
+      "slug": "coppa-italia",
+      "primaryColorHex": "#8d041e",
+      "secondaryColorHex": "#bd0a1f",
+      "category": {
+        "name": "Italy",
+        "slug": "italy",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 7,
+        "id": 31,
+        "flag": "italy",
+        "alpha2": "IT",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيطاليا",
+            "bn": "ইতালি",
+            "hi": "इटली",
+            "ru": "Италия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 109979,
+      "gender": "M",
+      "id": 328,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس إيطاليا",
+          "bn": "কোপা ইতালিয়া",
+          "hi": "कोपा इटालिया",
+          "ru": "Кубок Италии"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "International Friendly Games",
+      "slug": "int-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "bn": "বিশ্ব",
+            "hi": "विश्व",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 118842,
+      "gender": "M",
+      "id": 851,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "مباريات ودية دولية",
+          "hi": "इंटरनेशनल फ्रेंडली गेम्स",
+          "bn": "ইন্টারন্যাশনাল ফ্রেন্ডলি গেমস",
+          "ru": "Международные товарищеские игры"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "World Cup Qual. CONMEBOL",
+      "slug": "world-championship-qual-conmebol",
+      "primaryColorHex": "#9a1133",
+      "secondaryColorHex": "#c11541",
+      "category": {
+        "name": "South America",
+        "slug": "south-america",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 18,
+        "id": 1470,
+        "flag": "south-america",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أمريكا الجنوبية",
+            "ru": "Южная Америка"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 172715,
+      "gender": "M",
+      "id": 295,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "تصفيات كأس العالم في أمريكا الجنوبية",
+          "bn": "ওয়ার্ল্ড চ্যাম্পিয়নশিপ কোয়াল. কনমেবল",
+          "hi": "वर्ल्ड चैंपियनशिप क्वालीफिकेशन कॉनमेबोल",
+          "es": "Eliminatorias Sudamericanas",
+          "es-la": "Eliminatorias Sudamericanas",
+          "ru": "Кубок мира, отборочный тур. КОНМЕБОЛ"
+        },
+        "shortNameTranslation": {}
+      }
+    }
+  ]
+}

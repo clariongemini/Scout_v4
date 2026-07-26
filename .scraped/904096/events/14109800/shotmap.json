@@ -1,0 +1,96 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Barış Alper Yılmaz",
+        "firstName": "Baris",
+        "lastName": "Yilmaz",
+        "slug": "baris-alper-yilmaz",
+        "shortName": "B. A. Yılmaz",
+        "position": "M",
+        "jerseyNumber": "53",
+        "userCount": 16408,
+        "gender": "M",
+        "sofascoreId": "barisalperyilmaz",
+        "id": 904096,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "باريس ألبر يلماز",
+            "bn": "বারিস আলপার উইল্মাজ",
+            "hi": "बारिश अलपर यिलमाज़",
+            "ru": "Барыш Алпер Йылмаз"
+          },
+          "shortNameTranslation": {
+            "ar": "ب. أ.يلماز",
+            "bn": "বি. এ. উইল্মাজ",
+            "hi": "बी.ए. यिलमाज़",
+            "ru": "Б. Йылмаз"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "miss",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 11.4,
+        "y": 35.4,
+        "z": 0
+      },
+      "bodyPart": "right-foot",
+      "goalMouthLocation": "close-right",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 42.5,
+        "z": 19.4
+      },
+      "xg": 0.078418955206871,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Jankat Yılmaz",
+        "slug": "jankat-yilmaz",
+        "shortName": "J. Yılmaz",
+        "position": "G",
+        "jerseyNumber": "24",
+        "userCount": 1285,
+        "gender": "M",
+        "sofascoreId": "dq6rwt",
+        "id": 1210422,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "جانكات يلماز",
+            "bn": "জানকাত ইলমাজ",
+            "hi": "जनकात यिलमाज़",
+            "ru": "Джанкат Йылмаз"
+          },
+          "shortNameTranslation": {
+            "ar": "ج. يلماز",
+            "bn": "জে. ইলমাজ ম্যারনি",
+            "hi": "जे. यिलमाज़",
+            "ru": "Д. Йылмаз"
+          }
+        }
+      },
+      "id": 6702820,
+      "time": 83,
+      "timeSeconds": 4935,
+      "draw": {
+        "start": {
+          "x": 35.4,
+          "y": 11.4
+        },
+        "end": {
+          "x": 57.5,
+          "y": 0
+        },
+        "goal": {
+          "x": 57.5,
+          "y": 80.6
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 8,
+      "reversedPeriodTimeSeconds": 465,
+      "periodTimeSeconds": 2235
+    }
+  ]
+}

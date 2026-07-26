@@ -1,0 +1,56 @@
+{
+  "averageAttributeOverviews": [
+    {
+      "attacking": 61,
+      "technical": 54,
+      "tactical": 43,
+      "defending": 32,
+      "creativity": 46,
+      "position": "F",
+      "yearShift": 0,
+      "id": 19812
+    }
+  ],
+  "playerAttributeOverviews": [
+    {
+      "attacking": 71,
+      "technical": 55,
+      "tactical": 59,
+      "defending": 31,
+      "creativity": 51,
+      "position": "F",
+      "yearShift": 0,
+      "id": 214881
+    },
+    {
+      "attacking": 78,
+      "technical": 56,
+      "tactical": 64,
+      "defending": 33,
+      "creativity": 57,
+      "position": "F",
+      "yearShift": 1,
+      "id": 214882
+    },
+    {
+      "attacking": 83,
+      "technical": 62,
+      "tactical": 71,
+      "defending": 40,
+      "creativity": 59,
+      "position": "F",
+      "yearShift": 2,
+      "id": 214883
+    },
+    {
+      "attacking": 77,
+      "technical": 60,
+      "tactical": 64,
+      "defending": 38,
+      "creativity": 56,
+      "position": "F",
+      "yearShift": 3,
+      "id": 214884
+    }
+  ]
+}

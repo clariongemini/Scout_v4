@@ -1,0 +1,41 @@
+{
+  "statistics": [
+    {
+      "team": {
+        "name": "Argentina",
+        "slug": "argentina",
+        "shortName": "Argentina",
+        "gender": "M",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "userCount": 2973115,
+        "nameCode": "ARG",
+        "ranking": 2,
+        "disabled": false,
+        "national": true,
+        "type": 0,
+        "id": 4819,
+        "teamColors": {
+          "primary": "#66ccff",
+          "secondary": "#ffffff",
+          "text": "#ffffff"
+        },
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "الأرجنتين",
+            "bn": "আর্জেন্টিনা",
+            "hi": "अर्जेंटीना",
+            "ru": "Аргентина"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "appearances": 8,
+      "goals": 1,
+      "debutTimestamp": 1381881600
+    }
+  ]
+}

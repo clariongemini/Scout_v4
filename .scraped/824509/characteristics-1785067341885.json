@@ -1,0 +1,56 @@
+{
+  "averageAttributeOverviews": [
+    {
+      "tactical": 38,
+      "saves": 56,
+      "anticipation": 37,
+      "ballDistribution": 55,
+      "aerial": 56,
+      "position": "G",
+      "yearShift": 0,
+      "id": 19809
+    }
+  ],
+  "playerAttributeOverviews": [
+    {
+      "tactical": 70,
+      "saves": 73,
+      "anticipation": 59,
+      "ballDistribution": 76,
+      "aerial": 70,
+      "position": "G",
+      "yearShift": 0,
+      "id": 18107
+    },
+    {
+      "tactical": 68,
+      "saves": 70,
+      "anticipation": 53,
+      "ballDistribution": 75,
+      "aerial": 61,
+      "position": "G",
+      "yearShift": 1,
+      "id": 18108
+    },
+    {
+      "tactical": 63,
+      "saves": 82,
+      "anticipation": 52,
+      "ballDistribution": 74,
+      "aerial": 63,
+      "position": "G",
+      "yearShift": 2,
+      "id": 18109
+    },
+    {
+      "tactical": 62,
+      "saves": 81,
+      "anticipation": 53,
+      "ballDistribution": 70,
+      "aerial": 66,
+      "position": "G",
+      "yearShift": 3,
+      "id": 18110
+    }
+  ]
+}

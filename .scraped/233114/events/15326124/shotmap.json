@@ -1,0 +1,195 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "block",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 7.7,
+        "y": 68.2,
+        "z": 0
+      },
+      "bodyPart": "right-foot",
+      "goalMouthLocation": "low-centre",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 49.5,
+        "z": 19
+      },
+      "blockCoordinates": {
+        "x": 6.7,
+        "y": 65.9,
+        "z": 0
+      },
+      "goalkeeper": {
+        "name": "Ederson",
+        "firstName": "Ederson",
+        "lastName": "Ederson",
+        "slug": "ederson",
+        "shortName": "Ederson",
+        "position": "G",
+        "jerseyNumber": "31",
+        "userCount": 52801,
+        "gender": "M",
+        "sofascoreId": "Ederson93",
+        "id": 254491,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيدرسون",
+            "bn": "এডারসন",
+            "hi": "एडरसन",
+            "ru": "Эдерсон"
+          },
+          "shortNameTranslation": {
+            "ar": "إيدرسون",
+            "bn": "এডারসন",
+            "hi": "एडरसन",
+            "ru": "Эдерсон"
+          }
+        }
+      },
+      "id": 6486024,
+      "time": 63,
+      "timeSeconds": 3765,
+      "draw": {
+        "start": {
+          "x": 68.2,
+          "y": 7.7
+        },
+        "block": {
+          "x": 65.9,
+          "y": 6.7
+        },
+        "end": {
+          "x": 50.5,
+          "y": 0
+        },
+        "goal": {
+          "x": 50.5,
+          "y": 81
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 28,
+      "reversedPeriodTimeSeconds": 1635,
+      "periodTimeSeconds": 1065
+    },
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "miss",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 7.7,
+        "y": 46.5,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "close-high",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 46.6,
+        "z": 59.7
+      },
+      "goalkeeper": {
+        "name": "Ederson",
+        "firstName": "Ederson",
+        "lastName": "Ederson",
+        "slug": "ederson",
+        "shortName": "Ederson",
+        "position": "G",
+        "jerseyNumber": "31",
+        "userCount": 52801,
+        "gender": "M",
+        "sofascoreId": "Ederson93",
+        "id": 254491,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيدرسون",
+            "bn": "এডারসন",
+            "hi": "एडरसन",
+            "ru": "Эдерсон"
+          },
+          "shortNameTranslation": {
+            "ar": "إيدرسون",
+            "bn": "এডারসন",
+            "hi": "एडरसन",
+            "ru": "Эдерсон"
+          }
+        }
+      },
+      "id": 6485637,
+      "time": 34,
+      "timeSeconds": 2036,
+      "draw": {
+        "start": {
+          "x": 46.5,
+          "y": 7.7
+        },
+        "end": {
+          "x": 53.4,
+          "y": 0
+        },
+        "goal": {
+          "x": 53.4,
+          "y": 40.3
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 12,
+      "reversedPeriodTimeSeconds": 664,
+      "periodTimeSeconds": 2036
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+import { createClient } from '@/lib/supabase/server'
+import { buildAdvancedMetrics } from '@/lib/data/stats-aggregator'
+import type {
+  PlayerDataJson,
+  AdvancedMetrics,
+  DetailedStats,
+  FinancialAnalysis,
+  AiPrediction,
+  MvHistoryItem,
+} from '@/types/report'
+
+// ─── Raw row type from v_report_full (avoids Supabase type resolution issues) ─
+interface ReportFullRow {
+  report_id: string
+  report_id_external: string | null
+  status: string | null
+  version: number | null
+  overall_score: number | null
+  potential_score: number | null
+  transfer_recommendation: string | null
+  scout_notes: string | null
+  risk_factor: string | null
+  ai_ceiling: number | null
+  ai_floor: number | null
+  ai_best_position: string | null
+  ai_similar_players: string | null
+  season: string | null
+  data_sources: string[] | null
+  scout_handle: string | null
+  scout_name: string | null
+  player_id: string | null
+  player_name: string | null
+  position: string | null
+  height_cm: number | null
+  weight_kg: number | null
+  foot: string | null
+  citizenship: string[] | null
+  team_name: string | null
+  league_name: string | null
+  market_value_raw: string | null
+  market_value_num: number | null
+  image_url: string | null
+  birth_date: string | null
+  age: number | null
+  shot_stopping: number | null
+  distribution: number | null
+  area_control: number | null
+  reflexes: number | null
+  agility: number | null
+  decision_making: number | null
+  contract_json: unknown
+  club_history: unknown
+  national_team: unknown
+  mv_history: unknown
+  injuries: unknown
+  trophies: unknown
+  season_stats: unknown
+  traits: unknown
+  metrics: unknown
+  actions: unknown
+  shotmap: unknown
+  heatmap: unknown
+}
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+
+function safeJsonArray<T>(val: unknown): T[] {
+  if (!val) return []
+  if (Array.isArray(val)) return val as T[]
+  if (typeof val === 'string') {
+    try {
+      const parsed = JSON.parse(val)
+      return Array.isArray(parsed) ? (parsed as T[]) : []
+    } catch {
+      return []
+    }
+  }
+  return []
+}
+
+function safeJsonObj<T extends Record<string, unknown>>(val: unknown): T {
+  if (!val || typeof val !== 'object') return {} as T
+  return val as T
+}
+
+function num(val: unknown, fallback = 0): number {
+  const n = Number(val)
+  return Number.isFinite(n) ? n : fallback
+}
+
+function str(val: unknown, fallback = ''): string {
+  return val ? String(val) : fallback
+}
+
+function percentileOf(metrics: Record<string, any>, key: string, fallback = 0): number {
+  return num(metrics[key]?.percentile ?? metrics[key]?.percentile ?? fallback)
+}
+
+// ─── Metric group keys for detailedStats ────────────────────────────────────
+
+const SAVING_KEYS = new Set([
+  'saves', 'goals_conceded', 'clean_sheets', 'penalty_saves',
+  'save_percentage', 'psxg', 'psxg_minus_ga', 'shots_on_target_against',
+])
+
+const PASSING_KEYS = new Set([
+  'successful_passes', 'successful_passes_accuracy', 'long_balls_accurate',
+  'long_ball_succeeeded_accuracy', 'passes_into_box', 'goal_kicks', 'throws',
+])
+
+const POSSESSION_KEYS = new Set([
+  'aerials_won', 'aerials_won_percent', 'touches', 'claims',
+  'punches', 'sweeper_actions', 'duel_won',
+])
+
+const DISCIPLINE_KEYS = new Set(['yellow_cards', 'red_cards'])
+
+// ─── Advanced metric keys (explicitly GK) ───────────────────────────────────
+
+const ADVANCED_KEYS = new Set([
+  'psxgGa', 'crossClaimingPct', 'launchPct', 'sweeperActionsOutsideBox',
+  'passUnderPressure', 'goalKickAccuracy', 'throwsAccurate',
+  'defensiveActionsOutsideBox', 'avgGoalKickDistance', 'maxSpeedKmH',
+  'avgDistanceCoveredKm', 'penaltySaveRatio', 'claimSuccessRate',
+])
+
+// ─── Mock fallback path (dev without Supabase) ─────────────────────────────────
+
+const MOCK_FILE_MAP: Record<string, string> = {
+  '00000000-0000-0000-0000-000000000100': 'player_data.json',
+  '00000000-0000-0000-0000-000000000200': 'player_data_cb.json',
+  '00000000-0000-0000-0000-000000000300': 'player_data_fw.json',
+  '00000000-0000-0000-0000-000000000400': 'player_data_wing.json',
+}
+
+function enrichWithSofascore(
+  target: { advancedMetrics: AdvancedMetrics; detailedStats: DetailedStats },
+  playerId: string,
+  position: string
+): void {
+  const { advancedMetrics: sa, detailedStats: sd } = buildAdvancedMetrics(playerId, position)
+  // Sofascore is the Single Source of Truth — overwrite ALL keys from Sofascore
+  for (const [key, val] of Object.entries(sa)) {
+    target.advancedMetrics[key] = val as any
+  }
+  for (const [group, stats] of Object.entries(sd)) {
+    target.detailedStats[group as keyof DetailedStats] = stats as any
+  }
+}
+
+async function loadMockById(reportId: string): Promise<PlayerDataJson | null> {
+  try {
+    const fs = await import('node:fs')
+    const path = await import('node:path')
+    const fileName = MOCK_FILE_MAP[reportId] ?? 'player_data.json'
+    const mockDir = path.resolve(process.cwd(), '..', 'data')
+    const mockPath = path.join(mockDir, fileName)
+    if (!fs.existsSync(mockPath)) {
+      console.error(`[serializeReport] mock file not found: ${mockPath}`)
+      return null
+    }
+    const raw = fs.readFileSync(mockPath, 'utf-8')
+    const parsed: PlayerDataJson = JSON.parse(raw)
+    parsed.scoutId = reportId
+    parsed.generatedAt = new Date().toISOString()
+    // Enrich with Sofascore even in mock/dev mode
+    if (parsed.playerId) {
+      enrichWithSofascore(parsed, parsed.playerId, parsed.position ?? 'GK')
+    }
+    return parsed
+  } catch (err) {
+    console.error(`[serializeReport] mock fallback failed:`, err)
+    return null
+  }
+}
+
+// ─── Serializer ─────────────────────────────────────────────────────────────
+
+export async function serializeReport(
+  reportId: string
+): Promise<PlayerDataJson | null> {
+  let supabase
+  try {
+    const { createClient } = await import('@/lib/supabase/server')
+    supabase = await createClient()
+  } catch {
+    return loadMockById(reportId)
+  }
+
+  const { data: raw, error } = await supabase
+    .from('v_report_full')
+    .select('*')
+    .eq('report_id', reportId)
+    .single()
+
+  if (error || !raw) {
+    console.error(`[serializeReport] ${reportId}:`, error)
+    return loadMockById(reportId)
+  }
+
+  const row = raw as unknown as ReportFullRow
+
+  // ── Parse compound JSONB fields ───────────────────────────────────────────
+
+  const metrics = safeJsonObj<Record<string, any>>(row.metrics)
+  const clubHistoryArr = safeJsonArray<any>(row.club_history)
+  const nationalTeamArr = safeJsonArray<any>(row.national_team)
+  const mvHistoryArr = safeJsonArray<any>(row.mv_history)
+  const injuriesArr = safeJsonArray<any>(row.injuries)
+  const trophiesArr = safeJsonArray<any>(row.trophies)
+  const seasonStatsArr = safeJsonArray<any>(row.season_stats)
+  const traitsArr = safeJsonArray<any>(row.traits)
+  const actionsArr = safeJsonArray<any>(row.actions)
+  const shotmapArr = safeJsonArray<any>(row.shotmap)
+  const heatmapArr = safeJsonArray<any>(row.heatmap)
+  const contractObj = safeJsonObj<Record<string, any>>(row.contract_json)
+
+  // ── Build advancedMetrics ─────────────────────────────────────────────────
+
+  const advancedMetrics: AdvancedMetrics = {}
+  for (const key of ADVANCED_KEYS) {
+    if (metrics[key] !== undefined) {
+      advancedMetrics[key] = metrics[key] as any
+    }
+  }
+
+  // ── Build detailedStats from metric groups ────────────────────────────────
+
+  const detailedStats: DetailedStats = {}
+
+  const savingStats: Record<string, { total: number; percentile: number }> = {}
+  const passingStats: Record<string, { total: number; percentile: number }> = {}
+  const possessionStats: Record<string, { total: number; percentile: number }> = {}
+  const disciplineStats: Record<string, { total: number; percentile: number }> = {}
+
+  for (const [key, val] of Object.entries(metrics)) {
+    if (!val || typeof val !== 'object') continue
+    const entry = val as { total?: number; percentile?: number }
+    if (SAVING_KEYS.has(key)) savingStats[key] = { total: num(entry.total), percentile: num(entry.percentile) }
+    if (PASSING_KEYS.has(key)) passingStats[key] = { total: num(entry.total), percentile: num(entry.percentile) }
+    if (POSSESSION_KEYS.has(key)) possessionStats[key] = { total: num(entry.total), percentile: num(entry.percentile) }
+    if (DISCIPLINE_KEYS.has(key)) disciplineStats[key] = { total: num(entry.total), percentile: num(entry.percentile) }
+  }
+
+  if (Object.keys(savingStats).length) detailedStats.saving = savingStats
+  if (Object.keys(passingStats).length) detailedStats.passing = passingStats
+  if (Object.keys(possessionStats).length) detailedStats.possession = possessionStats
+  if (Object.keys(disciplineStats).length) detailedStats.discipline = disciplineStats
+
+  // ── Enrich with Sofascore match-level statistics (xG, xA, physical, GK) ──
+  if (row.player_id) {
+    enrichWithSofascore(
+      { advancedMetrics, detailedStats },
+      row.player_id,
+      row.position ?? 'GK'
+    )
+  }
+
+  // ── Build topStats ────────────────────────────────────────────────────────
+
+  const topStats: Record<string, { total: number | null; percentile: number }> = {}
+  for (const [key, val] of Object.entries(metrics)) {
+    if (!val || typeof val !== 'object') continue
+    const entry = val as { total?: number; percentile?: number }
+    topStats[key] = { total: entry.total ?? null, percentile: num(entry.percentile) }
+  }
+
+  // ── Build financialAnalysis ───────────────────────────────────────────────
+
+  const mvValue = num(row.market_value_num)
+  const maxMv = mvHistoryArr.reduce((max: number, m: any) => Math.max(max, num(m.value_num)), 0)
+
+  const financialAnalysis: FinancialAnalysis = {
+    marketValue: mvValue ? `€${mvValue.toFixed(1)}m` : str(row.market_value_raw, 'N/A'),
+    maxMarketValue: maxMv ? `€${maxMv.toFixed(1)}m` : 'N/A',
+    estimatedFee: mvValue ? `€${(mvValue * 1.2).toFixed(1)}m` : 'N/A',
+    minFee: mvValue ? `€${(mvValue * 0.85).toFixed(1)}m` : 'N/A',
+    ceiling: mvValue ? `€${(mvValue * 1.8).toFixed(1)}m` : 'N/A',
+    floor: mvValue ? `€${(mvValue * 0.6).toFixed(1)}m` : 'N/A',
+    mv12months: mvValue ? `€${(mvValue * 1.4).toFixed(1)}m` : 'N/A',
+    wagePA: str(contractObj.wage_per_year_raw, 'N/A'),
+    releaseClause: str(contractObj.release_clause_raw, 'N/A'),
+    mvHistory: mvHistoryArr.map((m: any) => ({
+      date: str(m.recorded_at),
+      value: num(m.value_num) * 1_000_000,
+      team: str(m.team_name),
+    })),
+  }
+
+  // ── Build aiPrediction ────────────────────────────────────────────────────
+
+  const aiPrediction: AiPrediction = {
+    ceiling: str(row.ai_ceiling ? `${row.ai_ceiling}/100` : '—'),
+    floor: str(row.ai_floor ? `${row.ai_floor}/100` : '—'),
+    bestPosition: str(row.position),
+    potentialPosition: str(row.ai_best_position ?? row.position),
+    similarPlayers: str(row.ai_similar_players, '—'),
+    riskFactor: str(row.risk_factor, 'Low'),
+    riskBreakdown: {},
+  }
+
+  // ── Build radarScores ─────────────────────────────────────────────────────
+
+  const radarScores: Record<string, number> = {
+    'Şut Çıkarma': num(row.shot_stopping, 50),
+    'Dağıtım': num(row.distribution, 50),
+    'Alan Hakimiyeti': num(row.area_control, 50),
+    'Refleks': num(row.reflexes, 50),
+    'Çeviklik': num(row.agility, 50),
+    'Karar Verme': num(row.decision_making, 50),
+  }
+
+  const overall = num(row.overall_score, Math.round(Object.values(radarScores).reduce((a, b) => a + b, 0) / 6))
+  const potential = num(row.potential_score, Math.min(overall + 12, 99))
+
+  // ── Build strengths / weaknesses from traits ──────────────────────────────
+
+  const strengths: string[] = []
+  const weaknesses: string[] = []
+  for (const t of traitsArr) {
+    if (t.trait_type === 'strength') strengths.push(str(t.description))
+    else if (t.trait_type === 'weakness') weaknesses.push(str(t.description))
+  }
+
+  // ── Assemble ──────────────────────────────────────────────────────────────
+
+  const result: PlayerDataJson = {
+    playerId: str(row.player_id),
+    scoutId: str(row.report_id),
+    generatedAt: new Date().toISOString(),
+    name: str(row.player_name, 'Unknown Player'),
+    firstName: str(row.player_name ?? '').split(' ')[0] || undefined,
+    lastName: str(row.player_name ?? '').split(' ').slice(1).join(' ') || undefined,
+    age: num(row.age, 25),
+    birthDate: str(row.birth_date ?? ''),
+    height: num(row.height_cm, 180),
+    weight: num(row.weight_kg, 75),
+    foot: str(row.foot, 'Right'),
+    citizenship: (row.citizenship as string[]) || [],
+    position: str(row.position, 'GK'),
+    positions: [str(row.position, 'GK')],
+    shirtNumber: 0,
+    team: str(row.team_name, 'N/A'),
+    league: str(row.league_name, 'N/A'),
+    imageUrl: str(row.image_url ?? ''),
+    marketValue: financialAnalysis.marketValue,
+    marketValueCurrency: 'EUR',
+    contract: {
+      signed: str(contractObj.signed_date ?? ''),
+      expires: str(contractObj.expiry_date ?? ''),
+      wagePerYear: str(contractObj.wage_per_year_raw, 'N/A'),
+      releaseClause: str(contractObj.release_clause_raw, 'N/A'),
+      extensionOption: Boolean(contractObj.extension_option),
+    },
+    injuries: injuriesArr.map((i: any) => ({
+      type: str(i.injury_type),
+      startDate: str(i.start_date ?? ''),
+      endDate: str(i.end_date ?? ''),
+      daysMissed: num(i.days_missed, 0),
+      gamesMissed: num(i.games_missed, 0),
+    })),
+    stats: {
+      appearances: num(metrics.appearances?.total ?? seasonStatsArr.reduce((s: number, ss: any) => s + num(ss.appearances), 0)),
+      goals: num(metrics.goals?.total ?? 0),
+      assists: num(metrics.assists?.total ?? 0),
+      yellowCards: num(metrics.yellow_cards?.total ?? 0),
+      redCards: num(metrics.red_cards?.total ?? 0),
+      minutesPlayed: num(metrics.minutes_played?.total ?? seasonStatsArr.reduce((s: number, ss: any) => s + num(ss.minutes), 0)),
+      rating: num(metrics.rating?.total ?? seasonStatsArr.reduce((s: number, ss: any) => s + num(ss.rating), 0) / Math.max(seasonStatsArr.length, 1)),
+    },
+    seasonStats: seasonStatsArr.map((s: any) => ({
+      season: str(s.season),
+      tournaments: (s.tournaments as string[] || []).map((t: string) => ({ name: t })),
+    })),
+    clubHistory: clubHistoryArr.map((c: any) => ({
+      club: str(c.club_name),
+      fromYear: str(c.from_year),
+      toYear: str(c.to_year ?? undefined),
+      appearances: num(c.appearances),
+      goals: num(c.goals),
+      assists: num(c.assists),
+      feeRaw: str(c.fee_raw ?? undefined),
+      feeNum: num(c.fee_num, undefined as unknown as number) || undefined,
+    })),
+    nationalTeamHistory: nationalTeamArr.map((n: any) => ({
+      team: str(n.team_name),
+      caps: num(n.caps),
+      goals: num(n.goals),
+      debutDate: str(n.debut_date ?? undefined),
+    })),
+    radarScores,
+    overallScore: overall,
+    potentialScore: potential,
+    financialAnalysis,
+    aiPrediction,
+    advancedMetrics,
+    detailedStats,
+    topStats,
+    heatmap: heatmapArr.map((h: any) => ({ x: num(h.x), y: num(h.y), intensity: num(h.intensity, 1) })),
+    shotmap: shotmapArr.map((s: any) => ({
+      x: num(s.x),
+      y: num(s.y),
+      goalCrossedY: num(s.goal_crossed_y),
+      goalCrossedZ: num(s.goal_crossed_z),
+      eventType: str(s.event_type),
+      isOnTarget: Boolean(s.is_on_target),
+      isBlocked: Boolean(s.is_blocked),
+      expectedGoals: num(s.expected_goals),
+      shotType: str(s.shot_type ?? undefined),
+      situation: str(s.situation ?? undefined),
+      playerName: str(s.player_name ?? undefined),
+      teamColor: str(s.team_color ?? undefined),
+      matchDate: str(s.match_date ?? undefined),
+    })),
+    actions: actionsArr.map((a: any) => ({ x: num(a.x), y: num(a.y), type: str(a.action_type) })),
+    mvHistory: mvHistoryArr.map((m: any) => ({
+      date: str(m.recorded_at),
+      value: num(m.value_num) * 1_000_000,
+      team: str(m.team_name ?? undefined),
+    })),
+    trophies: trophiesArr.map((t: any) => ({
+      team: str(t.team_name),
+      competition: str(t.competition),
+      seasonsWon: (t.seasons_won as string[]) || [],
+      ccode: str(t.ccode ?? undefined),
+    })),
+    strengths,
+    weaknesses,
+    transferRecommendation: str(row.transfer_recommendation, ''),
+    scoutNotes: str(row.scout_notes, ''),
+  }
+
+  return result
+}

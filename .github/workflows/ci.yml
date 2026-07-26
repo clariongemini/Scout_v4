@@ -1,0 +1,85 @@
+name: CI — Gatekeeper
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CI: true
+  NODE_VERSION: '22'
+
+jobs:
+  # ── Job 1: Foundation (Type-Check & Lint) ────────────────────────────────
+  foundation:
+    name: Type-Check & Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: ESLint
+        run: npx next lint || echo '⚠️ Lint issues found (non-blocking)'
+
+  # ── Job 2: E2E (Playwright) — depends on foundation passing ──────────────
+  e2e:
+    name: E2E Data Assertions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: foundation
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium
+
+      - name: Start Next.js dev server
+        run: npx next dev -p 3000 &
+        env:
+          NODE_ENV: test
+
+      - name: Wait for server
+        run: |
+          for i in $(seq 1 30); do
+            curl -s http://localhost:3000 > /dev/null 2>&1 && echo 'Server ready' && break
+            sleep 2
+          done
+
+      - name: Run Playwright tests
+        run: npx playwright test --config tests/e2e/playwright.config.ts
+
+      - name: Upload Playwright report (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: test-results/
+          retention-days: 7
+
+      - name: Upload Playwright trace (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: tests/e2e/specs/**/trace.zip
+          retention-days: 7

@@ -1,0 +1,202 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Barış Alper Yılmaz",
+        "firstName": "Baris",
+        "lastName": "Yilmaz",
+        "slug": "baris-alper-yilmaz",
+        "shortName": "B. A. Yılmaz",
+        "position": "M",
+        "jerseyNumber": "53",
+        "userCount": 16408,
+        "gender": "M",
+        "sofascoreId": "barisalperyilmaz",
+        "id": 904096,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "باريس ألبر يلماز",
+            "bn": "বারিস আলপার উইল্মাজ",
+            "hi": "बारिश अलपर यिलमाज़",
+            "ru": "Барыш Алпер Йылмаз"
+          },
+          "shortNameTranslation": {
+            "ar": "ب. أ.يلماز",
+            "bn": "বি. এ. উইল্মাজ",
+            "hi": "बी.ए. यिलमाज़",
+            "ru": "Б. Йылмаз"
+          }
+        }
+      },
+      "isHome": false,
+      "shotType": "goal",
+      "goalType": "regular",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 6.1,
+        "y": 44.8,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "low-centre",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 48.2,
+        "z": 10.8
+      },
+      "xg": 0.25693112611771,
+      "xgot": 0.23222421109676,
+      "goalkeeper": {
+        "name": "Yahia Fofana",
+        "firstName": "Yahia",
+        "lastName": "Fofana",
+        "slug": "yahia-fofana",
+        "shortName": "Y. Fofana",
+        "position": "G",
+        "jerseyNumber": "75",
+        "userCount": 4638,
+        "gender": "M",
+        "sofascoreId": "yahia.fofana_",
+        "id": 877977,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "يحيى فوفانا",
+            "bn": "ইয়াহিয়া ফোফানা",
+            "hi": "याहिया फ़ोफ़ाना",
+            "ru": "Яхья Фофана"
+          },
+          "shortNameTranslation": {
+            "ar": "ي. فوفانا",
+            "bn": "ওয়াই. ফোফানা",
+            "hi": "वाई. फ़ोफ़ाना",
+            "ru": "Я. Фофана"
+          }
+        }
+      },
+      "id": 6668177,
+      "time": 19,
+      "timeSeconds": 1094,
+      "draw": {
+        "start": {
+          "x": 44.8,
+          "y": 6.1
+        },
+        "end": {
+          "x": 51.8,
+          "y": 0
+        },
+        "goal": {
+          "x": 51.8,
+          "y": 89.2
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 27,
+      "reversedPeriodTimeSeconds": 1606,
+      "periodTimeSeconds": 1094
+    },
+    {
+      "player": {
+        "name": "Barış Alper Yılmaz",
+        "firstName": "Baris",
+        "lastName": "Yilmaz",
+        "slug": "baris-alper-yilmaz",
+        "shortName": "B. A. Yılmaz",
+        "position": "M",
+        "jerseyNumber": "53",
+        "userCount": 16408,
+        "gender": "M",
+        "sofascoreId": "barisalperyilmaz",
+        "id": 904096,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "باريس ألبر يلماز",
+            "bn": "বারিস আলপার উইল্মাজ",
+            "hi": "बारिश अलपर यिलमाज़",
+            "ru": "Барыш Алпер Йылмаз"
+          },
+          "shortNameTranslation": {
+            "ar": "ب. أ.يلماز",
+            "bn": "বি. এ. উইল্মাজ",
+            "hi": "बी.ए. यिलमाज़",
+            "ru": "Б. Йылмаз"
+          }
+        }
+      },
+      "isHome": false,
+      "shotType": "block",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 16.3,
+        "y": 54.8,
+        "z": 0
+      },
+      "bodyPart": "left-foot",
+      "goalMouthLocation": "low-centre",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 48.9,
+        "z": 19
+      },
+      "blockCoordinates": {
+        "x": 14.2,
+        "y": 54.3,
+        "z": 0
+      },
+      "xg": 0.075694523751736,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Yahia Fofana",
+        "firstName": "Yahia",
+        "lastName": "Fofana",
+        "slug": "yahia-fofana",
+        "shortName": "Y. Fofana",
+        "position": "G",
+        "jerseyNumber": "75",
+        "userCount": 4638,
+        "gender": "M",
+        "sofascoreId": "yahia.fofana_",
+        "id": 877977,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "يحيى فوفانا",
+            "bn": "ইয়াহিয়া ফোফানা",
+            "hi": "याहिया फ़ोफ़ाना",
+            "ru": "Яхья Фофана"
+          },
+          "shortNameTranslation": {
+            "ar": "ي. فوفانا",
+            "bn": "ওয়াই. ফোফানা",
+            "hi": "वाई. फ़ोफ़ाना",
+            "ru": "Я. Фофана"
+          }
+        }
+      },
+      "id": 6668022,
+      "time": 10,
+      "timeSeconds": 561,
+      "draw": {
+        "start": {
+          "x": 54.8,
+          "y": 16.3
+        },
+        "block": {
+          "x": 54.3,
+          "y": 14.2
+        },
+        "end": {
+          "x": 51.1,
+          "y": 0
+        },
+        "goal": {
+          "x": 51.1,
+          "y": 81
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 36,
+      "reversedPeriodTimeSeconds": 2139,
+      "periodTimeSeconds": 561
+    }
+  ]
+}

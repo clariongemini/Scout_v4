@@ -1,0 +1,41 @@
+{
+  "statistics": [
+    {
+      "team": {
+        "name": "Türkiye",
+        "slug": "turkey",
+        "shortName": "Türkiye",
+        "gender": "M",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "userCount": 513803,
+        "nameCode": "TUR",
+        "ranking": 27,
+        "disabled": false,
+        "national": true,
+        "type": 0,
+        "id": 4700,
+        "teamColors": {
+          "primary": "#ffffff",
+          "secondary": "#ff0000",
+          "text": "#ff0000"
+        },
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "تركيا",
+            "bn": "তুর্কি",
+            "hi": "तुर्की",
+            "ru": "Турция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "appearances": 38,
+      "goals": 5,
+      "debutTimestamp": 1636761600
+    }
+  ]
+}

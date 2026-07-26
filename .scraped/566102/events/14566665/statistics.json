@@ -1,0 +1,126 @@
+{
+  "player": {
+    "name": "Davinson Sánchez",
+    "firstName": "Davinson",
+    "lastName": "Sanchez",
+    "slug": "davinson-sanchez",
+    "shortName": "D. Sánchez",
+    "position": "D",
+    "jerseyNumber": "6",
+    "height": 187,
+    "userCount": 14580,
+    "gender": "M",
+    "sofascoreId": "DAVINSON",
+    "id": 566102,
+    "marketValueCurrency": "EUR",
+    "dateOfBirthTimestamp": 834537600,
+    "proposedMarketValueRaw": {
+      "value": 16500000,
+      "currency": "EUR"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "دافينسون سانشيز",
+        "bn": "ডেভিনসন সানচেজ",
+        "hi": "डेविंसन सांचेज़",
+        "ru": "Давинсон Санчес"
+      },
+      "shortNameTranslation": {
+        "ar": "د. سانشيز",
+        "bn": "ডি. সানচেজ",
+        "hi": "डी. सांचेज़",
+        "ru": "Д. Санчес"
+      }
+    }
+  },
+  "team": {
+    "name": "Galatasaray",
+    "slug": "galatasaray",
+    "shortName": "Galatasaray",
+    "gender": "M",
+    "sport": {
+      "name": "Football",
+      "slug": "football",
+      "id": 1
+    },
+    "userCount": 1013738,
+    "nameCode": "GAL",
+    "disabled": false,
+    "national": false,
+    "type": 0,
+    "id": 3061,
+    "teamColors": {
+      "primary": "#ff9900",
+      "secondary": "#ff0000",
+      "text": "#ff0000"
+    },
+    "fieldTranslations": {
+      "nameTranslation": {
+        "ar": "غلطة سراي",
+        "bn": "গালাতাসারায়",
+        "hi": "गैलातसराय",
+        "ru": "Галатасарай"
+      },
+      "shortNameTranslation": {}
+    }
+  },
+  "statistics": {
+    "totalPass": 72,
+    "accuratePass": 69,
+    "totalLongBalls": 9,
+    "accurateLongBalls": 6,
+    "goalAssist": 0,
+    "accurateOwnHalfPasses": 50,
+    "totalOwnHalfPasses": 52,
+    "accurateOppositionHalfPasses": 19,
+    "totalOppositionHalfPasses": 20,
+    "aerialLost": 1,
+    "aerialWon": 3,
+    "duelLost": 9,
+    "duelWon": 5,
+    "challengeLost": 4,
+    "dispossessed": 1,
+    "onTargetScoringAttempt": 1,
+    "totalClearance": 6,
+    "outfielderBlock": 1,
+    "interceptionWon": 1,
+    "ballRecovery": 5,
+    "totalTackle": 1,
+    "wasFouled": 1,
+    "fouls": 3,
+    "minutesPlayed": 90,
+    "touches": 86,
+    "rating": 6.8,
+    "possessionLostCtrl": 4,
+    "expectedGoals": 0.0171,
+    "expectedGoalsOnTarget": 0.0136,
+    "expectedAssists": 0.0106177,
+    "topSpeed": 31.824,
+    "kilometersCovered": 9.61997,
+    "numberOfSprints": 10,
+    "totalBallCarriesDistance": 101.48229232648,
+    "ballCarriesCount": 18,
+    "totalProgression": 27.51,
+    "bestBallCarryProgression": 14.49,
+    "ratingVersions": {
+      "original": 6.8,
+      "alternative": 6.7
+    },
+    "totalShots": 1,
+    "shotValueNormalized": -0.02,
+    "passValueNormalized": 0.17,
+    "dribbleValueNormalized": 0.13,
+    "defensiveValueNormalized": -0.15,
+    "metersCoveredWalkingKm": 3.14,
+    "metersCoveredJoggingKm": 4.69,
+    "metersCoveredRunningKm": 1.13,
+    "metersCoveredHighSpeedRunningKm": 0.43,
+    "metersCoveredSprintingKm": 0.24,
+    "statisticsType": {
+      "sportSlug": "football",
+      "statisticsType": "player"
+    }
+  },
+  "position": "D",
+  "extra": null
+}

@@ -1,0 +1,105 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Davinson Sánchez",
+        "firstName": "Davinson",
+        "lastName": "Sanchez",
+        "slug": "davinson-sanchez",
+        "shortName": "D. Sánchez",
+        "position": "D",
+        "jerseyNumber": "6",
+        "userCount": 14580,
+        "gender": "M",
+        "sofascoreId": "DAVINSON",
+        "id": 566102,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "دافينسون سانشيز",
+            "bn": "ডেভিনসন সানচেজ",
+            "hi": "डेविंसन सांचेज़",
+            "ru": "Давинсон Санчес"
+          },
+          "shortNameTranslation": {
+            "ar": "د. سانشيز",
+            "bn": "ডি. সানচেজ",
+            "hi": "डी. सांचेज़",
+            "ru": "Д. Санчес"
+          }
+        }
+      },
+      "isHome": false,
+      "shotType": "save",
+      "situation": "throw-in-set-piece",
+      "playerCoordinates": {
+        "x": 28.4,
+        "y": 32.7,
+        "z": 0
+      },
+      "bodyPart": "right-foot",
+      "goalMouthLocation": "low-centre",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 50.9,
+        "z": 3.8
+      },
+      "blockCoordinates": {
+        "x": 1.5,
+        "y": 47.8,
+        "z": 0
+      },
+      "xg": 0.017064405605197,
+      "xgot": 0.013603075407445,
+      "goalkeeper": {
+        "name": "Gianluigi Donnarumma",
+        "slug": "gianluigi-donnarumma",
+        "shortName": "G. Donnarumma",
+        "position": "G",
+        "jerseyNumber": "25",
+        "userCount": 74907,
+        "gender": "M",
+        "sofascoreId": "donnarumma",
+        "id": 824509,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "جيانلويجي دوناروما",
+            "bn": "জিয়ানলুইগি ডোনারুম্মা",
+            "hi": "जियानलुइगी डोनारुम्मा",
+            "ru": "Джанлуиджи Доннарумма"
+          },
+          "shortNameTranslation": {
+            "ar": "ج. دوناروما",
+            "bn": "জি. ডোনারুম্মা",
+            "hi": "जी. डोनारुम्मा",
+            "ru": "Д. Доннарумма"
+          }
+        }
+      },
+      "id": 6602850,
+      "time": 90,
+      "timeSeconds": 5391,
+      "draw": {
+        "start": {
+          "x": 32.7,
+          "y": 28.4
+        },
+        "block": {
+          "x": 47.8,
+          "y": 1.5
+        },
+        "end": {
+          "x": 49.1,
+          "y": 0
+        },
+        "goal": {
+          "x": 49.1,
+          "y": 96.2
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 1,
+      "reversedPeriodTimeSeconds": 9,
+      "periodTimeSeconds": 2691
+    }
+  ]
+}

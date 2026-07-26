@@ -1,0 +1,101 @@
+export const REPORT_FIXTURES: Record<string, {
+  position: string
+  statRows: Record<string, string>
+  percentBars?: Record<string, number>
+}> = {
+  '00000000-0000-0000-0000-000000000100': {
+    position: 'GK',
+    statRows: {
+      'Toplam Kurtarış': '12',
+      'Ceza Sahası Kurtarış': '7',
+      'Penaltı Kurtarılan': '0',
+      'PSxG': '-0.1',
+      'Toplam Pas': '130',
+      'İsabetli Pas': '107',
+      'Uzun Top': '51',
+      'İsabetli Uzun Top': '29',
+      'Goal Kick Mesafe (Avg)': '-',
+      'Sweeper Aksiyon (Dışarıda)': '5',
+      'Defansif Aksiyon (Dışarıda)': '0',
+      'Kısa Pas': '0',
+      'Goal Kick': '0',
+      'Toplama (Claim)': '0',
+      'Yumruk (Punch)': '4',
+      'Top Dışarı (Clear)': '0',
+      'Yakalama (Catch)': '3',
+      'Düşürme (Drop)': '0',
+      'Sarı Kart': '0',
+      'Kırmızı Kart': '0',
+      'Yüksek Yoğunluk Koşu': '5',
+    },
+  },
+
+  '00000000-0000-0000-0000-000000000200': {
+    position: 'CB',
+    statRows: {
+      'Toplam Müdahale': '5',
+      'Toplam Kesme': '8',
+      'Toplam Uzaklaştırma': '21',
+      'Toplam Blok': '0',
+      'Toplam Pas': '310',
+      'İsabetli Pas': '282',
+      'Uzun Top': '32',
+      'İsabetli Uzun Top': '13',
+      'Topla Buluşma': '374',
+      'Top Taşıma': '109',
+      'Top Kapma': '27',
+      'Baskıda Kazanma': '0',
+      'Sarı Kart': '0',
+      'Kırmızı Kart': '0',
+      'İkili Mücadele Kazanma': '25',
+    },
+  },
+
+  '00000000-0000-0000-0000-000000000300': {
+    position: 'FW',
+    statRows: {
+      'Toplam Gol': '2',
+      'Toplam Asist': '1',
+      'Toplam Şut': '17',
+      'İsabetli Şut': '4',
+      'Penaltı': '0',
+      'Ceza Sahası Temas': '0',
+      'Kafa Golü': '0',
+      'Topla Buluşma': '101',
+      'Top Taşıma': '22',
+      'Ofsayt': '2',
+      'Toplam Pas': '58',
+      'İsabetli Pas': '40',
+      'Ara Pas': '0',
+      'Top Kaybı': '2',
+      'Sarı Kart': '0',
+      'Kırmızı Kart': '0',
+    },
+  },
+
+  '00000000-0000-0000-0000-000000000400': {
+    position: 'WING',
+    statRows: {
+      'Toplam Gol': '1',
+      'Toplam Asist': '2',
+      'Toplam Şut': '5',
+      'İsabetli Şut': '1',
+      'Toplam Orta': '20',
+      'İsabetli Orta': '5',
+      'Anahtar Pas': '6',
+      'Başarılı Drible': '0',
+      'İlerletici Taşıma': '9',
+      'Top Taşıma': '56',
+      'Müdahale': '3',
+      'Kesme': '1',
+      'Top Kapma': '14',
+      'Baskıda Kazanma': '0',
+      'Sarı Kart': '0',
+      'Kırmızı Kart': '0',
+      'Topla Buluşma': '197',
+      'Top Kaybı': '3',
+    },
+  },
+}
+
+export const REPORT_IDS = Object.keys(REPORT_FIXTURES)

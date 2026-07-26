@@ -1,0 +1,467 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "block",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 13.2,
+        "y": 39.2,
+        "z": 0
+      },
+      "bodyPart": "left-foot",
+      "goalMouthLocation": "low-centre",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 50,
+        "z": 19
+      },
+      "blockCoordinates": {
+        "x": 9.9,
+        "y": 41.9,
+        "z": 0
+      },
+      "xg": 0.159747838974,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Zafer Görgen",
+        "firstName": "Zafer",
+        "lastName": "Gorgen",
+        "slug": "zafer-gorgen",
+        "shortName": "Z. Görgen",
+        "position": "G",
+        "jerseyNumber": "20",
+        "userCount": 67,
+        "gender": "M",
+        "sofascoreId": "iw8s43",
+        "id": 930907,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ظافر غورغن",
+            "ru": "Зафер Гёрген"
+          },
+          "shortNameTranslation": {
+            "ar": "ظ. غورغن",
+            "ru": "З. Гёрген"
+          }
+        }
+      },
+      "id": 6535128,
+      "time": 67,
+      "timeSeconds": 3967,
+      "draw": {
+        "start": {
+          "x": 39.2,
+          "y": 13.2
+        },
+        "block": {
+          "x": 41.9,
+          "y": 9.9
+        },
+        "end": {
+          "x": 50,
+          "y": 0
+        },
+        "goal": {
+          "x": 50,
+          "y": 81
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 24,
+      "reversedPeriodTimeSeconds": 1433,
+      "periodTimeSeconds": 1267
+    },
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "miss",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 8,
+        "y": 46.8,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "high",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 49.4,
+        "z": 61.1
+      },
+      "xg": 0.25087693333626,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Zafer Görgen",
+        "firstName": "Zafer",
+        "lastName": "Gorgen",
+        "slug": "zafer-gorgen",
+        "shortName": "Z. Görgen",
+        "position": "G",
+        "jerseyNumber": "20",
+        "userCount": 67,
+        "gender": "M",
+        "sofascoreId": "iw8s43",
+        "id": 930907,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ظافر غورغن",
+            "ru": "Зафер Гёрген"
+          },
+          "shortNameTranslation": {
+            "ar": "ظ. غورغن",
+            "ru": "З. Гёрген"
+          }
+        }
+      },
+      "id": 6535089,
+      "time": 58,
+      "timeSeconds": 3422,
+      "draw": {
+        "start": {
+          "x": 46.8,
+          "y": 8
+        },
+        "end": {
+          "x": 50.6,
+          "y": 0
+        },
+        "goal": {
+          "x": 50.6,
+          "y": 38.9
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 33,
+      "reversedPeriodTimeSeconds": 1978,
+      "periodTimeSeconds": 722
+    },
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "miss",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 11.1,
+        "y": 54.8,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "high-right",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 40.8,
+        "z": 62.5
+      },
+      "xg": 0.068271823227406,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Zafer Görgen",
+        "firstName": "Zafer",
+        "lastName": "Gorgen",
+        "slug": "zafer-gorgen",
+        "shortName": "Z. Görgen",
+        "position": "G",
+        "jerseyNumber": "20",
+        "userCount": 67,
+        "gender": "M",
+        "sofascoreId": "iw8s43",
+        "id": 930907,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ظافر غورغن",
+            "ru": "Зафер Гёрген"
+          },
+          "shortNameTranslation": {
+            "ar": "ظ. غورغن",
+            "ru": "З. Гёрген"
+          }
+        }
+      },
+      "id": 6534684,
+      "time": 24,
+      "timeSeconds": 1408,
+      "draw": {
+        "start": {
+          "x": 54.8,
+          "y": 11.1
+        },
+        "end": {
+          "x": 59.2,
+          "y": 0
+        },
+        "goal": {
+          "x": 59.2,
+          "y": 37.5
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 22,
+      "reversedPeriodTimeSeconds": 1292,
+      "periodTimeSeconds": 1408
+    },
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "miss",
+      "situation": "assisted",
+      "playerCoordinates": {
+        "x": 15.8,
+        "y": 62.6,
+        "z": 0
+      },
+      "bodyPart": "right-foot",
+      "goalMouthLocation": "high",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 47.1,
+        "z": 72.2
+      },
+      "xg": 0.09590171277523,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Zafer Görgen",
+        "firstName": "Zafer",
+        "lastName": "Gorgen",
+        "slug": "zafer-gorgen",
+        "shortName": "Z. Görgen",
+        "position": "G",
+        "jerseyNumber": "20",
+        "userCount": 67,
+        "gender": "M",
+        "sofascoreId": "iw8s43",
+        "id": 930907,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ظافر غورغن",
+            "ru": "Зафер Гёрген"
+          },
+          "shortNameTranslation": {
+            "ar": "ظ. غورغن",
+            "ru": "З. Гёрген"
+          }
+        }
+      },
+      "id": 6534661,
+      "time": 22,
+      "timeSeconds": 1304,
+      "draw": {
+        "start": {
+          "x": 62.6,
+          "y": 15.8
+        },
+        "end": {
+          "x": 52.9,
+          "y": 0
+        },
+        "goal": {
+          "x": 52.9,
+          "y": 27.8
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 24,
+      "reversedPeriodTimeSeconds": 1396,
+      "periodTimeSeconds": 1304
+    },
+    {
+      "player": {
+        "name": "Mauro Icardi",
+        "firstName": "Mauro",
+        "lastName": "Icardi",
+        "slug": "mauro-icardi",
+        "shortName": "M. Icardi",
+        "position": "F",
+        "userCount": 41839,
+        "gender": "M",
+        "sofascoreId": "MauroIcardi",
+        "id": 233114,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ماورو إيكاردي",
+            "bn": "মাউরো ইকার্দি",
+            "hi": "माउरो इकार्डी",
+            "ru": "Мауро Икарди"
+          },
+          "shortNameTranslation": {
+            "ar": "م. إيكاردي",
+            "bn": "এম. ইকার্দি",
+            "hi": "एम. इकार्डी",
+            "ru": "М. Икарди"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "block",
+      "situation": "corner",
+      "playerCoordinates": {
+        "x": 8.3,
+        "y": 65.1,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "low-centre",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 48.5,
+        "z": 19
+      },
+      "blockCoordinates": {
+        "x": 7.3,
+        "y": 63.5,
+        "z": 0
+      },
+      "xg": 0.0097508914768696,
+      "xgot": 0,
+      "goalkeeper": {
+        "name": "Zafer Görgen",
+        "firstName": "Zafer",
+        "lastName": "Gorgen",
+        "slug": "zafer-gorgen",
+        "shortName": "Z. Görgen",
+        "position": "G",
+        "jerseyNumber": "20",
+        "userCount": 67,
+        "gender": "M",
+        "sofascoreId": "iw8s43",
+        "id": 930907,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ظافر غورغن",
+            "ru": "Зафер Гёрген"
+          },
+          "shortNameTranslation": {
+            "ar": "ظ. غورغن",
+            "ru": "З. Гёрген"
+          }
+        }
+      },
+      "id": 6534650,
+      "time": 20,
+      "timeSeconds": 1189,
+      "draw": {
+        "start": {
+          "x": 65.1,
+          "y": 8.3
+        },
+        "block": {
+          "x": 63.5,
+          "y": 7.3
+        },
+        "end": {
+          "x": 51.5,
+          "y": 0
+        },
+        "goal": {
+          "x": 51.5,
+          "y": 81
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 26,
+      "reversedPeriodTimeSeconds": 1511,
+      "periodTimeSeconds": 1189
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Davinson Sánchez",
+        "firstName": "Davinson",
+        "lastName": "Sanchez",
+        "slug": "davinson-sanchez",
+        "shortName": "D. Sánchez",
+        "position": "D",
+        "jerseyNumber": "6",
+        "userCount": 14580,
+        "gender": "M",
+        "sofascoreId": "DAVINSON",
+        "id": 566102,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "دافينسون سانشيز",
+            "bn": "ডেভিনসন সানচেজ",
+            "hi": "डेविंसन सांचेज़",
+            "ru": "Давинсон Санчес"
+          },
+          "shortNameTranslation": {
+            "ar": "د. سانشيز",
+            "bn": "ডি. সানচেজ",
+            "hi": "डी. सांचेज़",
+            "ru": "Д. Санчес"
+          }
+        }
+      },
+      "isHome": true,
+      "shotType": "goal",
+      "goalType": "regular",
+      "situation": "set-piece",
+      "playerCoordinates": {
+        "x": 2.6,
+        "y": 50,
+        "z": 0
+      },
+      "bodyPart": "other",
+      "goalMouthLocation": "high-left",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 52.6,
+        "z": 22.8
+      },
+      "xg": 0.55511403083801,
+      "xgot": 0.9697088599205,
+      "goalkeeper": {
+        "name": "Michele Di Gregorio",
+        "firstName": "Michele",
+        "lastName": "Di Gregorio",
+        "slug": "michele-di-gregorio",
+        "shortName": "M. Di Gregorio",
+        "position": "G",
+        "jerseyNumber": "16",
+        "userCount": 8472,
+        "gender": "M",
+        "sofascoreId": "L'UomoTigre",
+        "id": 844609,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "ميشيل دي غريغوريو",
+            "bn": "মিশেল ডি গ্রেগরিও",
+            "hi": "मिशेल डि ग्रेगोरियो",
+            "ru": "Микеле Ди Грегорио"
+          },
+          "shortNameTranslation": {
+            "ar": "م. دي غريغوريو",
+            "bn": "এম. ডি গ্রেগরিও",
+            "hi": "एम. डि ग्रेगोरियो",
+            "ru": "М. Грегорио"
+          }
+        }
+      },
+      "id": 6731465,
+      "time": 60,
+      "timeSeconds": 3571,
+      "draw": {
+        "start": {
+          "x": 50,
+          "y": 2.6
+        },
+        "end": {
+          "x": 47.4,
+          "y": 0
+        },
+        "goal": {
+          "x": 47.4,
+          "y": 77.2
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 31,
+      "reversedPeriodTimeSeconds": 1829,
+      "periodTimeSeconds": 871
+    }
+  ]
+}

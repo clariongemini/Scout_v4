@@ -1,0 +1,893 @@
+{
+  "uniqueTournaments": [
+    {
+      "name": "International Friendly Games",
+      "slug": "int-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "bn": "বিশ্ব",
+            "hi": "विश्व",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 118842,
+      "gender": "M",
+      "id": 851,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "مباريات ودية دولية",
+          "hi": "इंटरनेशनल फ्रेंडली गेम्स",
+          "bn": "ইন্টারন্যাশনাল ফ্রেন্ডলি গেমস",
+          "ru": "Международные товарищеские игры"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Premier League",
+      "slug": "premier-league",
+      "primaryColorHex": "#3c1c5a",
+      "secondaryColorHex": "#f80158",
+      "category": {
+        "name": "England",
+        "slug": "england",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 10,
+        "id": 1,
+        "flag": "england",
+        "alpha2": "EN",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إنجلترا",
+            "bn": "ইংল্যান্ড",
+            "hi": "इंग्लैंड",
+            "ru": "Англия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 1259616,
+      "gender": "M",
+      "id": 17,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "الدوري الإنجليزي الممتاز",
+          "hi": "प्रिमियर लीग",
+          "bn": "প্রিমিয়ার লীগ",
+          "ru": "Премьер-лига"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "FA Cup",
+      "slug": "fa-cup",
+      "primaryColorHex": "#bc1821",
+      "secondaryColorHex": "#e60411",
+      "category": {
+        "name": "England",
+        "slug": "england",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 10,
+        "id": 1,
+        "flag": "england",
+        "alpha2": "EN",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إنجلترا",
+            "bn": "ইংল্যান্ড",
+            "hi": "इंग्लैंड",
+            "ru": "Англия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 223270,
+      "gender": "M",
+      "id": 19,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس الاتحاد الإنجليزي",
+          "bn": "এফএ কাপ",
+          "hi": "एफए कप",
+          "ru": "Кубок ФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "World Cup Qual. UEFA",
+      "slug": "world-championship-qual-uefa",
+      "primaryColorHex": "#9a1133",
+      "secondaryColorHex": "#c11541",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 213755,
+      "gender": "M",
+      "id": 11,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "تصفيات كأس العالم للاتحاد الأوروبي لكرة القدم",
+          "bn": "ওয়ার্ল্ড চ্যাম্পিয়নশিপ কোয়াল. উয়েফা",
+          "hi": "वर्ल्ड चैंपियनशिप क्वालीफाइंग यूईएफए",
+          "ru": "Квалификация к Кубку мира УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "EFL Cup",
+      "slug": "efl-cup",
+      "primaryColorHex": "#203e93",
+      "secondaryColorHex": "#bc1723",
+      "category": {
+        "name": "England",
+        "slug": "england",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 10,
+        "id": 1,
+        "flag": "england",
+        "alpha2": "EN",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إنجلترا",
+            "bn": "ইংল্যান্ড",
+            "hi": "इंग्लैंड",
+            "ru": "Англия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 163592,
+      "gender": "M",
+      "id": 21,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس رابطة الدوري الإنجليزي",
+          "bn": "ইএফএল কাপ",
+          "hi": "ईएफएल कप",
+          "ru": "Кубок EFL"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Champions League",
+      "slug": "uefa-champions-league",
+      "primaryColorHex": "#062b5c",
+      "secondaryColorHex": "#086aab",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 1128265,
+      "gender": "M",
+      "id": 7,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "উয়েফা চ্যাম্পিয়ন্স লীগ",
+          "ar": "دوري أبطال أوروبا",
+          "hi": "यूईएफए चैंपियंस लीग",
+          "hr": "UEFA Liga prvaka",
+          "ru": "Лига чемпионов УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "FIFA Club World Cup",
+      "slug": "club-world-championship",
+      "primaryColorHex": "#8d1536",
+      "secondaryColorHex": "#0bbda4",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "bn": "বিশ্ব",
+            "hi": "विश्व",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 586021,
+      "gender": "M",
+      "id": 357,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة العالم للأندية",
+          "bn": "ক্লাব ওয়ার্ল্ড চ্যাম্পিয়নশিপ",
+          "hi": "क्लब वर्ल्ड चैंपियनशिप",
+          "ru": "Кубок мира среди клубов ФИФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Coupe de France",
+      "slug": "coupe-de-france",
+      "primaryColorHex": "#062b5c",
+      "secondaryColorHex": "#ff0000",
+      "category": {
+        "name": "France",
+        "slug": "france",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 6,
+        "id": 7,
+        "flag": "france",
+        "alpha2": "FR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "فرنسا",
+            "bn": "ফ্রান্স",
+            "hi": "फ्रांस",
+            "ru": "Франция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 54201,
+      "gender": "M",
+      "id": 335,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس فرنسا",
+          "bn": "কুপে ডি ফ্রান্স",
+          "hi": "कूप डी फ्रांस",
+          "ru": "Кубок Франции"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Ligue 1",
+      "slug": "ligue-1",
+      "primaryColorHex": "#091c3e",
+      "secondaryColorHex": "#a9c011",
+      "category": {
+        "name": "France",
+        "slug": "france",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 6,
+        "id": 7,
+        "flag": "france",
+        "alpha2": "FR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "فرنسا",
+            "bn": "ফ্রান্স",
+            "hi": "फ्रांस",
+            "ru": "Франция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 452577,
+      "gender": "M",
+      "id": 34,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "লীগ 1",
+          "ar": "الدوري الفرنسي",
+          "hi": "लीग 1",
+          "ru": "Лига 1"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Nations League",
+      "slug": "uefa-nations-league",
+      "primaryColorHex": "#3a4179",
+      "secondaryColorHex": "#e5a422",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 278802,
+      "gender": "M",
+      "id": 10783,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "دوري أمم أوروبا",
+          "bn": "উয়েফা নেশনস লিগ",
+          "hi": "यूईएफए नेशंस लीग",
+          "ru": "Лига наций УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Trophée des Champions",
+      "slug": "trophee-des-champions",
+      "primaryColorHex": "#d49623",
+      "secondaryColorHex": "#d9b159",
+      "category": {
+        "name": "France",
+        "slug": "france",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 6,
+        "id": 7,
+        "flag": "france",
+        "alpha2": "FR",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "فرنسا",
+            "bn": "ফ্রান্স",
+            "hi": "फ्रांस",
+            "ru": "Франция"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 16519,
+      "gender": "M",
+      "id": 339,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس الأبطال",
+          "bn": "চ্যাম্পিয়ন্স ট্রফি",
+          "hi": "ट्रॉफी दे चैंपियंस",
+          "ru": "Трофей чемпионов"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Club Friendly Games",
+      "slug": "club-friendly-games",
+      "primaryColorHex": "#25497d",
+      "secondaryColorHex": "#d38f1d",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "bn": "বিশ্ব",
+            "hi": "विश्व",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 35109,
+      "gender": "M",
+      "id": 853,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "ক্লাব ফ্রেন্ডলি গেমস",
+          "ar": "مباريات ودية للأندية",
+          "hi": "क्लब फ्रेंडली गेम्स",
+          "ru": "Товарищеские игры клубов"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "EURO",
+      "slug": "european-championship",
+      "primaryColorHex": "#293cdb",
+      "secondaryColorHex": "#00ba5d",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 724092,
+      "gender": "M",
+      "id": 1,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة أمم أوروبا",
+          "bn": "ইউরো",
+          "hi": "यूरो",
+          "ru": "ЕВРО"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "EURO, Qualification",
+      "slug": "european-championship-qualification",
+      "primaryColorHex": "#182026",
+      "secondaryColorHex": "#730000",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 145162,
+      "gender": "M",
+      "id": 27,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة أوروبا، تصفيات",
+          "hi": "यूरोपीयन चैंपियनशिप, क्वालिफिकेशन",
+          "bn": "ইউরোপীয় চ্যাম্পিয়নশিপ, কোয়ালিফিকেশন",
+          "ru": "ЕВРО, Квалификация"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Finalissima",
+      "slug": "conmebol-uefa-cup-of-champions",
+      "primaryColorHex": "#030032",
+      "secondaryColorHex": "#378CD8",
+      "category": {
+        "name": "World",
+        "slug": "world",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 20,
+        "id": 1468,
+        "flag": "international",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "العالم",
+            "bn": "বিশ্ব",
+            "hi": "विश्व",
+            "ru": "Мир"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 18152,
+      "gender": "M",
+      "id": 18654,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "فيناليسيما",
+          "bn": "ফাইনালিসিমা",
+          "hi": "फ़ाइनलिसिमा",
+          "ru": "Финалиссимо"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Serie A",
+      "slug": "serie-a",
+      "primaryColorHex": "#09519e",
+      "secondaryColorHex": "#008fd7",
+      "category": {
+        "name": "Italy",
+        "slug": "italy",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 7,
+        "id": 31,
+        "flag": "italy",
+        "alpha2": "IT",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيطاليا",
+            "bn": "ইতালি",
+            "hi": "इटली",
+            "ru": "Италия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 671882,
+      "gender": "M",
+      "id": 23,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "الدوري الإيطالي",
+          "hi": "सीरी ए",
+          "bn": "সিরি আ",
+          "ru": "Серия А"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "UEFA Europa League",
+      "slug": "uefa-europa-league",
+      "secondaryColorHex": "#f37d25",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 458693,
+      "gender": "M",
+      "id": 679,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "bn": "উয়েফা ইউরোপা লীগ",
+          "ar": "الدوري الأوروبي",
+          "hi": "यूईएफए यूरोपा लीग",
+          "ru": "Лига Европы УЕФА"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Coppa Italia",
+      "slug": "coppa-italia",
+      "primaryColorHex": "#8d041e",
+      "secondaryColorHex": "#bd0a1f",
+      "category": {
+        "name": "Italy",
+        "slug": "italy",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 7,
+        "id": 31,
+        "flag": "italy",
+        "alpha2": "IT",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيطاليا",
+            "bn": "ইতালি",
+            "hi": "इटली",
+            "ru": "Италия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 109979,
+      "gender": "M",
+      "id": 328,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس إيطاليا",
+          "bn": "কোপা ইতালিয়া",
+          "hi": "कोपा इटालिया",
+          "ru": "Кубок Италии"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "Supercoppa Italiana",
+      "slug": "supercoppa-italiana",
+      "primaryColorHex": "#3681ef",
+      "secondaryColorHex": "#86989c",
+      "category": {
+        "name": "Italy",
+        "slug": "italy",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 7,
+        "id": 31,
+        "flag": "italy",
+        "alpha2": "IT",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "إيطاليا",
+            "bn": "ইতালি",
+            "hi": "इटली",
+            "ru": "Италия"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 45550,
+      "gender": "M",
+      "id": 341,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "كأس السوبر الإيطالي",
+          "bn": "সুপারকোপা ইতালিয়ানা",
+          "hi": "सुपरकोप्पा इटालियाना",
+          "ru": "Суперкубок Италии"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "U21 European Championship",
+      "slug": "u21-european-championship",
+      "primaryColorHex": "#60a0ce",
+      "secondaryColorHex": "#0a73ad",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 34178,
+      "gender": "M",
+      "id": 454,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة أوروبا تحت 21 عامًا",
+          "bn": "আন্ডার-21 ইউরোপীয়ান চ্যাম্পিয়নশিপ",
+          "hi": "U21 यूरोपियन चैंपियनशिप",
+          "ru": "до 21 года, Чемпионат Европы"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "U21 Euro Qualification",
+      "slug": "u21-euro-qualification",
+      "primaryColorHex": "#4593ba",
+      "secondaryColorHex": "#117493",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 8963,
+      "gender": "M",
+      "id": 26,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "تصفيات أمم أوروبا تحت 21 سنة",
+          "bn": "আন্ডার21 ইউরো কোয়ালিফিকেশন",
+          "hi": "U21 यूरो क्वालीफिकेशन",
+          "ru": "Квалификация до 21 года ЕВРО"
+        },
+        "shortNameTranslation": {}
+      }
+    },
+    {
+      "name": "U17 European Championship",
+      "slug": "u17-european-championship",
+      "primaryColorHex": "#f29120",
+      "secondaryColorHex": "#ea6524",
+      "category": {
+        "name": "Europe",
+        "slug": "europe",
+        "sport": {
+          "name": "Football",
+          "slug": "football",
+          "id": 1
+        },
+        "priority": 19,
+        "id": 1465,
+        "flag": "europe",
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "أوروبا",
+            "bn": "ইউরোপ",
+            "hi": "यूरोप",
+            "ru": "Европа"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "userCount": 7028,
+      "gender": "M",
+      "id": 429,
+      "displayInverseHomeAwayTeams": false,
+      "fieldTranslations": {
+        "nameTranslation": {
+          "ar": "بطولة أوروبا تحت 17 سنة",
+          "bn": "আন্ডার 17 ইউরোপীয়ান চ্যাম্পিয়নশিপ",
+          "hi": "U17 यूरोपियन चैंपियनशिप",
+          "ru": "до 17 лет, Чемпионат Европы"
+        },
+        "shortNameTranslation": {}
+      }
+    }
+  ]
+}

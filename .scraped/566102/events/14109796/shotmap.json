@@ -1,0 +1,107 @@
+{
+  "shotmap": [
+    {
+      "player": {
+        "name": "Davinson Sánchez",
+        "firstName": "Davinson",
+        "lastName": "Sanchez",
+        "slug": "davinson-sanchez",
+        "shortName": "D. Sánchez",
+        "position": "D",
+        "jerseyNumber": "6",
+        "userCount": 14580,
+        "gender": "M",
+        "sofascoreId": "DAVINSON",
+        "id": 566102,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "دافينسون سانشيز",
+            "bn": "ডেভিনসন সানচেজ",
+            "hi": "डेविंसन सांचेज़",
+            "ru": "Давинсон Санчес"
+          },
+          "shortNameTranslation": {
+            "ar": "د. سانشيز",
+            "bn": "ডি. সানচেজ",
+            "hi": "डी. सांचेज़",
+            "ru": "Д. Санчес"
+          }
+        }
+      },
+      "isHome": false,
+      "shotType": "save",
+      "situation": "corner",
+      "playerCoordinates": {
+        "x": 7.6,
+        "y": 52.3,
+        "z": 0
+      },
+      "bodyPart": "head",
+      "goalMouthLocation": "high-right",
+      "goalMouthCoordinates": {
+        "x": 0,
+        "y": 47.7,
+        "z": 20.9
+      },
+      "blockCoordinates": {
+        "x": 1.2,
+        "y": 51.4,
+        "z": 0
+      },
+      "xg": 0.096898011863232,
+      "xgot": 0.19760057330132,
+      "goalkeeper": {
+        "name": "Yahia Fofana",
+        "firstName": "Yahia",
+        "lastName": "Fofana",
+        "slug": "yahia-fofana",
+        "shortName": "Y. Fofana",
+        "position": "G",
+        "jerseyNumber": "75",
+        "userCount": 4638,
+        "gender": "M",
+        "sofascoreId": "yahia.fofana_",
+        "id": 877977,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "ar": "يحيى فوفانا",
+            "bn": "ইয়াহিয়া ফোফানা",
+            "hi": "याहिया फ़ोफ़ाना",
+            "ru": "Яхья Фофана"
+          },
+          "shortNameTranslation": {
+            "ar": "ي. فوفانا",
+            "bn": "ওয়াই. ফোফানা",
+            "hi": "वाई. फ़ोफ़ाना",
+            "ru": "Я. Фофана"
+          }
+        }
+      },
+      "id": 6668024,
+      "time": 9,
+      "timeSeconds": 513,
+      "draw": {
+        "start": {
+          "x": 52.3,
+          "y": 7.6
+        },
+        "block": {
+          "x": 51.4,
+          "y": 1.2
+        },
+        "end": {
+          "x": 52.3,
+          "y": 0
+        },
+        "goal": {
+          "x": 52.3,
+          "y": 79.1
+        }
+      },
+      "incidentType": "shot",
+      "reversedPeriodTime": 37,
+      "reversedPeriodTimeSeconds": 2187,
+      "periodTimeSeconds": 513
+    }
+  ]
+}
