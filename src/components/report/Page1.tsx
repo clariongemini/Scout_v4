@@ -105,7 +105,7 @@ export default function Page1({ data }: Props) {
         {/* Row 4: Career Timeline (max-h constrained) */}
         <div className="border border-[#E2E8F0] rounded-lg p-2 max-h-[130px] overflow-y-auto flex-shrink-0">
           <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Kulüp Kariyeri</div>
-          <CareerTimeline items={data.clubHistory ?? []} />
+          <CareerTimeline items={data.clubHistory ?? []} totalStats={{ appearances: data.stats.appearances, goals: data.stats.goals, assists: data.stats.assists, minutesPlayed: data.stats.minutesPlayed }} />
         </div>
 
         {/* Footer */}

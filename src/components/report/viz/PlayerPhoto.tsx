@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 
 interface Props {
   imageUrl?: string
@@ -36,9 +37,12 @@ export default function PlayerPhoto({ imageUrl, name, position, size = 120 }: Pr
   }
 
   return (
-    <img
+    <Image
       src={imageUrl}
       alt={name}
+      width={size}
+      height={size}
+      unoptimized
       className="rounded-lg object-cover flex-shrink-0"
       style={{ width: size, height: size }}
       onError={() => setError(true)}

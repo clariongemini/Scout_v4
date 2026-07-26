@@ -20,8 +20,8 @@ export default function EnhancedRadar({ data, leagueAvg, size = 200 }: Props) {
 
   return (
     <div className="flex justify-center">
-      <ResponsiveContainer width={size} height={size}>
-        <RadarChart data={chartData} cx="50%" cy="50%" outerRadius="75%">
+      <ResponsiveContainer width={size} height={size} debounce={1}>
+        <RadarChart data={chartData} cx="50%" cy="50%" outerRadius="65%" margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
           <PolarGrid stroke="#E2E8F0" strokeDasharray="2 2" />
           <PolarAngleAxis dataKey="subject" tick={{ fontSize: 8, fill: '#6C757D', fontWeight: 600 }} />
           <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} axisLine={false} />

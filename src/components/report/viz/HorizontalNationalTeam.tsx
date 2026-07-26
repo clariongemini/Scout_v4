@@ -31,27 +31,26 @@ export default function HorizontalNationalTeam({ levels, country }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1">
-      {levels.map((l, i) => {
-        const st = LEVEL_STYLES[l.level] || { bg: '#6C757D', label: l.level.slice(0, 2) }
-        return (
-          <div key={i} className="flex flex-col items-center flex-shrink-0" style={{ minWidth: 54 }}>
-            <div className="relative">
-              <div className="w-9 h-9 rounded-full flex items-center justify-center text-[9px] font-extrabold text-white shadow-sm"
+    <div className="relative w-full">
+      {/* Connecting horizontal line behind badges */}
+      <div className="absolute top-[18px] left-[18px] right-[18px] h-[2px] bg-[#E2E8F0] z-0" />
+
+      <div className="flex items-start justify-between relative z-10 px-1">
+        {levels.map((l, i) => {
+          const st = LEVEL_STYLES[l.level] || { bg: '#6C757D', label: l.level.slice(0, 2) }
+          return (
+            <div key={i} className="flex flex-col items-center flex-shrink-0" style={{ minWidth: 48, maxWidth: 64 }}>
+              <div className="w-[38px] h-[38px] rounded-full flex items-center justify-center text-[10px] font-extrabold text-white shadow-sm"
                 style={{ background: st.bg }}>
                 {pill(country)}
               </div>
-              <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-white flex items-center justify-center shadow-xs">
-                <div className="w-2.5 h-2.5 rounded-full" style={{ background: st.bg }} />
-              </div>
+              <div className="text-[9px] font-bold text-[#141C3A] mt-1">{l.level}</div>
+              <div className="text-[7px] text-[#6C757D] leading-tight">{l.years}</div>
+              <div className="text-[7px] font-semibold text-[#141C3A]">{l.caps} M · {l.goals} G</div>
             </div>
-            <div className="text-[9px] font-bold text-[#141C3A] mt-1">{l.level}</div>
-            <div className="text-[7px] text-[#6C757D]">{l.years}</div>
-            <div className="text-[7px] font-semibold text-[#141C3A]">{l.caps} M · {l.goals} G</div>
-            {i < levels.length - 1 && <div className="w-3 h-0.5 bg-[#E2E8F0] mt-0.5" />}
-          </div>
-        )
-      })}
+          )
+        })}
+      </div>
     </div>
   )
 }
