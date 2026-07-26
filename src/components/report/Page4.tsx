@@ -2,6 +2,8 @@ import type { PlayerDataJson } from '@/types/report'
 import PageHeader from './PageHeader'
 import { StatRow } from './factories/MetricRow'
 import Card from './factories/Card'
+import ScoreRadar from './viz/ScoreRadar'
+import SimilarPlayers from './viz/SimilarPlayers'
 
 interface Props {
   data: PlayerDataJson
@@ -13,10 +15,10 @@ const RISK_COLORS: Record<string, string> = {
 }
 
 function amVal(am: PlayerDataJson['advancedMetrics'], key: string, fb: number): number {
-  const v = (am as any)[key]
+  const v = (am as Record<string, unknown>)[key]
   if (v == null) return fb
   if (typeof v === 'number') return v
-  if (typeof v === 'object' && v !== null) return v.total ?? v.percentage ?? fb
+  if (typeof v === 'object' && v !== null) return (v as Record<string, number>).total ?? (v as Record<string, number>).percentage ?? fb
   return fb
 }
 
@@ -42,41 +44,37 @@ export default function Page4({ data }: Props) {
 
         <div className="grid grid-cols-12 gap-3 mb-3">
           <Card title="Yetenek Radarı" width="col-span-4">
-            <div className="flex flex-col items-center justify-center py-1">
-              {Object.entries(radar ?? {}).map(([label, val]) => (
-                <div key={label} className="flex items-center gap-2 w-full max-w-[240px] mb-1">
-                  <span className="w-[100px] text-right text-[10px] text-[#141C3A]">{label}</span>
-                  <div className="flex-1 h-3 rounded bg-[#E2E8F0] overflow-hidden">
-                    <div className="h-full rounded" style={{
-                      width: `${Math.min(Math.max(val, 0), 100)}%`,
-                      background: val >= 80 ? '#1B8A44' : val >= 50 ? '#FF9800' : '#DC3545',
-                    }} />
-                  </div>
-                  <span className="font-bold w-8 text-right text-[10px] text-[#141C3A]">{val.toFixed(0)}%</span>
-                </div>
-              ))}
-            </div>
+            <ScoreRadar data={radar ?? {}} size={200} />
           </Card>
 
-          <Card title="Güçlü Yönler" width="col-span-4">
-            <div className="space-y-0.5">
-              {strengths.map((s, i) => (
-                <div key={i} className="flex items-center gap-2 text-[10px]">
-                  <span className="w-2 h-2 rounded-full bg-[#1B8A44] flex-shrink-0" />
-                  <span className="text-[#141C3A]">{s}</span>
-                </div>
-              ))}
-            </div>
+          <Card title="Benzer Oyuncular" width="col-span-4">
+            <SimilarPlayers />
           </Card>
 
-          <Card title="Zayıf Yönler" width="col-span-4">
-            <div className="space-y-0.5">
-              {weaknesses.map((w, i) => (
-                <div key={i} className="flex items-center gap-2 text-[10px]">
-                  <span className="w-2 h-2 rounded-full bg-[#DC3545] flex-shrink-0" />
-                  <span className="text-[#141C3A]">{w}</span>
+          <Card title="Güçlü / Zayıf Yönler" width="col-span-4">
+            <div className="space-y-2">
+              <div>
+                <div className="text-[8px] font-bold text-[#1B8A44] uppercase mb-0.5">Güçlü Yönler</div>
+                <div className="space-y-0.5">
+                  {strengths.map((s, i) => (
+                    <div key={i} className="flex items-center gap-2 text-[10px]">
+                      <span className="w-2 h-2 rounded-full bg-[#1B8A44] flex-shrink-0" />
+                      <span className="text-[#141C3A]">{s}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+              <div>
+                <div className="text-[8px] font-bold text-[#DC3545] uppercase mb-0.5">Zayıf Yönler</div>
+                <div className="space-y-0.5">
+                  {weaknesses.map((w, i) => (
+                    <div key={i} className="flex items-center gap-2 text-[10px]">
+                      <span className="w-2 h-2 rounded-full bg-[#DC3545] flex-shrink-0" />
+                      <span className="text-[#141C3A]">{w}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </Card>
         </div>
@@ -84,9 +82,7 @@ export default function Page4({ data }: Props) {
         <div className="grid grid-cols-12 gap-3 mb-3">
           <Card title="Sakatlık Geçmişi" width="col-span-5">
             <div className="space-y-0.5 max-h-[100px] overflow-y-auto">
-              {(injuries.length > 0 ? injuries : [
-                { type: 'Bilek Sakatlığı', startDate: '2024-11', endDate: '2024-12', gamesMissed: 5 },
-              ]).slice(0, 5).map((inj, i) => (
+              {injuries.length > 0 ? injuries.slice(0, 5).map((inj, i) => (
                 <div key={i} className="grid grid-cols-4 gap-1 pb-0.5 border-b border-[#E2E8F0] last:border-0 items-center text-[9px]">
                   <span className="text-[#141C3A] truncate">{inj.type?.slice(0, 18) ?? '—'}</span>
                   <span className="text-[#6C757D] text-center">{inj.startDate?.slice(0, 7) ?? '—'}</span>
@@ -97,7 +93,7 @@ export default function Page4({ data }: Props) {
                     </span>
                   </div>
                 </div>
-              ))}
+              )) : <div className="text-[9px] text-[#6C757D] italic py-2 text-center">Henüz sakatlık kaydı yok</div>}
             </div>
           </Card>
 
@@ -170,7 +166,7 @@ export default function Page4({ data }: Props) {
                 ['Overall', `${data.overallScore}/100`, '—'],
                 ['Potansiyel', `${data.potentialScore}/100`, '—'],
                 ['Maç', `${data.stats.appearances}`, '—'],
-                ['Rating', `${data.stats.rating.toFixed(2)}`, '—'],
+                ['Rating', data.stats.rating ? `${data.stats.rating.toFixed(2)}` : '—', '—'],
               ].map(([metric, player, avg], i) => (
                 <div key={i} className="grid grid-cols-3 gap-1 pb-0.5 border-b border-[#E2E8F0] last:border-0">
                   <span className="font-medium">{metric}</span>
