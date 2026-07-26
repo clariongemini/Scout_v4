@@ -1,8 +1,7 @@
 import { serializeReport } from '@/lib/serialize-report'
 import Page1 from '@/components/report/Page1'
 import Page2 from '@/components/report/Page2'
-import Page3 from '@/components/report/Page3'
-import Page4 from '@/components/report/Page4'
+
 
 interface Props {
   params: Promise<{ id: string }>
@@ -31,8 +30,6 @@ export default async function ReportPage({ params }: Props) {
       <div className="max-w-[210mm] mx-auto space-y-2">
         <Page1 data={data} />
         <Page2 data={data} />
-        <Page3 data={data} />
-        <Page4 data={data} />
       </div>
     </div>
   )

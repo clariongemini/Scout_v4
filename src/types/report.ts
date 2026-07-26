@@ -10,6 +10,23 @@ export interface Contract {
   wagePerYear?: string
   releaseClause?: string
   extensionOption?: boolean
+  agentCommission?: string
+  signingDate?: string
+  contractLength?: string
+}
+
+export interface ContractDetail {
+  signed?: string
+  expires?: string
+  yearsRemaining?: number
+  wagePerYear?: string
+  weeklyWage?: string
+  releaseClause?: string
+  extensionOption?: boolean
+  agent?: string
+  agentCommission?: string
+  signingDate?: string
+  contractLength?: string
 }
 
 export interface Injury {
@@ -172,6 +189,35 @@ export interface NextMatch {
   matchDate?: string
 }
 
+export interface PositionPlayed {
+  position: string
+  label: string
+  percentage: number
+}
+
+export interface RoleFitItem {
+  role: string
+  fit: number
+}
+
+export interface TransferItem {
+  date: string
+  from: string
+  fromLogo?: string
+  to: string
+  toLogo?: string
+  fee: string
+  feeNum?: number
+  type: string
+}
+
+export interface NationalTeamLevel {
+  level: string
+  caps: number
+  goals: number
+  years: string
+}
+
 // ─── Root DTO ───────────────────────────────────────────────────────────────
 
 export interface PlayerDataJson {
@@ -224,4 +270,10 @@ export interface PlayerDataJson {
   nextMatch?: NextMatch
   sourceUrls?: Record<string, string>
   rawDataHashes?: string[]
+  positionsPlayed?: PositionPlayed[]
+  roleFit?: RoleFitItem[]
+  transferHistory?: TransferItem[]
+  nationalTeamLevels?: NationalTeamLevel[]
+  contractDetail?: ContractDetail
+  qaStatus?: { label: string; status: 'pass' | 'warn' | 'fail' }[]
 }

@@ -1,132 +1,108 @@
 import type { PlayerDataJson } from '@/types/report'
 import PageHeader from './PageHeader'
-import ActionScatter from './ActionScatter'
-import ScoreRadar from './viz/ScoreRadar'
-import CareerTimeline from './viz/CareerTimeline'
+import BlackDataBar from './viz/BlackDataBar'
 import PlayerPhoto from './viz/PlayerPhoto'
 import FlagBadge from './viz/FlagBadge'
+import EnhancedRadar from './viz/EnhancedRadar'
+import PositionMap from './viz/PositionMap'
+import RoleFit from './viz/RoleFit'
+import TrophiesList from './viz/TrophiesList'
+import CareerTimeline from './viz/CareerTimeline'
+import HorizontalNationalTeam from './viz/HorizontalNationalTeam'
+import FooterSources from './viz/FooterSources'
 
 interface Props {
   data: PlayerDataJson
 }
 
-function parseNum(s: string | undefined): number {
-  if (!s) return 0
-  const m = s.replace(/[€,\s]/g, '').match(/[\d.]+/)
-  return m ? parseFloat(m[0]) : 0
-}
-
 export default function Page1({ data }: Props) {
-  const fin = data.financialAnalysis
-  const gc = data.detailedStats?.saving?.goals_conceded?.total
-    ?? data.detailedStats?.attacking?.goals?.total
-  const ap = data.stats.appearances
   const overall = data.overallScore
   const isHigh = data.transferRecommendation?.includes('HIGH')
   const isWatch = data.transferRecommendation?.includes('WATCH')
   const isConsider = data.transferRecommendation?.includes('CONSIDER')
-  const mvNum = parseNum(fin?.marketValue)
-
   const recBadgeClass = isHigh ? 'rec-high' : isWatch ? 'rec-watch' : isConsider ? 'rec-consider' : 'rec-pass'
   const recLabel = isHigh ? 'SATIN AL' : isWatch ? 'İZLE' : isConsider ? 'DEĞERLENDİR' : 'PAS GEÇ'
 
   return (
-    <div className="page w-[210mm] min-h-[297mm] bg-white relative overflow-hidden mx-auto shadow-lg rounded mb-4 break-after-page">
-      <div className="page-inner p-[20px_28px_16px] flex flex-col min-h-[297mm] relative z-10">
-        <PageHeader page={1} total={4} reportId="GK-0524-0001" generatedAt={data.generatedAt} />
+    <div className="page w-[210mm] min-h-[297mm] bg-white mx-auto shadow-lg rounded mb-4 break-after-page">
+      <div className="p-[16px_24px_12px] flex flex-col min-h-[297mm]">
+        <PageHeader page={1} total={2} reportId="GK-0524-0001" generatedAt={data.generatedAt} />
 
-        <div className="grid grid-cols-12 gap-3 mb-3">
-          <div className="col-span-2 flex items-center justify-center">
-            <PlayerPhoto imageUrl={data.imageUrl} name={data.name} position={data.position} size={110} />
+        {/* Row 1: Player Identity + Score + Photo */}
+        <div className="grid grid-cols-12 gap-2 mb-2">
+          <div className="col-span-2">
+            <PlayerPhoto imageUrl={data.imageUrl} name={data.name} position={data.position} size={100} />
           </div>
-
-          <div className="col-span-7 card border border-[#E2E8F0] rounded-lg p-3">
-            <div className="text-xl font-extrabold leading-tight text-[#141C3A]">{data.name.toUpperCase()}</div>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="text-2xl font-black text-[#E2E8F0]" style={{ fontSize: '2rem' }}>#{data.shirtNumber || '?'}</span>
-              <span className="badge-green inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-semibold uppercase">{data.position}</span>
+          <div className="col-span-7 border border-[#E2E8F0] rounded-lg p-2">
+            <div className="flex items-start justify-between">
+              <div>
+                <div className="text-lg font-extrabold text-[#141C3A]">{data.name.toUpperCase()}</div>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span className="badge-green px-2 py-0.5 rounded-full text-[9px] font-bold">{data.position}</span>
+                  <span className="text-lg font-black text-[#E2E8F0]">#{data.shirtNumber || '?'}</span>
+                </div>
+                <div className="flex items-center gap-2 mt-0.5 text-[9px] text-[#6C757D]">
+                  {data.citizenship?.map((c, i) => <FlagBadge key={i} country={c} size={12} />)}
+                  <span>· {data.team} / {data.league}</span>
+                </div>
+              </div>
+              <div className="text-right flex flex-col items-end gap-1">
+                <div className={`rec-badge ${recBadgeClass} text-[9px] py-0.5 px-2 rounded font-extrabold`}>{recLabel}</div>
+                <div className="flex items-center gap-1">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: 'conic-gradient(#1B8A44 ' + overall + '%, #E2E8F0 ' + overall + '%)' }}>
+                    <span className="text-xs font-extrabold text-[#141C3A]">{overall}</span>
+                  </div>
+                  <div className="text-[8px] text-[#6C757D]">/100</div>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center gap-2 mt-1 text-[10px] text-[#6C757D]">
-              {data.citizenship?.map((c, i) => <FlagBadge key={i} country={c} />)}
-              <span>· {data.team?.toUpperCase()} / {data.league}</span>
-            </div>
-            <div className="grid grid-cols-3 gap-x-3 gap-y-0.5 mt-2 text-[10px]">
+            <div className="grid grid-cols-4 gap-2 mt-1.5 text-[9px]">
               <div><span className="text-[#6C757D]">Doğum</span> <span className="font-semibold text-[#141C3A]">{data.birthDate?.slice(0, 10) || '—'}</span></div>
-              <div><span className="text-[#6C757D]">Boy/Kilo</span> <span className="font-semibold text-[#141C3A]">{data.height} cm{data.weight > 0 ? ` / ${data.weight} kg` : ''}</span></div>
-              <div><span className="text-[#6C757D]">Yaş</span> <span className="font-semibold text-[#141C3A]">{data.age}</span></div>
-              <div><span className="text-[#6C757D]">Ayak</span> <span className="font-semibold text-[#141C3A]">{{ Both: 'İki', Left: 'Sol', Right: 'Sağ' }[data.foot] ?? data.foot}</span></div>
-              <div><span className="text-[#6C757D]">Menajer</span> <span className="font-semibold text-[#141C3A]">{data.agent?.slice(0, 14) || '—'}</span></div>
-              <div><span className="text-[#6C757D]">Sözleşme</span> <span className="font-semibold text-[#141C3A]">{data.contract?.expires?.slice(0, 10) || '—'}</span></div>
+              <div><span className="text-[#6C757D]">Boy/Kilo</span> <span className="font-semibold text-[#141C3A]">{data.height}/{data.weight}</span></div>
+              <div><span className="text-[#6C757D]">Yaş/Ayak</span> <span className="font-semibold text-[#141C3A]">{data.age} / {{ Both: 'İki', Left: 'Sol', Right: 'Sağ' }[data.foot] ?? data.foot}</span></div>
+              <div><span className="text-[#6C757D]">Potansiyel</span> <span className="font-semibold text-[#141C3A]">{data.potentialScore}/100</span></div>
             </div>
           </div>
-
-          <div className="col-span-3 card border border-[#E2E8F0] rounded-lg p-3 flex flex-col items-center justify-center">
-            <div className="score-ring w-20 h-20 rounded-full relative flex items-center justify-center flex-shrink-0">
-              <svg width="80" height="80" viewBox="0 0 80 80" className="absolute -rotate-90">
-                <circle className="bg" cx="40" cy="40" r="36" fill="none" stroke="#E2E8F0" strokeWidth="4" />
-                <circle className="fg" cx="40" cy="40" r="36" fill="none" stroke="#1B8A44" strokeWidth="4" strokeLinecap="round"
-                  strokeDasharray="226.19" strokeDashoffset={226.19 - (226.19 * overall / 100)} />
-              </svg>
-              <div className="text-center flex flex-col items-center justify-center">
-                <div className="text-xl font-extrabold text-[#141C3A]">{overall}</div>
-                <div className="text-[7px] font-bold tracking-wider text-[#1B8A44]">/ 100</div>
-              </div>
-            </div>
-            <div className="text-[9px] font-bold mt-0.5 text-[#1B8A44]">
-              {overall >= 80 ? 'ÇOK YÜKSEK POTANSİYEL' : overall >= 60 ? 'YÜKSEK POTANSİYEL' : 'GELİŞİM POTANSİYELİ'}
-            </div>
-            <div className={`mt-1 rec-badge ${recBadgeClass} text-[10px] py-1 px-3 rounded font-extrabold uppercase`}>
-              {recLabel}
-            </div>
+          <div className="col-span-3 border border-[#E2E8F0] rounded-lg p-2">
+            <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Oynadığı Pozisyonlar</div>
+            <PositionMap positions={data.positionsPlayed ?? []} primary={data.position} />
           </div>
         </div>
 
-        <div className="card-navy rounded-lg p-[10px_14px] mb-3" style={{ background: '#0F172A' }}>
-          <div className="grid grid-cols-8 gap-1 text-center">
-            {[
-              ['MAÇ', ap ?? '—', false],
-              ['GOL', gc ?? '—', false],
-              ['ASİST', data.stats.assists, false],
-              ['SARI', data.stats.yellowCards, false],
-              ['KIRMIZI', data.stats.redCards, false],
-              ['Dakika', data.stats.minutesPlayed, false],
-              ['RATING', data.stats.rating, true],
-              ['DEĞER', mvNum > 0 ? `€${mvNum.toFixed(0)}M` : data.marketValue ?? '—', false],
-            ].map(([label, val, isGreen]) => (
-              <div key={label as string}>
-                <div className={`text-base font-extrabold ${isGreen ? 'text-[#1B8A44]' : 'text-white'}`}>{val}</div>
-                <div className="text-[8px] text-[#6C757D]">{label as string}</div>
-              </div>
-            ))}
+        {/* Row 2: Black Data Bar */}
+        <div className="mb-2">
+          <BlackDataBar data={data} />
+        </div>
+
+        {/* Row 3: Radar + Roles + Trophies + Timeline */}
+        <div className="grid grid-cols-12 gap-2 mb-2">
+          <div className="col-span-3 border border-[#E2E8F0] rounded-lg p-2">
+            <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Yetenek Profili</div>
+            <EnhancedRadar data={data.radarScores ?? {}} size={180} />
+          </div>
+          <div className="col-span-3 border border-[#E2E8F0] rounded-lg p-2">
+            <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Rol Uyumu</div>
+            <RoleFit roles={data.roleFit ?? []} />
+          </div>
+          <div className="col-span-3 border border-[#E2E8F0] rounded-lg p-2">
+            <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Kupalar & Başarılar</div>
+            <TrophiesList trophies={data.trophies ?? []} />
+          </div>
+          <div className="col-span-3 border border-[#E2E8F0] rounded-lg p-2">
+            <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Milli Takım Kariyeri</div>
+            <HorizontalNationalTeam levels={data.nationalTeamLevels ?? []} country={data.citizenship?.[0]} />
           </div>
         </div>
 
-        <div className="grid grid-cols-12 gap-3 flex-1">
-          <div className="col-span-5 card border border-[#E2E8F0] rounded-lg p-3">
-            <div className="section-title text-[0.6rem] font-bold uppercase tracking-wider text-[#141C3A] flex items-center gap-1.5 mb-2">
-              <span>Aksiyon Haritası</span>
-              <span className="flex-1 h-px bg-[#E2E8F0]" />
-            </div>
-            <ActionScatter actions={data.actions ?? []} />
-          </div>
-          <div className="col-span-4 card border border-[#E2E8F0] rounded-lg p-3">
-            <div className="section-title text-[0.6rem] font-bold uppercase tracking-wider text-[#141C3A] flex items-center gap-1.5 mb-2">
-              <span>Kariyer Zaman Çizelgesi</span>
-              <span className="flex-1 h-px bg-[#E2E8F0]" />
-            </div>
-            <CareerTimeline items={data.clubHistory ?? []} />
-          </div>
-          <div className="col-span-3 card border border-[#E2E8F0] rounded-lg p-3">
-            <div className="section-title text-[0.6rem] font-bold uppercase tracking-wider text-[#141C3A] flex items-center gap-1.5 mb-2">
-              <span>Yetenek Profili</span>
-              <span className="flex-1 h-px bg-[#E2E8F0]" />
-            </div>
-            <ScoreRadar data={data.radarScores ?? {}} size={140} />
-          </div>
+        {/* Row 4: Career Timeline (full width) */}
+        <div className="border border-[#E2E8F0] rounded-lg p-2 flex-1">
+          <div className="text-[8px] font-bold text-[#6C757D] uppercase mb-1">Kulüp Kariyeri</div>
+          <CareerTimeline items={data.clubHistory ?? []} />
         </div>
 
-        <div className="page-number absolute bottom-3 right-6 text-[0.6rem] font-semibold text-[#6C757D]">SAYFA 1/4</div>
-        <div className="watermark absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[25deg] text-[6rem] font-black text-[rgba(20,28,58,0.025)] pointer-events-none whitespace-nowrap select-none">@salih_klc</div>
+        {/* Footer */}
+        <FooterSources qaItems={(data.qaStatus ?? []) as { label: string; status: 'pass' | 'warn' | 'fail' }[]} />
+        <div className="text-[7px] text-[#6C757D] text-center mt-1">SCOUT RAPORU · @salih_klc · {data.generatedAt?.slice(0, 10)}</div>
       </div>
     </div>
   )
