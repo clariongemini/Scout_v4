@@ -196,7 +196,8 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
   // ── Club history from events ──
   const eventsFiles = allFiles.filter(f => f.startsWith('events-') && f.endsWith('.json'))
   const teamIdToName: Record<number, string> = {}
-  const playerEvents: Array<{ teamId: number; timestamp: number; season: string }> = []
+  const teamIdToLogo: Record<number, string> = {}
+  const playerEvents: Array<{ teamId: number; timestamp: number; season: string; eventId: number }> = []
   const seasonSet = new Set<string>()
 
   for (const ef of eventsFiles) {
@@ -207,10 +208,16 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
       for (const e of events) {
         const teamId = playedFor[e.id]
         if (!teamId) continue
-        playerEvents.push({ teamId, timestamp: e.startTimestamp, season: e.season?.name || '' })
+        playerEvents.push({ teamId, timestamp: e.startTimestamp, season: e.season?.name || '', eventId: e.id })
         if (e.season?.name) seasonSet.add(e.season.name)
-        if (e.homeTeam?.id === teamId) teamIdToName[teamId] = e.homeTeam.name
-        if (e.awayTeam?.id === teamId) teamIdToName[teamId] = e.awayTeam.name
+        if (e.homeTeam?.id === teamId) {
+          teamIdToName[teamId] = e.homeTeam.name
+          teamIdToLogo[teamId] = `https://img.sofascore.com/api/v1/team/${teamId}/image`
+        }
+        if (e.awayTeam?.id === teamId) {
+          teamIdToName[teamId] = e.awayTeam.name
+          teamIdToLogo[teamId] = `https://img.sofascore.com/api/v1/team/${teamId}/image`
+        }
       }
     } catch { /* skip corrupt file */ }
   }
@@ -226,7 +233,8 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
 
   const clubHistory: ClubHistoryItem[] = []
   for (const [tid, info] of Object.entries(teamGroups)) {
-    const name = teamIdToName[Number(tid)] || `Team ${tid}`
+    const numId = Number(tid)
+    const name = teamIdToName[numId] || `Team ${tid}`
     clubHistory.push({
       club: name,
       fromYear: String(info.firstYear),
@@ -234,11 +242,13 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
       appearances: info.count,
       goals: 0,
       assists: 0,
+      logoUrl: teamIdToLogo[numId],
     })
   }
 
-  // ── Season stats ──
+  // ── Per-season aggregated stats ──
   const seasonStats: SeasonStat[] = []
+  const seasonAggMap: Record<string, { season: string; tournaments: { name: string }[]; appearances: number; goals: number; assists: number; minutesPlayed: number; rating: number }> = {}
   for (const ef of eventsFiles) {
     try {
       const data = JSON.parse(fs.readFileSync(path.join(scrapedDir, ef), 'utf-8'))
@@ -247,17 +257,49 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
         const sName = e.season?.name
         const tName = e.tournament?.name
         if (sName && tName) {
-          let ss = seasonStats.find((s: SeasonStat) => s.season === sName)
-          if (!ss) {
-            ss = { season: sName, tournaments: [] }
-            seasonStats.push(ss)
+          if (!seasonAggMap[sName]) {
+            seasonAggMap[sName] = { season: sName, tournaments: [], appearances: 0, goals: 0, assists: 0, minutesPlayed: 0, rating: 0 }
           }
-          if (!ss.tournaments.find((t: { name: string }) => t.name === tName)) {
-            ss.tournaments.push({ name: tName })
+          const entry = seasonAggMap[sName]
+          if (!entry.tournaments.find((t: { name: string }) => t.name === tName)) {
+            entry.tournaments.push({ name: tName })
           }
         }
       }
     } catch { /* skip */ }
+  }
+  // Enrich with per-season stats from event statistics
+  for (const ef of eventsFiles) {
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(scrapedDir, ef), 'utf-8'))
+      const events = data.events || []
+      const playedFor = data.playedForTeamMap || {}
+      for (const e of events) {
+        const teamId = playedFor[e.id]
+        if (!teamId) continue
+        const sName = e.season?.name
+        if (!sName || !seasonAggMap[sName]) continue
+        // Try to read per-event statistics
+        const eventDir = path.join(scrapedDir, 'events', String(e.id))
+        const statFilePath = path.join(eventDir, 'statistics.json')
+        if (fs.existsSync(statFilePath)) {
+          try {
+            const statData = JSON.parse(fs.readFileSync(statFilePath, 'utf-8'))
+            const s = statData.statistics || {}
+            const mins = s.minutesPlayed || 0
+            if (mins < 1) continue
+            seasonAggMap[sName].appearances++
+            seasonAggMap[sName].goals += s.goals || 0
+            seasonAggMap[sName].assists += s.goalAssist || 0
+            seasonAggMap[sName].minutesPlayed += mins
+            seasonAggMap[sName].rating = (seasonAggMap[sName].rating * (seasonAggMap[sName].appearances - 1) + (s.rating || 0)) / seasonAggMap[sName].appearances
+          } catch { /* skip */ }
+        }
+      }
+    } catch { /* skip */ }
+  }
+  for (const entry of Object.values(seasonAggMap)) {
+    seasonStats.push(entry)
   }
 
   // ── National team from statistics file ──
@@ -361,6 +403,7 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
     shirtNumber: 0,
     team: player.team,
     league: player.league,
+    imageUrl: `https://img.sofascore.com/api/v1/player/${sofascoreId}/image`,
     contract: { signed: '', expires: '', wagePerYear: 'N/A', releaseClause: 'N/A', extensionOption: false },
     injuries: [],
     stats,

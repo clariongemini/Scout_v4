@@ -33,6 +33,11 @@ export interface Stats {
 export interface SeasonStat {
   season: string
   tournaments: { name: string }[]
+  appearances?: number
+  goals?: number
+  assists?: number
+  minutesPlayed?: number
+  rating?: number
 }
 
 export interface ClubHistoryItem {
@@ -44,6 +49,7 @@ export interface ClubHistoryItem {
   assists: number
   feeRaw?: string
   feeNum?: number
+  logoUrl?: string
 }
 
 export interface NationalTeamItem {

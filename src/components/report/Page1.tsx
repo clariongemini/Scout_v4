@@ -1,9 +1,10 @@
 import type { PlayerDataJson } from '@/types/report'
 import PageHeader from './PageHeader'
-import HeroFactory from './factories/HeroFactory'
 import ActionScatter from './ActionScatter'
 import ScoreRadar from './viz/ScoreRadar'
 import CareerTimeline from './viz/CareerTimeline'
+import PlayerPhoto from './viz/PlayerPhoto'
+import FlagBadge from './viz/FlagBadge'
 
 interface Props {
   data: PlayerDataJson
@@ -35,17 +36,19 @@ export default function Page1({ data }: Props) {
         <PageHeader page={1} total={4} reportId="GK-0524-0001" generatedAt={data.generatedAt} />
 
         <div className="grid grid-cols-12 gap-3 mb-3">
-          <HeroFactory data={data} />
+          <div className="col-span-2 flex items-center justify-center">
+            <PlayerPhoto imageUrl={data.imageUrl} name={data.name} position={data.position} size={110} />
+          </div>
 
-          <div className="col-span-6 card border border-[#E2E8F0] rounded-lg p-3">
+          <div className="col-span-7 card border border-[#E2E8F0] rounded-lg p-3">
             <div className="text-xl font-extrabold leading-tight text-[#141C3A]">{data.name.toUpperCase()}</div>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-2xl font-black text-[#E2E8F0]" style={{ fontSize: '2rem' }}>#{data.shirtNumber || '?'}</span>
               <span className="badge-green inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-semibold uppercase">{data.position}</span>
             </div>
             <div className="flex items-center gap-2 mt-1 text-[10px] text-[#6C757D]">
-              <span>{(data.citizenship?.length ? data.citizenship.join(', ') : '—')} ·</span>
-              <span>{data.team?.toUpperCase()} / {data.league}</span>
+              {data.citizenship?.map((c, i) => <FlagBadge key={i} country={c} />)}
+              <span>· {data.team?.toUpperCase()} / {data.league}</span>
             </div>
             <div className="grid grid-cols-3 gap-x-3 gap-y-0.5 mt-2 text-[10px]">
               <div><span className="text-[#6C757D]">Doğum</span> <span className="font-semibold text-[#141C3A]">{data.birthDate?.slice(0, 10) || '—'}</span></div>

@@ -2,6 +2,8 @@ import type { PlayerDataJson } from '@/types/report'
 import PageHeader from './PageHeader'
 import MvChart from './MvChart'
 import CareerTimeline from './viz/CareerTimeline'
+import SeasonStatsTable from './viz/SeasonStatsTable'
+import NationalTeamStats from './viz/NationalTeamStats'
 
 interface Props {
   data: PlayerDataJson
@@ -48,7 +50,7 @@ export default function Page3({ data }: Props) {
       <div className="page-inner p-[20px_28px_16px] flex flex-col min-h-[297mm] relative z-10">
         <PageHeader page={3} total={4} reportId="GK-0524-0001" generatedAt={data.generatedAt} />
 
-        <h2 className="text-sm font-extrabold tracking-tight text-[#141C3A] mb-2">FİNANSAL PROFİL & TRANSFER KRONOLOJİSİ</h2>
+        <h2 className="text-sm font-extrabold tracking-tight text-[#141C3A] mb-2">FİNANSAL PROFİL & KARİYER İSTATİSTİKLERİ</h2>
 
         <div className="grid grid-cols-12 gap-3 mb-3">
           {card('Piyasa Değeri Değişimi', (
@@ -73,40 +75,19 @@ export default function Page3({ data }: Props) {
         </div>
 
         <div className="grid grid-cols-12 gap-3 flex-1">
-          {card('Kulüp Kariyeri', (
-            <div className="max-h-[200px] overflow-y-auto">
-              <CareerTimeline items={data.clubHistory ?? []} />
-            </div>
+          {card('Sezon İstatistikleri', (
+            <SeasonStatsTable data={data.seasonStats ?? []} />
           ), 'col-span-5')}
 
-          {card('Milli Takım Kariyeri', (
-            <div className="space-y-0.5">
-              {(data.nationalTeamHistory ?? []).length > 0
-                ? data.nationalTeamHistory.slice(0, 4).map((n, i) => (
-                    <div key={i} className="grid grid-cols-3 gap-1 pb-0.5 border-b border-[#E2E8F0] last:border-0 items-center">
-                      <span className="text-[9px] font-medium text-[#141C3A]">{n.team}</span>
-                      <span className="text-[9px] font-semibold text-center">{n.caps} M</span>
-                      <span className="text-[9px] text-right text-[#6C757D]">{n.goals} G</span>
-                    </div>
-                  ))
-                : <div className="text-[9px] text-[#6C757D] italic py-2 text-center">Henüz milli takım verisi yok</div>}
-            </div>
-          ), 'col-span-3')}
-
-          {card('Sözleşme Detay', (
-            <div className="space-y-0.5">
-              {statRow('İmza Tarihi', data.contract?.signed?.slice(0, 10))}
-              {statRow('Bitiş Tarihi', data.contract?.expires?.slice(0, 10))}
-              {statRow('Yıllık Ücret', data.contract?.wagePerYear)}
-              {statRow('Serbest Kalma', data.contract?.releaseClause ?? 'Yok')}
-              {statRow('Uzatma Opsiyonu', data.contract?.extensionOption ? 'Var' : 'Yok')}
-              {statRow('Tavan', fin?.ceiling)}
-              {statRow('Taban', fin?.floor)}
-              <div className="mt-1 text-[8px] italic text-[#6C757D]">
-                Menajer: {data.agent ?? '—'}
-              </div>
+          {card('Kulüp Kariyeri', (
+            <div className="max-h-[180px] overflow-y-auto">
+              <CareerTimeline items={data.clubHistory ?? []} />
             </div>
           ), 'col-span-4')}
+
+          {card('Milli Takım', (
+            <NationalTeamStats data={data.nationalTeamHistory ?? []} />
+          ), 'col-span-3')}
         </div>
 
         <div className="page-number absolute bottom-3 right-6 text-[0.6rem] font-semibold text-[#6C757D]">SAYFA 3/4</div>

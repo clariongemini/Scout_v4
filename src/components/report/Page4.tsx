@@ -4,6 +4,7 @@ import { StatRow } from './factories/MetricRow'
 import Card from './factories/Card'
 import ScoreRadar from './viz/ScoreRadar'
 import SimilarPlayers from './viz/SimilarPlayers'
+import DonutChart from './viz/DonutChart'
 
 interface Props {
   data: PlayerDataJson
@@ -22,6 +23,16 @@ function amVal(am: PlayerDataJson['advancedMetrics'], key: string, fb: number): 
   return fb
 }
 
+function buildPhysicalDonut(data: PlayerDataJson) {
+  const am = data.advancedMetrics
+  const entries: { name: string; value: number; color: string }[] = []
+  const speed = amVal(am, 'max_speed_kmh', 0) || amVal(am, 'maxSpeedKmH', 0)
+  const distance = amVal(am, 'distance_covered_per_90', 0) || amVal(am, 'avgDistanceCoveredKm', 0)
+  if (speed > 0) entries.push({ name: 'Maks. Hız', value: Math.round(speed), color: '#DC3545' })
+  if (distance > 0) entries.push({ name: 'Koşu', value: Math.round(distance), color: '#1B8A44' })
+  return entries
+}
+
 export default function Page4({ data }: Props) {
   const am = data.advancedMetrics
   const radar = data.radarScores
@@ -32,8 +43,8 @@ export default function Page4({ data }: Props) {
   const weaknesses = data.weaknesses?.length ? data.weaknesses
     : ['Uzun Top Dağıtımı', 'Ayakla Oyun']
   const riskBreakdown = ai?.riskBreakdown ?? {}
-
   const pos = data.position
+  const physicalDonut = buildPhysicalDonut(data)
 
   return (
     <div className="page w-[210mm] min-h-[297mm] bg-white relative overflow-hidden mx-auto shadow-lg rounded mb-4 break-after-page">
@@ -80,13 +91,12 @@ export default function Page4({ data }: Props) {
         </div>
 
         <div className="grid grid-cols-12 gap-3 mb-3">
-          <Card title="Sakatlık Geçmişi" width="col-span-5">
-            <div className="space-y-0.5 max-h-[100px] overflow-y-auto">
+          <Card title="Sakatlık Geçmişi" width="col-span-4">
+            <div className="space-y-0.5 max-h-[120px] overflow-y-auto">
               {injuries.length > 0 ? injuries.slice(0, 5).map((inj, i) => (
                 <div key={i} className="grid grid-cols-4 gap-1 pb-0.5 border-b border-[#E2E8F0] last:border-0 items-center text-[9px]">
-                  <span className="text-[#141C3A] truncate">{inj.type?.slice(0, 18) ?? '—'}</span>
+                  <span className="text-[#141C3A] truncate col-span-2">{inj.type?.slice(0, 20) ?? '—'}</span>
                   <span className="text-[#6C757D] text-center">{inj.startDate?.slice(0, 7) ?? '—'}</span>
-                  <span className="text-[#6C757D] text-center">{inj.gamesMissed ?? 0} M</span>
                   <div className="flex justify-end">
                     <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded ${(inj.gamesMissed ?? 0) > 8 ? 'bg-[#FDE8E8] text-[#DC3545]' : 'bg-[#E6F7EC] text-[#1B8A44]'}`}>
                       {(inj.gamesMissed ?? 0) > 8 ? 'CİDDİ' : 'HAFİF'}
@@ -97,17 +107,22 @@ export default function Page4({ data }: Props) {
             </div>
           </Card>
 
-          <Card title="Fiziksel Profil" width="col-span-3">
-            <div className="space-y-0.5">
-              <StatRow label="Boy" val={data.height} unit=" cm" />
-              <StatRow label="Kilo" val={data.weight > 0 ? `${data.weight} kg` : '—'} />
-              <StatRow label="Maks. Hız" val={amVal(am, 'maxSpeedKmH', 30) || amVal(am, 'max_speed_kmh', 30)} unit=" km/h" />
-              <StatRow label="Koşu Mesafesi" val={amVal(am, 'avgDistanceCoveredKm', 10) || amVal(am, 'distance_covered_per_90', 10)} unit=" km" />
-              {pos === 'GK' || pos === 'Kaleci' ? (
-                <StatRow label="Sweeper" val={amVal(am, 'sweeperActionsOutsideBox', 47)} />
-              ) : (
-                <StatRow label="Dayanıklılık" val={amVal(am, 'stamina_score', 78)} />
-              )}
+          <Card title="Fiziksel Profil" width="col-span-4">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="space-y-0.5">
+                <StatRow label="Boy" val={data.height} unit=" cm" />
+                <StatRow label="Kilo" val={data.weight > 0 ? `${data.weight} kg` : '—'} />
+                <StatRow label="Maks. Hız" val={amVal(am, 'maxSpeedKmH', 30) || amVal(am, 'max_speed_kmh', 30)} unit=" km/h" />
+                <StatRow label="Koşu Mesafesi" val={amVal(am, 'avgDistanceCoveredKm', 10) || amVal(am, 'distance_covered_per_90', 10)} unit=" km" />
+                {pos === 'GK' || pos === 'Kaleci' ? (
+                  <StatRow label="Sweeper" val={amVal(am, 'sweeperActionsOutsideBox', 47)} />
+                ) : (
+                  <StatRow label="Dayanıklılık" val={amVal(am, 'stamina_score', 78)} />
+                )}
+              </div>
+              <div className="flex items-center justify-center">
+                {physicalDonut.length > 0 && <DonutChart data={physicalDonut} size={70} />}
+              </div>
             </div>
           </Card>
 
@@ -150,9 +165,7 @@ export default function Page4({ data }: Props) {
                   ))}
               <div className="mt-1 pt-1 border-t border-[#E2E8F0]">
                 <span className="text-[9px] text-[#6C757D]">Tavsiye: </span>
-                <span className="text-[10px] font-bold text-[#141C3A]">
-                  {data.transferRecommendation || 'DEĞERLENDİR'}
-                </span>
+                <span className="text-[10px] font-bold text-[#141C3A]">{data.transferRecommendation || 'DEĞERLENDİR'}</span>
               </div>
             </div>
           </Card>
