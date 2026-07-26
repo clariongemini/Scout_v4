@@ -279,9 +279,10 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
   }
 
   // ── Radar scores from attribute overviews ──
-  const attrFile = allFiles.find(f => f.startsWith('characteristics-') && f.endsWith('.json'))
+  // Pick the characteristics file that has playerAttributeOverviews (not positive/negative)
+  const attrFiles = allFiles.filter(f => f.startsWith('characteristics-') && f.endsWith('.json'))
   let radarScores: Record<string, number> = { 'Genel': 50, 'Hücum': 50, 'Savunma': 50, 'Fizik': 50, 'Mental': 50, 'Teknik': 50 }
-  if (attrFile) {
+  for (const attrFile of attrFiles) {
     try {
       const attr = JSON.parse(fs.readFileSync(path.join(scrapedDir, attrFile), 'utf-8'))
       if (attr.playerAttributeOverviews?.length) {
@@ -306,6 +307,7 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
             'Pozisyon': cur.tactical ?? 50,
             'Ön Sezi': cur.anticipation ?? 50,
           }
+          break
         }
       }
     } catch { /* skip */ }
