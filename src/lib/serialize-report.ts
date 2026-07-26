@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
-import { buildAdvancedMetrics } from '@/lib/data/stats-aggregator'
+import { buildAdvancedMetrics, aggregateMatchStats } from '@/lib/data/stats-aggregator'
+import { loadLatestMatches } from '@/lib/data/mock-fetcher'
 import type {
   PlayerDataJson,
   AdvancedMetrics,
@@ -7,6 +8,9 @@ import type {
   FinancialAnalysis,
   AiPrediction,
   MvHistoryItem,
+  Stats,
+  HeatmapPoint,
+  ShotmapPoint,
 } from '@/types/report'
 
 // ─── Raw row type from v_report_full (avoids Supabase type resolution issues) ─
@@ -124,7 +128,27 @@ const ADVANCED_KEYS = new Set([
   'avgDistanceCoveredKm', 'penaltySaveRatio', 'claimSuccessRate',
 ])
 
-// ─── Mock fallback path (dev without Supabase) ─────────────────────────────────
+// ─── Sofascore mock players (numeric ID → player info) ────────────────────
+
+const SOFASCORE_PLAYERS: Record<string, {
+  internalId: string
+  name: string
+  position: string
+  team: string
+  league: string
+  foot: string
+  height: number
+  weight: number
+  age: number
+  citizenship: string[]
+}> = {
+  '233114': { internalId: '31828', name: 'Mauro Icardi', position: 'FW', team: 'Galatasaray', league: 'Süper Lig', foot: 'Right', height: 180, weight: 75, age: 31, citizenship: ['Argentina'] },
+  '566102': { internalId: '31827', name: 'Davinson Sánchez', position: 'CB', team: 'Galatasaray', league: 'Süper Lig', foot: 'Right', height: 187, weight: 84, age: 29, citizenship: ['Colombia'] },
+  '824509': { internalId: '31826', name: 'Gianluigi Donnarumma', position: 'GK', team: 'PSG', league: 'Ligue 1', foot: 'Left', height: 196, weight: 90, age: 26, citizenship: ['Italy'] },
+  '904096': { internalId: '31829', name: 'Barış Alper Yılmaz', position: 'WING', team: 'Galatasaray', league: 'Süper Lig', foot: 'Right', height: 186, weight: 77, age: 24, citizenship: ['Turkey'] },
+}
+
+// ─── Legacy UUID → mock file mapping ──────────────────────────────────────
 
 const MOCK_FILE_MAP: Record<string, string> = {
   '00000000-0000-0000-0000-000000000100': 'player_data.json',
@@ -139,7 +163,6 @@ function enrichWithSofascore(
   position: string
 ): void {
   const { advancedMetrics: sa, detailedStats: sd } = buildAdvancedMetrics(playerId, position)
-  // Sofascore is the Single Source of Truth — overwrite ALL keys from Sofascore
   for (const [key, val] of Object.entries(sa)) {
     target.advancedMetrics[key] = val as any
   }
@@ -148,8 +171,104 @@ function enrichWithSofascore(
   }
 }
 
+function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAYERS[string]): PlayerDataJson {
+  const agg = aggregateMatchStats(player.internalId)
+  const stats: Stats = {
+    appearances: agg?.matchCount ?? 0,
+    goals: Math.round(agg?.totals.goals ?? 0),
+    assists: Math.round(agg?.totals.goalAssist ?? 0),
+    yellowCards: Math.round(agg?.totals.yellowCards ?? 0),
+    redCards: Math.round(agg?.totals.redCards ?? 0),
+    minutesPlayed: agg?.totalMinutes ?? 0,
+    rating: Math.round((agg?.per90.rating ?? 0) * 100) / 100,
+  }
+
+  const matches = loadLatestMatches(player.internalId, 5)
+  const heatmapData: HeatmapPoint[] = []
+  const shotmapData: ShotmapPoint[] = []
+  for (const m of matches) {
+    if (m.heatmap?.heatmap) {
+      for (const p of m.heatmap.heatmap) {
+        heatmapData.push({ x: p.x, y: p.y, intensity: p.intensity ?? 1 })
+      }
+    }
+    if (m.shotmap?.shotmap) {
+      for (const s of m.shotmap.shotmap) {
+        const st = s.shotType ?? ''
+        shotmapData.push({
+          x: s.playerCoordinates?.x ?? 0,
+          y: s.playerCoordinates?.y ?? 0,
+          goalCrossedY: s.goalMouthCoordinates?.y ?? 0,
+          goalCrossedZ: s.goalMouthCoordinates?.z ?? 0,
+          eventType: st,
+          isOnTarget: st === 'goal' || st === 'saved',
+          isBlocked: st === 'block',
+          expectedGoals: s.xg ?? 0,
+          shotType: st,
+          situation: s.situation,
+          playerName: player.name,
+        })
+      }
+    }
+  }
+
+  const result: PlayerDataJson = {
+    playerId: sofascoreId,
+    scoutId: sofascoreId,
+    generatedAt: new Date().toISOString(),
+    name: player.name,
+    age: player.age,
+    height: player.height,
+    weight: player.weight,
+    foot: player.foot,
+    citizenship: player.citizenship,
+    position: player.position,
+    positions: [player.position],
+    shirtNumber: 0,
+    team: player.team,
+    league: player.league,
+    contract: { signed: '', expires: '', wagePerYear: 'N/A', releaseClause: 'N/A', extensionOption: false },
+    injuries: [],
+    stats,
+    seasonStats: [],
+    clubHistory: [],
+    nationalTeamHistory: [],
+    radarScores: { 'Genel': 50, 'Hücum': 50, 'Savunma': 50, 'Fizik': 50, 'Mental': 50, 'Teknik': 50 },
+    overallScore: 50,
+    potentialScore: 62,
+    financialAnalysis: {
+      marketValue: 'N/A', maxMarketValue: 'N/A', estimatedFee: 'N/A',
+      minFee: 'N/A', ceiling: 'N/A', floor: 'N/A', mv12months: 'N/A',
+      wagePA: 'N/A', releaseClause: 'N/A', mvHistory: [],
+    },
+    aiPrediction: {
+      ceiling: '—', floor: '—', bestPosition: player.position,
+      potentialPosition: player.position, similarPlayers: '—',
+      riskFactor: 'Low', riskBreakdown: {},
+    },
+    advancedMetrics: {},
+    detailedStats: {},
+    topStats: {},
+    heatmap: heatmapData,
+    shotmap: shotmapData,
+    actions: [],
+    mvHistory: [],
+    trophies: [],
+    strengths: [],
+    weaknesses: [],
+    transferRecommendation: '',
+    scoutNotes: '',
+  }
+
+  enrichWithSofascore(result, player.internalId, player.position)
+  return result
+}
+
 async function loadMockById(reportId: string): Promise<PlayerDataJson | null> {
   try {
+    const player = SOFASCORE_PLAYERS[reportId]
+    if (player) return buildMockFromScraped(reportId, player)
+
     const fs = await import('node:fs')
     const path = await import('node:path')
     const fileName = MOCK_FILE_MAP[reportId] ?? 'player_data.json'
@@ -163,7 +282,6 @@ async function loadMockById(reportId: string): Promise<PlayerDataJson | null> {
     const parsed: PlayerDataJson = JSON.parse(raw)
     parsed.scoutId = reportId
     parsed.generatedAt = new Date().toISOString()
-    // Enrich with Sofascore even in mock/dev mode
     if (parsed.playerId) {
       enrichWithSofascore(parsed, parsed.playerId, parsed.position ?? 'GK')
     }

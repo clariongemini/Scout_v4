@@ -3,7 +3,7 @@ export const REPORT_FIXTURES: Record<string, {
   statRows: Record<string, string>
   percentBars?: Record<string, number>
 }> = {
-  '00000000-0000-0000-0000-000000000100': {
+  '824509': {
     position: 'GK',
     statRows: {
       'Toplam Kurtarış': '12',
@@ -30,7 +30,7 @@ export const REPORT_FIXTURES: Record<string, {
     },
   },
 
-  '00000000-0000-0000-0000-000000000200': {
+  '566102': {
     position: 'CB',
     statRows: {
       'Toplam Müdahale': '5',
@@ -51,7 +51,7 @@ export const REPORT_FIXTURES: Record<string, {
     },
   },
 
-  '00000000-0000-0000-0000-000000000300': {
+  '233114': {
     position: 'FW',
     statRows: {
       'Toplam Gol': '2',
@@ -73,7 +73,7 @@ export const REPORT_FIXTURES: Record<string, {
     },
   },
 
-  '00000000-0000-0000-0000-000000000400': {
+  '904096': {
     position: 'WING',
     statRows: {
       'Toplam Gol': '1',
