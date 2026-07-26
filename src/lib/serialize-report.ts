@@ -9,6 +9,9 @@ import type {
   AiPrediction,
   MvHistoryItem,
   Stats,
+  SeasonStat,
+  ClubHistoryItem,
+  NationalTeamItem,
   HeatmapPoint,
   ShotmapPoint,
 } from '@/types/report'
@@ -172,6 +175,10 @@ function enrichWithSofascore(
 }
 
 function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAYERS[string]): PlayerDataJson {
+  const fs = require('fs') as typeof import('fs')
+  const path = require('path') as typeof import('path')
+  const scrapedDir = path.join(process.cwd(), '.scraped', sofascoreId)
+
   const agg = aggregateMatchStats(player.internalId)
   const stats: Stats = {
     appearances: agg?.matchCount ?? 0,
@@ -183,6 +190,131 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
     rating: Math.round((agg?.per90.rating ?? 0) * 100) / 100,
   }
 
+  // ── Read all scraped files ──
+  const allFiles = fs.existsSync(scrapedDir) ? fs.readdirSync(scrapedDir) : []
+
+  // ── Club history from events ──
+  const eventsFiles = allFiles.filter(f => f.startsWith('events-') && f.endsWith('.json'))
+  const teamIdToName: Record<number, string> = {}
+  const playerEvents: Array<{ teamId: number; timestamp: number; season: string }> = []
+  const seasonSet = new Set<string>()
+
+  for (const ef of eventsFiles) {
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(scrapedDir, ef), 'utf-8'))
+      const events = data.events || []
+      const playedFor = data.playedForTeamMap || {}
+      for (const e of events) {
+        const teamId = playedFor[e.id]
+        if (!teamId) continue
+        playerEvents.push({ teamId, timestamp: e.startTimestamp, season: e.season?.name || '' })
+        if (e.season?.name) seasonSet.add(e.season.name)
+        if (e.homeTeam?.id === teamId) teamIdToName[teamId] = e.homeTeam.name
+        if (e.awayTeam?.id === teamId) teamIdToName[teamId] = e.awayTeam.name
+      }
+    } catch { /* skip corrupt file */ }
+  }
+
+  const teamGroups: Record<number, { count: number; firstYear: number; lastYear: number }> = {}
+  for (const pe of playerEvents) {
+    const g = teamGroups[pe.teamId] || (teamGroups[pe.teamId] = { count: 0, firstYear: Infinity, lastYear: 0 })
+    g.count++
+    const y = new Date(pe.timestamp * 1000).getFullYear()
+    if (y < g.firstYear) g.firstYear = y
+    if (y > g.lastYear) g.lastYear = y
+  }
+
+  const clubHistory: ClubHistoryItem[] = []
+  for (const [tid, info] of Object.entries(teamGroups)) {
+    const name = teamIdToName[Number(tid)] || `Team ${tid}`
+    clubHistory.push({
+      club: name,
+      fromYear: String(info.firstYear),
+      toYear: String(info.lastYear),
+      appearances: info.count,
+      goals: 0,
+      assists: 0,
+    })
+  }
+
+  // ── Season stats ──
+  const seasonStats: SeasonStat[] = []
+  for (const ef of eventsFiles) {
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(scrapedDir, ef), 'utf-8'))
+      const events = data.events || []
+      for (const e of events) {
+        const sName = e.season?.name
+        const tName = e.tournament?.name
+        if (sName && tName) {
+          let ss = seasonStats.find((s: SeasonStat) => s.season === sName)
+          if (!ss) {
+            ss = { season: sName, tournaments: [] }
+            seasonStats.push(ss)
+          }
+          if (!ss.tournaments.find((t: { name: string }) => t.name === tName)) {
+            ss.tournaments.push({ name: tName })
+          }
+        }
+      }
+    } catch { /* skip */ }
+  }
+
+  // ── National team from statistics file ──
+  const statFile = allFiles.find(f => f.startsWith('statistics-'))
+  let nationalTeamHistory: NationalTeamItem[] = []
+  if (statFile) {
+    try {
+      const statsData = JSON.parse(fs.readFileSync(path.join(scrapedDir, statFile), 'utf-8'))
+      const entry = statsData.statistics?.[0]
+      if (entry?.team?.national) {
+        nationalTeamHistory.push({
+          team: entry.team.name,
+          caps: entry.appearances || 0,
+          goals: entry.goals || 0,
+          debutDate: entry.debutTimestamp ? new Date(entry.debutTimestamp * 1000).toISOString().slice(0, 10) : undefined,
+        })
+      }
+    } catch { /* skip */ }
+  }
+
+  // ── Radar scores from attribute overviews ──
+  const attrFile = allFiles.find(f => f.startsWith('characteristics-') && f.endsWith('.json'))
+  let radarScores: Record<string, number> = { 'Genel': 50, 'Hücum': 50, 'Savunma': 50, 'Fizik': 50, 'Mental': 50, 'Teknik': 50 }
+  if (attrFile) {
+    try {
+      const attr = JSON.parse(fs.readFileSync(path.join(scrapedDir, attrFile), 'utf-8'))
+      if (attr.playerAttributeOverviews?.length) {
+        const cur = attr.playerAttributeOverviews[0]
+        const hasOutfield = 'attacking' in cur
+        if (hasOutfield) {
+          radarScores = {
+            'Genel': Math.round((cur.attacking + cur.technical + cur.tactical + cur.defending + cur.creativity) / 5),
+            'Hücum': cur.attacking,
+            'Savunma': cur.defending,
+            'Fizik': cur.tactical,
+            'Mental': cur.creativity,
+            'Teknik': cur.technical,
+          }
+        } else {
+          const vals = [cur.saves ?? 0, cur.ballDistribution ?? 0, cur.aerial ?? 0, cur.tactical ?? 0, cur.anticipation ?? 0]
+          radarScores = {
+            'Genel': Math.round(vals.reduce((a: number, b: number) => a + b, 0) / vals.length),
+            'Kurtarış': cur.saves ?? 50,
+            'Top Dağıtım': cur.ballDistribution ?? 50,
+            'Hava Topu': cur.aerial ?? 50,
+            'Pozisyon': cur.tactical ?? 50,
+            'Ön Sezi': cur.anticipation ?? 50,
+          }
+        }
+      }
+    } catch { /* skip */ }
+  }
+
+  const overallScore = Math.round(Object.values(radarScores).reduce((a, b) => a + b, 0) / Object.keys(radarScores).length)
+  const potentialScore = Math.min(overallScore + 12, 99)
+
+  // ── Heatmap / Shotmap ──
   const matches = loadLatestMatches(player.internalId, 5)
   const heatmapData: HeatmapPoint[] = []
   const shotmapData: ShotmapPoint[] = []
@@ -230,12 +362,12 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
     contract: { signed: '', expires: '', wagePerYear: 'N/A', releaseClause: 'N/A', extensionOption: false },
     injuries: [],
     stats,
-    seasonStats: [],
-    clubHistory: [],
-    nationalTeamHistory: [],
-    radarScores: { 'Genel': 50, 'Hücum': 50, 'Savunma': 50, 'Fizik': 50, 'Mental': 50, 'Teknik': 50 },
-    overallScore: 50,
-    potentialScore: 62,
+    seasonStats,
+    clubHistory,
+    nationalTeamHistory,
+    radarScores,
+    overallScore,
+    potentialScore,
     financialAnalysis: {
       marketValue: 'N/A', maxMarketValue: 'N/A', estimatedFee: 'N/A',
       minFee: 'N/A', ceiling: 'N/A', floor: 'N/A', mv12months: 'N/A',
