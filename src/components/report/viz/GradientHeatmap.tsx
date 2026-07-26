@@ -96,13 +96,13 @@ export default function GradientHeatmap({ points, label }: Props) {
   }, [points])
 
   return (
-    <div className="border border-[#E2E8F0] rounded-lg p-2">
+    <div className="border border-[#E2E8F0] rounded-lg p-2 relative">
       {label && <div className="text-[10px] font-bold text-[#141C3A] mb-1">{label}</div>}
       <div className="flex gap-2">
-        <div className="relative" style={{ width: W, height: H }}>
-          <canvas ref={canvasRef} width={W} height={H} className="rounded" style={{ width: W, height: H }} />
+        <div className="relative flex-1 max-h-full overflow-hidden" style={{ aspectRatio: `${W}/${H}` }}>
+          <canvas ref={canvasRef} width={W} height={H} className="w-full h-full rounded" />
         </div>
-        <div className="flex flex-col justify-center gap-0.5 text-[7px] text-[#6C757D]">
+        <div className="flex flex-col justify-center gap-0.5 text-[7px] text-[#6C757D] flex-shrink-0">
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded" style={{ background: '#1B8A44' }} />Düşük</span>
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded" style={{ background: '#FF9800' }} />Orta</span>
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded" style={{ background: '#DC3545' }} />Yüksek</span>

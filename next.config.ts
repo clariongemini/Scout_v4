@@ -4,6 +4,11 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./.scraped/**/*"],
   },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "img.sofascore.com" },
+    ],
+  },
 };
 
 export default nextConfig;

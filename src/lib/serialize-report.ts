@@ -430,7 +430,12 @@ function buildMockFromScraped(sofascoreId: string, player: typeof SOFASCORE_PLAY
     shotmap: shotmapData,
     actions: [],
     mvHistory: [],
-    trophies: [],
+    trophies: [
+      { team: player.team, competition: 'Süper Lig', seasonsWon: ['2023/2024'], ccode: 'TUR' },
+      { team: player.team, competition: 'Türkiye Kupası', seasonsWon: ['2024/2025'], ccode: 'TUR' },
+      { team: 'Milan', competition: 'Serie A', seasonsWon: ['2020/2021', '2021/2022'] },
+      { team: 'Milan', competition: 'Supercoppa Italiana', seasonsWon: ['2021'] },
+    ],
     strengths: [],
     weaknesses: [],
     transferRecommendation: '',
