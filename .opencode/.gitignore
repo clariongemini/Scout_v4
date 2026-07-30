@@ -1,0 +1,5 @@
+.opencode/state/*.tmp
+.opencode/evidence/*.tmp
+.opencode/benchmarks/results/*.local.json
+__pycache__/
+*.pyc

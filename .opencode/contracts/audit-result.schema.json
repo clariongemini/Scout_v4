@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit",
+  "type": "object",
+  "required": [
+    "status",
+    "scope_pass",
+    "approval_pass",
+    "verification_pass",
+    "security_pass",
+    "findings"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "scope_pass": {
+      "type": "boolean"
+    },
+    "approval_pass": {
+      "type": "boolean"
+    },
+    "verification_pass": {
+      "type": "boolean"
+    },
+    "security_pass": {
+      "type": "boolean"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "TASK-EXAMPLE-001",
+  "description": "Add a new visualization component to the report page",
+  "stack": "Next.js 16 / TypeScript / Tailwind / Recharts",
+  "objective": "Create a new stat card component following existing pattern",
+  "acceptance_criteria": [
+    "Component renders with mock data",
+    "No type errors",
+    "Build passes"
+  ],
+  "allowed_files": ["src/components/report/viz/"],
+  "forbidden_files": [".env*", ".scraped/**"]
+}

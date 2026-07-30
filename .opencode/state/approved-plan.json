@@ -1,0 +1,27 @@
+{
+  "plan_id": "REPLACE_ME",
+  "status": "PLAN_READY",
+  "objective": "Plan agent must replace this template.",
+  "scope": {
+    "allowed_files": [],
+    "forbidden_files": [],
+    "max_files_changed": 12,
+    "max_lines_added": 600,
+    "max_lines_deleted": 300
+  },
+  "steps": [
+    {
+      "id": "STEP-1",
+      "description": "Replace with an approved implementation step.",
+      "files": []
+    }
+  ],
+  "acceptance_criteria": [
+    "Replace with measurable acceptance criteria."
+  ],
+  "verification_commands": [],
+  "risks": [
+    "Template plan is not approvable."
+  ],
+  "rollback": "Revert task-scoped changes."
+}

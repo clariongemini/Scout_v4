@@ -1,0 +1,29 @@
+version: 1
+
+# bootstrap.py repository manifestlerinden tahmin etmeye çalışır.
+# Komutları kesin olarak doğrulayıp düzenleyin.
+gates:
+  format:
+    command: ""
+    blocking: false
+  lint:
+    command: "next lint --max-warnings 0"
+    blocking: true
+  typecheck:
+    command: "npx tsc --noEmit"
+    blocking: true
+  unit_test:
+    command: ""
+    blocking: false
+  integration_test:
+    command: ""
+    blocking: false
+  build:
+    command: "npm run build"
+    blocking: true
+
+rules:
+  empty_command_status: NOT_CONFIGURED
+  not_configured_blocking_gate: BLOCKED
+  nonzero_exit_blocking_gate: FAIL
+  evidence_required: true

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plan Approval",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "plan_sha256",
+    "approved_by",
+    "approved_at",
+    "scope_locked"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "approved_by": {
+      "const": "human"
+    },
+    "approved_at": {
+      "type": "string"
+    },
+    "scope_locked": {
+      "const": true
+    }
+  }
+}

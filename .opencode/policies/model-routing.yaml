@@ -1,0 +1,27 @@
+version: 1
+principles:
+  - Use the smallest model that can reliably complete the role.
+  - Use a different model family for final audit where available.
+  - Do not infer quality from parameter count alone.
+  - Benchmark on the target repository.
+
+routes:
+  discovery:
+    preferred_traits: [fast, repository-search, long-context, tool-use]
+    suggested_candidates: [north-mini-code, ling-3-flash]
+  planning:
+    preferred_traits: [reasoning, architecture, long-context]
+    suggested_candidates: [nemotron-3-ultra, mimo-v2-5]
+  implementation:
+    preferred_traits: [coding, patch-accuracy, tool-use]
+    suggested_candidates: [deepseek-v4-flash, laguna-s-2-1]
+  verification:
+    preferred_traits: [precision, test-analysis, low-hallucination]
+    suggested_candidates: [laguna-s-2-1, deepseek-v4-flash]
+  final_audit:
+    preferred_traits: [independent-review, reasoning, long-context]
+    constraint: different_from_implementation_when_possible
+
+fallback:
+  on_model_unavailable: ask_user
+  silent_model_substitution: forbidden

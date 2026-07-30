@@ -1,0 +1,38 @@
+version: 1
+default_max_retries: 2
+
+classes:
+  SYNTAX_FAILURE:
+    owner: implementation-engineer
+    max_retries: 2
+  TYPE_FAILURE:
+    owner: implementation-engineer
+    max_retries: 2
+  TEST_FAILURE:
+    owner: implementation-engineer
+    max_retries: 2
+  BUILD_FAILURE:
+    owner: implementation-engineer
+    max_retries: 2
+  REQUIREMENT_MISMATCH:
+    owner: principal-architect
+    action: invalidate_plan
+    max_retries: 1
+  ARCHITECTURE_VIOLATION:
+    owner: principal-architect
+    action: invalidate_plan_and_require_human_reapproval
+    max_retries: 1
+  SECURITY_VIOLATION:
+    owner: security-reviewer
+    action: block_until_resolved
+    max_retries: 1
+  TOOL_FAILURE:
+    owner: orchestrator
+    max_retries: 1
+  CONTEXT_INSUFFICIENT:
+    owner: repo-scout
+    max_retries: 1
+  MODEL_LOOP:
+    owner: orchestrator
+    action: stop_and_ask_user
+    max_retries: 0

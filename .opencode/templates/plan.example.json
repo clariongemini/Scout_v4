@@ -1,0 +1,37 @@
+{
+  "plan_id": "PLAN-SCOUT-001",
+  "status": "PLAN_READY",
+  "objective": "Example plan for scout-v4 feature",
+  "scope": {
+    "allowed_files": [
+      "src/**",
+      ".opencode/**"
+    ],
+    "forbidden_files": [
+      ".env*",
+      ".scraped/**"
+    ],
+    "max_files_changed": 5,
+    "max_lines_added": 200,
+    "max_lines_deleted": 100
+  },
+  "steps": [
+    {
+      "id": "S1",
+      "description": "Implement feature in component files",
+      "files": [
+        "src/components/report/viz/Example.tsx"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    "Feature renders correctly with mock data"
+  ],
+  "verification_commands": [
+    "npm run build",
+    "npx tsc --noEmit",
+    "next lint --max-warnings 0"
+  ],
+  "risks": [],
+  "rollback": "Revert task diff"
+}

@@ -1,0 +1,29 @@
+version: 1
+defaults:
+  max_files_changed: 12
+  max_lines_added: 600
+  max_lines_deleted: 300
+  reject_binary_files: true
+  reject_generated_files: true
+
+always_forbidden:
+  - "**/.env"
+  - "**/.env.*"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/secrets/**"
+  - "**/credentials/**"
+  - ".git/**"
+
+generated_patterns:
+  - "**/.next/**"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/coverage/**"
+  - "**/*.min.js"
+  - "**/*.map"
+
+behavior:
+  on_scope_exceeded: BLOCKED
+  on_unknown_file: BLOCKED
+  on_binary_change: BLOCKED

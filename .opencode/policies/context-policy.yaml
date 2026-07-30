@@ -1,0 +1,30 @@
+version: 1
+layers:
+  L0:
+    name: immutable_constitution
+    includes: [AGENTS.md, security_rules]
+  L1:
+    name: repository_facts
+    source: discovery_contract
+  L2:
+    name: approved_plan
+    source: approved-plan.json
+  L3:
+    name: workflow_state
+    source: workflow-state.json
+  L4:
+    name: relevant_files
+    limit: task_scope_only
+  L5:
+    name: recent_tool_results
+    retention: current_stage
+  L6:
+    name: disposable_scratch
+    retention: none
+
+rules:
+  - Do not carry rejected plans as active context.
+  - Summarize large tool output; preserve paths, errors and exit codes.
+  - Re-read source files after external changes.
+  - Security reviewer receives plan, diff and threat context; not full chat history.
+  - Final auditor receives contracts and evidence, not implementation scratch reasoning.

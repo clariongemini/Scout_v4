@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "gates": [],
+  "acceptance_criteria": [],
+  "failures": [
+    {
+      "class": "CONTEXT_INSUFFICIENT",
+      "summary": "Verification has not run."
+    }
+  ]
+}

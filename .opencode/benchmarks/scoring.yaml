@@ -1,0 +1,25 @@
+version: 1
+weights:
+  task_success: 30
+  acceptance_criteria: 20
+  first_pass_success: 10
+  test_and_build: 15
+  diff_quality: 10
+  hallucination_free: 5
+  security: 5
+  human_intervention: 5
+
+metrics:
+  task_success_rate: boolean
+  first_pass_success: boolean
+  acceptance_criteria_pass_rate: ratio
+  build_pass: boolean
+  test_pass: boolean
+  hallucinated_file_or_symbol_count: integer
+  unrelated_files_changed: integer
+  repair_cycles: integer
+  human_interventions: integer
+  latency_seconds: number
+  input_tokens: integer
+  output_tokens: integer
+  cost: optional_number

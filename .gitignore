@@ -43,3 +43,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# opencode
+.opencode/state/*.tmp
+.opencode/evidence/*.tmp
+.opencode/benchmarks/results/*.local.json
+__pycache__/
+*.pyc

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved Plan",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "status",
+    "objective",
+    "scope",
+    "steps",
+    "acceptance_criteria",
+    "verification_commands",
+    "risks",
+    "rollback"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PLAN_READY",
+        "PLAN_APPROVED",
+        "BLOCKED"
+      ]
+    },
+    "objective": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "allowed_files",
+        "forbidden_files",
+        "max_files_changed",
+        "max_lines_added",
+        "max_lines_deleted"
+      ],
+      "properties": {
+        "allowed_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbidden_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_files_changed": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_lines_added": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_lines_deleted": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "files"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rollback": {
+      "type": "string"
+    }
+  }
+}

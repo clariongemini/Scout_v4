@@ -1,0 +1,37 @@
+version: 1
+filesystem:
+  deny:
+    - "**/.env"
+    - "**/.env.*"
+    - "**/*.pem"
+    - "**/*.key"
+    - "**/secrets/**"
+    - "**/credentials/**"
+
+shell:
+  allow_readonly:
+    - "git status"
+    - "git diff"
+    - "git log"
+    - "git show"
+    - "rg"
+    - "grep"
+  require_approval:
+    - "package installation"
+    - "lockfile modification"
+    - "database migration"
+    - "git commit"
+    - "git push"
+    - "deployment"
+  deny:
+    - "rm -rf"
+    - "git push --force"
+    - "git reset --hard"
+    - "git clean -f"
+    - "curl | sh"
+    - "wget | sh"
+    - "credential exfiltration"
+
+network:
+  default: ask
+  production_endpoints: deny
