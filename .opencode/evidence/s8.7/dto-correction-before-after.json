@@ -1,0 +1,19 @@
+{
+  "chainStage": "dto-correction-before-after",
+  "correction": "S8.7.1",
+  "before": {
+    "dtoShape": "object {total, average}",
+    "guardClassification": "structural-only typeof check",
+    "statisticsExtractionStatus": "NULL",
+    "statisticsRowCount": null,
+    "observationsEmitted": 0
+  },
+  "after": {
+    "dtoShape": "ScrapedStatisticsTeamRow[]",
+    "guardClassification": "structural per-row validation",
+    "statisticsExtractionStatus": "EXTRACTED",
+    "statisticsRowCount": 1,
+    "observationsEmitted": 2
+  },
+  "finding_resolved": "DTO_SHAPE_MISMATCH resolved by S8.7.1"
+}

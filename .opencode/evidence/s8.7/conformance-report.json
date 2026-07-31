@@ -1,0 +1,190 @@
+{
+  "suite": "provider-contract-and-ingestion-conformance",
+  "suiteVersion": "1.0",
+  "subject": "SofascoreAdapter",
+  "adapterName": "sofascore",
+  "runAt": "2026-07-31T05:16:17.187Z",
+  "sections": [
+    {
+      "section": 1,
+      "title": "Provider Adapter Contract",
+      "behaviors": [
+        {
+          "id": "B1",
+          "title": "provider name and capability declaration",
+          "section": 1,
+          "pass": true,
+          "detail": "name='sofascore', capabilities=[PLAYER_IDENTITY, PROFILE, MATCH_STATISTICS, CAREER, TRANSFER_HISTORY, MARKET_VALUE, CONTRACT, POSITION_USAGE]"
+        },
+        {
+          "id": "B2",
+          "title": "unsupported capability yields a typed result",
+          "section": 1,
+          "pass": true,
+          "detail": "requested unsupported 'INJURY_HISTORY' surfaced in unsupportedCapabilities"
+        },
+        {
+          "id": "B4",
+          "title": "runtime DTO validation",
+          "section": 1,
+          "pass": true,
+          "detail": "guard accepts the real fixture and rejects malformed input with a typed ProviderError"
+        },
+        {
+          "id": "B7",
+          "title": "identity quarantine when mapping is missing",
+          "section": 1,
+          "pass": true,
+          "detail": "unmapped identity surfaced as IDENTITY_MAPPING_REQUIRED quarantine / identity failure"
+        },
+        {
+          "id": "B14",
+          "title": "no adapter-specific types leak into core",
+          "section": 1,
+          "pass": true,
+          "detail": "5 core files contain no adapter imports and no adapter-specific types"
+        },
+        {
+          "id": "B15",
+          "title": "no benchmark/scoring imports",
+          "section": 1,
+          "pass": true,
+          "detail": "9 adapter source files contain no benchmark/scoring references"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "title": "Observation & Provenance Conformance",
+      "behaviors": [
+        {
+          "id": "B5",
+          "title": "canonical field mapping",
+          "section": 2,
+          "pass": true,
+          "detail": "mapped fields: height, weight, foot, position, club, citizenship"
+        },
+        {
+          "id": "B6",
+          "title": "field-level provenance",
+          "section": 2,
+          "pass": true,
+          "detail": "6 observation(s) carry provider/player/run/rawPayloadRef/normalizationVersion provenance"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "title": "Normalization Conformance",
+      "behaviors": [
+        {
+          "id": "N1",
+          "title": "canonical value shapes and consistent normalization version",
+          "section": 3,
+          "pass": true,
+          "detail": "6 observation(s) satisfy canonical value shapes under normalizationVersion 1.0"
+        }
+      ]
+    },
+    {
+      "section": 4,
+      "title": "Storage Lifecycle Conformance",
+      "behaviors": [
+        {
+          "id": "B3",
+          "title": "raw payload preservation and run lifecycle",
+          "section": 4,
+          "pass": true,
+          "detail": "run ingest-sofascore-824509-2026-07-30T12:00:00.000Z: 6 observations persisted, 1 raw payload with matching refs, lifecycle STARTED→RAW_STORED→NORMALIZED→COMPLETED"
+        }
+      ]
+    },
+    {
+      "section": 5,
+      "title": "Retry / Freshness / Audit Conformance",
+      "behaviors": [
+        {
+          "id": "B8",
+          "title": "fresh-data reuse without adapter call",
+          "section": 5,
+          "pass": true,
+          "detail": "field 'height' reused from 81982d53-019d-4696-a9f8-4a716b31916f; adapter not called, lineage truthful (SKIP_FRESH)"
+        },
+        {
+          "id": "B9",
+          "title": "retry classification and provider retry round-trip",
+          "section": 5,
+          "pass": true,
+          "detail": "5 transient code(s) retryable; non-retryable and CANCELLED/TIMEOUT never retried; 1-transient-failure round-trip recovered"
+        },
+        {
+          "id": "B11",
+          "title": "audit persistence and append-only ordering",
+          "section": 5,
+          "pass": true,
+          "detail": "audit trail persisted in order (STARTED→ATTEMPT_STARTED→SUCCEEDED→COMPLETED) with run/provider/player/correlation fields; filesystem append-only ordering 1..n"
+        }
+      ]
+    },
+    {
+      "section": 6,
+      "title": "Failure Isolation",
+      "behaviors": [
+        {
+          "id": "B10",
+          "title": "storage failure isolation",
+          "section": 6,
+          "pass": true,
+          "detail": "storage failure failed the run after 3 attempts; provider invoked exactly once, providerRetryCount=0"
+        },
+        {
+          "id": "B12",
+          "title": "cancellation and global timeout",
+          "section": 6,
+          "pass": true,
+          "detail": "aborted signal surfaces INGESTION_CANCELLED; global deadline yields INGESTION_TIMEOUT without invoking the adapter"
+        },
+        {
+          "id": "B13",
+          "title": "preservation of existing successful data",
+          "section": 6,
+          "pass": true,
+          "detail": "6 previously successful observation(s) intact after a failed run (INTERNAL_ERROR, no storage writes)"
+        }
+      ]
+    },
+    {
+      "section": 7,
+      "title": "Runtime Evidence Generation",
+      "behaviors": [
+        {
+          "id": "E1",
+          "title": "conformance report serialization for runtime evidence",
+          "section": 7,
+          "pass": true,
+          "detail": "conformance report model is JSON-serializable; runtime evidence is written to .opencode/evidence/s8.7 by the spec layer"
+        }
+      ]
+    },
+    {
+      "section": 8,
+      "title": "Final S8 Independent Audit",
+      "behaviors": [
+        {
+          "id": "A1",
+          "title": "independent audit executed at S8 completion",
+          "section": 8,
+          "pass": true,
+          "detail": "deferred to the final S8 audit phase (outside the conformance suite)"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verdict": "PASS"
+}

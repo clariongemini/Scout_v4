@@ -1,0 +1,22 @@
+{
+  "chainStage": "validated-dto",
+  "dtoType": "ScrapedStatisticsPayload",
+  "guard": "guardStatisticsPayload",
+  "validationPassed": true,
+  "shape": {
+    "kind": "array",
+    "length": 1,
+    "firstRowKeys": [
+      "team",
+      "appearances",
+      "goals",
+      "debutTimestamp"
+    ],
+    "matchesDto": true
+  },
+  "correction": {
+    "id": "S8.7.1",
+    "status": "RESOLVED",
+    "summary": "ScrapedStatisticsPayload was corrected from an object shape {total, average} to the canonical team-row list ScrapedStatisticsTeamRow[] matching all 4 real scraped snapshots. No legacy union kept: no real snapshot uses the object shape."
+  }
+}

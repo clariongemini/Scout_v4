@@ -1,0 +1,79 @@
+{
+  "chainStage": "extracted-fields",
+  "player": {
+    "sofascoreId": "824509",
+    "internalId": "31826",
+    "name": "Gianluigi Donnarumma"
+  },
+  "fields": [
+    {
+      "sofastKey": "dateOfBirth",
+      "canonicalField": "dateOfBirth",
+      "present": false
+    },
+    {
+      "sofastKey": "height",
+      "canonicalField": "height",
+      "rawValue": 196,
+      "present": true
+    },
+    {
+      "sofastKey": "weight",
+      "canonicalField": "weight",
+      "rawValue": 90,
+      "present": true
+    },
+    {
+      "sofastKey": "preferredFoot",
+      "canonicalField": "foot",
+      "rawValue": "Left",
+      "present": true
+    },
+    {
+      "sofastKey": "position",
+      "canonicalField": "position",
+      "rawValue": "GK",
+      "present": true
+    },
+    {
+      "sofastKey": "team",
+      "canonicalField": "club",
+      "rawValue": "PSG",
+      "present": true
+    },
+    {
+      "sofastKey": "nationality",
+      "canonicalField": "citizenship",
+      "rawValue": "Italy",
+      "present": true
+    }
+  ],
+  "statisticsExtraction": {
+    "status": "EXTRACTED",
+    "rowCount": 1,
+    "rows": [
+      {
+        "teamId": 4707,
+        "teamName": "Italy",
+        "appearances": 83,
+        "goals": 0,
+        "debutTimestamp": 1472688000
+      }
+    ],
+    "observationsEmitted": 2,
+    "observations": [
+      {
+        "canonicalField": "matchAppearances",
+        "value": 83,
+        "valueType": "number",
+        "rawPayloadRef": "statistics/824509"
+      },
+      {
+        "canonicalField": "goals",
+        "value": 0,
+        "valueType": "number",
+        "rawPayloadRef": "statistics/824509"
+      }
+    ]
+  }
+}

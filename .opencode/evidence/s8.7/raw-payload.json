@@ -1,0 +1,46 @@
+{
+  "chainStage": "raw-snapshot",
+  "sourcePath": "/Users/ulas/Documents/scout_report_v2/scout-v4/.scraped/824509/statistics-1785067341886.json",
+  "sha256": "67a1c0acbc17ee74489a7a48d9ef1d1354b90c05ee8cc67c24aba066bca41af4",
+  "payload": {
+    "statistics": [
+      {
+        "team": {
+          "name": "Italy",
+          "slug": "italy",
+          "shortName": "Italy",
+          "gender": "M",
+          "sport": {
+            "name": "Football",
+            "slug": "football",
+            "id": 1
+          },
+          "userCount": 809594,
+          "nameCode": "ITA",
+          "ranking": 15,
+          "disabled": false,
+          "national": true,
+          "type": 0,
+          "id": 4707,
+          "teamColors": {
+            "primary": "#0066ff",
+            "secondary": "#ffffff",
+            "text": "#ffffff"
+          },
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "إيطاليا",
+              "bn": "ইতালি",
+              "hi": "इटली",
+              "ru": "Италия"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "appearances": 83,
+        "goals": 0,
+        "debutTimestamp": 1472688000
+      }
+    ]
+  }
+}

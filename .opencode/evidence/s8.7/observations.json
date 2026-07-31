@@ -1,0 +1,108 @@
+{
+  "chainStage": "observations",
+  "runId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+  "count": 6,
+  "observations": [
+    {
+      "id": "331950a0-852d-4df6-afec-d974c5f18628",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "canonicalPlayerId": "31826",
+      "provider": "sofascore",
+      "providerPlayerId": "824509",
+      "canonicalField": "height",
+      "value": {
+        "value": 196,
+        "unit": "cm"
+      },
+      "valueType": "number",
+      "status": "VALID",
+      "confidence": 1,
+      "rawPayloadRef": "player/824509",
+      "normalizationVersion": "1.0",
+      "fetchedAt": "2026-07-31T05:16:17.200Z"
+    },
+    {
+      "id": "a8ab50e9-446a-4791-a6f3-a01accd55dbf",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "canonicalPlayerId": "31826",
+      "provider": "sofascore",
+      "providerPlayerId": "824509",
+      "canonicalField": "weight",
+      "value": {
+        "value": 90,
+        "unit": "kg"
+      },
+      "valueType": "number",
+      "status": "VALID",
+      "confidence": 1,
+      "rawPayloadRef": "player/824509",
+      "normalizationVersion": "1.0",
+      "fetchedAt": "2026-07-31T05:16:17.200Z"
+    },
+    {
+      "id": "5ac0d88c-b92c-48eb-8ed1-94575b0bc469",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "canonicalPlayerId": "31826",
+      "provider": "sofascore",
+      "providerPlayerId": "824509",
+      "canonicalField": "foot",
+      "value": "left",
+      "valueType": "string",
+      "status": "VALID",
+      "confidence": 1,
+      "rawPayloadRef": "player/824509",
+      "normalizationVersion": "1.0",
+      "fetchedAt": "2026-07-31T05:16:17.200Z"
+    },
+    {
+      "id": "537b078e-a432-464d-8482-d689449bfdee",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "canonicalPlayerId": "31826",
+      "provider": "sofascore",
+      "providerPlayerId": "824509",
+      "canonicalField": "position",
+      "value": "GK",
+      "valueType": "string",
+      "status": "VALID",
+      "confidence": 1,
+      "rawPayloadRef": "player/824509",
+      "normalizationVersion": "1.0",
+      "fetchedAt": "2026-07-31T05:16:17.200Z",
+      "metadata": {
+        "positionFamily": "GK"
+      }
+    },
+    {
+      "id": "05e0b632-e364-405b-a30c-0dcf798eb869",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "canonicalPlayerId": "31826",
+      "provider": "sofascore",
+      "providerPlayerId": "824509",
+      "canonicalField": "club",
+      "value": "PSG",
+      "valueType": "string",
+      "status": "VALID",
+      "confidence": 1,
+      "rawPayloadRef": "player/824509",
+      "normalizationVersion": "1.0",
+      "fetchedAt": "2026-07-31T05:16:17.200Z"
+    },
+    {
+      "id": "9075248a-edc3-4c14-934d-025b0a3912c0",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "canonicalPlayerId": "31826",
+      "provider": "sofascore",
+      "providerPlayerId": "824509",
+      "canonicalField": "citizenship",
+      "value": [
+        "Italy"
+      ],
+      "valueType": "string",
+      "status": "VALID",
+      "confidence": 1,
+      "rawPayloadRef": "player/824509",
+      "normalizationVersion": "1.0",
+      "fetchedAt": "2026-07-31T05:16:17.200Z"
+    }
+  ]
+}

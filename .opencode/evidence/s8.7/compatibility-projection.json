@@ -1,0 +1,22 @@
+{
+  "chainStage": "compatibility-projection",
+  "projection": {
+    "height": 196,
+    "weight": 90,
+    "foot": "left",
+    "position": "GK",
+    "citizenship": [
+      "Italy"
+    ]
+  },
+  "notes": {
+    "mappedFields": [
+      "height",
+      "weight",
+      "foot",
+      "position",
+      "citizenship"
+    ],
+    "birthDateMapped": false
+  }
+}

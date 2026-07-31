@@ -1,0 +1,57 @@
+{
+  "chainStage": "normalization-results",
+  "normalizationVersion": "1.0",
+  "results": [
+    {
+      "field": "height",
+      "rawValue": 196,
+      "status": "NORMALIZED",
+      "value": {
+        "value": 196,
+        "unit": "cm"
+      },
+      "issues": []
+    },
+    {
+      "field": "weight",
+      "rawValue": 90,
+      "status": "NORMALIZED",
+      "value": {
+        "value": 90,
+        "unit": "kg"
+      },
+      "issues": []
+    },
+    {
+      "field": "foot",
+      "rawValue": "Left",
+      "status": "NORMALIZED",
+      "value": "left",
+      "issues": []
+    },
+    {
+      "field": "position",
+      "rawValue": "GK",
+      "status": "NORMALIZED",
+      "value": {
+        "code": "GK",
+        "family": "GK"
+      },
+      "issues": []
+    },
+    {
+      "field": "club",
+      "rawValue": "PSG",
+      "status": "NORMALIZED",
+      "value": "PSG",
+      "issues": []
+    },
+    {
+      "field": "citizenship",
+      "rawValue": "Italy",
+      "status": "NORMALIZED",
+      "value": "Italy",
+      "issues": []
+    }
+  ]
+}

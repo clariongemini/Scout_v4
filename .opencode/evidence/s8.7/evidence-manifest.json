@@ -1,0 +1,93 @@
+{
+  "suite": "S8.7",
+  "phase": "real Sofascore snapshot e2e chain (after S8.7.1 DTO shape correction)",
+  "player": {
+    "sofascoreId": "824509",
+    "internalId": "31826",
+    "name": "Gianluigi Donnarumma"
+  },
+  "generatedAt": "2026-07-31T05:16:17.210Z",
+  "chain": [
+    "raw-snapshot",
+    "validated-dto",
+    "extracted-fields",
+    "dto-correction-before-after",
+    "normalization-results",
+    "observations",
+    "storage-lineage",
+    "ingestion-run",
+    "compatibility-projection"
+  ],
+  "files": [
+    {
+      "name": "raw-payload.json",
+      "chainStage": "raw-snapshot",
+      "sha256": "65340f9d1fa1fd28d373086d165a84c1177687f9d7264278731a1b09a2e86012",
+      "sizeBytes": 1204
+    },
+    {
+      "name": "validated-dto.json",
+      "chainStage": "validated-dto",
+      "sha256": "e325f008ee4ff24812be79dff3de77f0e2810670014b2ed46765e36bdc7e0410",
+      "sizeBytes": 645
+    },
+    {
+      "name": "extracted-fields.json",
+      "chainStage": "extracted-fields",
+      "sha256": "2dfec3b69d8d63eaa61a26684eaf1b60fa8f32775ffc195b7ff9425de87c79c4",
+      "sizeBytes": 1644
+    },
+    {
+      "name": "dto-correction-before-after.json",
+      "chainStage": "dto-correction-before-after",
+      "sha256": "4e08ef6be9f7dd561846f8931afd391fe4879cbdac533fd6236dd7e3c15bb8ee",
+      "sizeBytes": 592
+    },
+    {
+      "name": "normalization-results.json",
+      "chainStage": "normalization-results",
+      "sha256": "5b6d447eab0bf5328a440da872528b1262e23169eb294939b39e2b3e3ca9b4df",
+      "sizeBytes": 1045
+    },
+    {
+      "name": "observations.json",
+      "chainStage": "observations",
+      "sha256": "01b9ddc8e0429d15a4ad28fa60a6dd0769c417e348659e12508ff0811c5fddd4",
+      "sizeBytes": 3312
+    },
+    {
+      "name": "storage-lineage.json",
+      "chainStage": "storage-lineage",
+      "sha256": "302ab5a508f30ced0b2cfde9e38aee695b73805bbf526680ae6aa849d20d30de",
+      "sizeBytes": 2874
+    },
+    {
+      "name": "ingestion-run.json",
+      "chainStage": "ingestion-run",
+      "sha256": "5a7e7090d873d5d875a7b4ca8f5357012a97bba92474cf3f7aef31e187256668",
+      "sizeBytes": 381
+    },
+    {
+      "name": "compatibility-projection.json",
+      "chainStage": "compatibility-projection",
+      "sha256": "8d27ff13644ec080507156001a5ed310eb26b9a72c94ab505e7f54dbd11001fd",
+      "sizeBytes": 350
+    },
+    {
+      "name": "evidence-manifest.json",
+      "chainStage": "evidence-manifest",
+      "sha256": "6e41893a2413d7d8bb8b8229463e3e01984321df96f21a5812060327f969309b",
+      "sizeBytes": 2672
+    }
+  ],
+  "corrections": [
+    {
+      "code": "DTO_SHAPE_MISMATCH",
+      "status": "RESOLVED_BY_S8_7_1",
+      "summary": "ScrapedStatisticsPayload corrected to ScrapedStatisticsTeamRow[] matching all 4 real snapshots; extractStatistics now EXTRACTED; before/after documented in dto-correction-before-after.json"
+    }
+  ],
+  "verdict": "PASS",
+  "selfSha256": "6e41893a2413d7d8bb8b8229463e3e01984321df96f21a5812060327f969309b",
+  "selfReferenceNote": "selfSha256 is the sha256 of this manifest as written WITHOUT the selfSha256 key and WITHOUT its own files entry"
+}

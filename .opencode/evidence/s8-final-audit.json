@@ -1,0 +1,72 @@
+{
+  "audit": "S8_FINAL_AUDIT",
+  "status": "PASS",
+  "phase_status": "S8_STATUS: FUNCTIONALLY_COMPLETE",
+  "audited_at": "2026-07-31",
+  "repository": "/Users/ulas/Documents/scout_report_v2/scout-v4",
+  "branch": "main",
+  "head_commit": "b037b98",
+  "scope": [
+    "S8.6 retry / freshness / audit corrections (persistent audit, fresh reuse truthfulness, retry domain separation)",
+    "S8.7 Provider Contract & Ingestion Conformance suite",
+    "S8.7.1 Sofascore Statistics DTO Shape Correction"
+  ],
+  "results": {
+    "S8.6": "PASS (287/287 tests at close; 7/7 evidence scenarios; immutable baseline declared)",
+    "S8.7": "PASS (10/10 conformance, 2/2 negative control, 1/1 e2e chain)",
+    "S8.7.1": "PASS (11/11 correction tests; DTO_SHAPE_MISMATCH resolved)",
+    "final_tests": "311/311 PASS",
+    "typecheck": "PASS",
+    "lint": "0 errors / 11 pre-existing warnings",
+    "build": "PASS",
+    "conformance": "PASS",
+    "negative_control": "PASS",
+    "e2e_evidence_chain": "PASS",
+    "s86_baseline": "PRESERVED (untouched)"
+  },
+  "evidence": {
+    "s8_7_dir": ".opencode/evidence/s8.7/",
+    "evidence_files": 12,
+    "chain": [
+      "raw-payload.json",
+      "validated-dto.json",
+      "extracted-fields.json",
+      "dto-correction-before-after.json",
+      "normalization-results.json",
+      "observations.json",
+      "storage-lineage.json",
+      "ingestion-run.json",
+      "compatibility-projection.json",
+      "evidence-manifest.json",
+      "conformance-report.json",
+      "final-report.json"
+    ],
+    "manifest_self_sha256_verified": true,
+    "projection_verified": {
+      "height": 196,
+      "weight": 90,
+      "foot": "left",
+      "position": "GK",
+      "citizenship": ["Italy"]
+    },
+    "dto_correction_before_after": {
+      "before": { "statisticsExtractionStatus": "NULL", "statisticsRowCount": null, "observationsEmitted": 0 },
+      "after": { "statisticsExtractionStatus": "EXTRACTED", "statisticsRowCount": 1, "observationsEmitted": 2 }
+    }
+  },
+  "finding_resolution": {
+    "code": "DTO_SHAPE_MISMATCH",
+    "severity": "MINOR_ARCHITECTURAL",
+    "release_blocking": false,
+    "s8_final_baseline_blocking": true,
+    "status": "RESOLVED_BY_S8.7.1"
+  },
+  "audit_conclusion": "PASS",
+  "summary": "S8 is functionally complete. The conformance suite enforces the provider contract against real data (not mocks): the Sofascore adapter passes all 16 behaviors, a deliberately broken adapter is rejected on 7 behaviors, and the real .scraped/824509 snapshot drives a 10-stage evidence chain with a verified manifest hash. The single minor-architectural finding (statistics DTO shape) was resolved by the narrow S8.7.1 correction. Git Baseline Recovery is now authorized (previously deferred).",
+  "commit_created": false,
+  "next": {
+    "order": ["GIT_BASELINE_RECOVERY", "S9_PLANNING"],
+    "git_baseline_recovery": "NOT_YET_STARTED",
+    "s9": "NOT_YET_APPROVED"
+  }
+}

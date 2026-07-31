@@ -1,0 +1,119 @@
+{
+  "REPOSITORY": "/Users/ulas/Documents/scout_report_v2/scout-v4",
+  "BRANCH": "main",
+  "HEAD_COMMIT": "b037b987d09c51d42ef3be430ca2725ff373498b",
+  "HEAD_COMMIT_SHORT": "b037b98 docs: kapsamlı sistem dokümantasyonu (878 satır)",
+  "S8.7_RESULT": {
+    "status": "PASS",
+    "checkpoint": "S8.7 (Provider Contract & Ingestion Conformance)",
+    "scope": [
+      "1 provider adapter contract conformance",
+      "2 observation & provenance conformance",
+      "3 normalization conformance",
+      "4 storage lifecycle conformance",
+      "5 retry / freshness / audit conformance",
+      "6 failure isolation",
+      "7 runtime evidence generation",
+      "8 final S8 independent audit"
+    ],
+    "behaviors": [
+      "B1 correct name + capability contract",
+      "B2 typed unsupported-capability failure",
+      "B3 raw payload preservation and run lifecycle",
+      "B4 runtime DTO validation",
+      "B5 canonical field mapping",
+      "B6 field-level provenance",
+      "B7 identity quarantine when mapping missing",
+      "B8 fresh-data reuse without adapter call",
+      "B9 retry classification and provider retry round-trip",
+      "B10 storage failure isolation",
+      "B11 audit persistence and append-only ordering",
+      "B12 cancellation and global timeout",
+      "B13 preservation of existing successful data",
+      "B14 no adapter types leaking into core",
+      "B15 no benchmark/scoring imports",
+      "N1 canonical value shapes and consistent normalization version",
+      "E1 evidence serialization",
+      "A1 final S8 independent audit"
+    ],
+    "suite_files": [
+      "tests/providers/conformance/harness.ts",
+      "tests/providers/conformance/evidence.ts",
+      "tests/providers/conformance/sofascore-subject.ts",
+      "tests/providers/conformance/negative-control.ts",
+      "tests/providers/conformance/sofascore-conformance.spec.ts",
+      "tests/providers/conformance/negative-control.spec.ts",
+      "tests/providers/conformance/e2e-chain.spec.ts",
+      "tests/providers/conformance/s87-1-dto-correction.spec.ts"
+    ],
+    "verification": {
+      "sofascore_conformance": "10/10 PASS (16 behaviors B1-B15+N1 PASS across 8 sections; conformance-report.json written as runtime evidence)",
+      "negative_control": "2/2 PASS (suite correctly detects B1,B2,B4,B5,B6,B7,B12 violations of a deliberately non-conforming adapter)",
+      "e2e_chain": "1/1 PASS (real .scraped/824509 snapshot -> 9-stage evidence chain)",
+      "s87_1_dto_correction": "11/11 PASS (tests/providers/conformance/s87-1-dto-correction.spec.ts)",
+      "all_tests": "311/311 PASS (npx playwright test tests/providers tests/unit tests/render)",
+      "typecheck": "PASS (npx tsc --noEmit)",
+      "lint": "0 errors / 11 warnings (all pre-existing; 0 in tests/providers/conformance)",
+      "build": "PASS (npm run build)"
+    }
+  },
+  "S8.7_AUDIT": {
+    "evidence_directory": ".opencode/evidence/s8.7/",
+    "evidence_files": [
+      ".opencode/evidence/s8.7/raw-payload.json",
+      ".opencode/evidence/s8.7/validated-dto.json",
+      ".opencode/evidence/s8.7/extracted-fields.json",
+      ".opencode/evidence/s8.7/normalization-results.json",
+      ".opencode/evidence/s8.7/observations.json",
+      ".opencode/evidence/s8.7/storage-lineage.json",
+      ".opencode/evidence/s8.7/ingestion-run.json",
+      ".opencode/evidence/s8.7/compatibility-projection.json",
+      ".opencode/evidence/s8.7/evidence-manifest.json",
+      ".opencode/evidence/s8.7/conformance-report.json"
+    ],
+    "chain_stages": [
+      "raw-snapshot",
+      "validated-dto",
+      "extracted-fields",
+      "normalization-results",
+      "observations",
+      "storage-lineage",
+      "ingestion-run",
+      "compatibility-projection",
+      "evidence-manifest"
+    ],
+    "projection_verified": {
+      "height": 196,
+      "weight": 90,
+      "foot": "left",
+      "position": "GK",
+      "citizenship": ["Italy"],
+      "matches": "Gianluigi Donnarumma (824509, internalId 31826) real-world profile"
+    },
+    "manifest_self_sha256_verified": true,
+    "negative_control_detected_behaviors": ["B1", "B2", "B4", "B5", "B6", "B7", "B12"],
+    "findings": [
+      {
+        "code": "DTO_SHAPE_MISMATCH",
+        "severity": "MINOR_ARCHITECTURAL",
+        "release_blocking": false,
+        "s8_final_baseline_blocking": true,
+        "status": "RESOLVED_BY_S8.7.1",
+        "summary": "The real .scraped/824509 statistics payload has 'statistics' as an Array of team rows {team, appearances, goals, debutTimestamp}, while ScrapedStatisticsPayload declared an object {total, average}. extractStatistics returned null for real data (silent statistics capability data loss).",
+        "resolution": "S8.7.1 corrected ScrapedStatisticsPayload to the canonical ScrapedStatisticsTeamRow[] shape (all 4 real snapshots use it; no legacy union kept), guardStatisticsPayload now performs structural per-row validation, extractStatistics returns EXTRACTED with rowCount=1 and buildStatisticsObservations emits 2 canonical observations (matchAppearances=83, goals=0) for player 824509. Before/after documented in .opencode/evidence/s8.7/dto-correction-before-after.json."
+      }
+    ],
+    "s87_1_correction": {
+      "id": "S8.7.1",
+      "name": "Sofascore Statistics DTO Shape Correction",
+      "status": "PASS",
+      "tests": "11/11 PASS (tests/providers/conformance/s87-1-dto-correction.spec.ts)",
+      "scope_respected": "only Sofascore statistics DTO, runtime guard/schema, statistics extractor, fixtures/tests, S8.7 evidence regeneration",
+      "forbidden_untouched": ["benchmark logic", "scoring", "field registry", "identity resolution", "cross-source verification", "storage/retry/audit", "adapter refactor"],
+      "before": { "statisticsExtractionStatus": "NULL", "statisticsRowCount": null, "observationsEmitted": 0 },
+      "after": { "statisticsExtractionStatus": "EXTRACTED", "statisticsRowCount": 1, "observationsEmitted": 2 }
+    },
+    "audit_conclusion": "PASS",
+    "audit_summary": "S8.7 delivered the reusable conformance harness (16 behaviors B1-B15+N1 + E1/A1), negative control proving the suite fails violations, and a real-snapshot e2e evidence chain (self-sha verified). S8.7.1 resolved the DTO_SHAPE_MISMATCH finding within the narrow approved scope. 311/311 tests, tsc PASS, lint 0e/11w pre-existing, build PASS. S8.6 immutable baseline untouched. No commit created (Git Baseline Recovery now authorized)."
+  }
+}

@@ -1,11 +1,89 @@
 {
-  "status": "BLOCKED",
-  "gates": [],
-  "acceptance_criteria": [],
-  "failures": [
+  "status": "PASS",
+  "phase": "S8.7.1_COMPLETE",
+  "verified_at": "2026-07-31",
+  "gates": [
     {
-      "class": "CONTEXT_INSUFFICIENT",
-      "summary": "Verification has not run."
+      "name": "format",
+      "command": "",
+      "status": "NOT_RUN",
+      "exit_code": null,
+      "duration_seconds": 0.0,
+      "summary": "Not configured."
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": "0 errors, 11 warnings (all pre-existing: scripts + <img> + ingestion.spec unused imports). 0 warnings in tests/providers/conformance."
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": ""
+    },
+    {
+      "name": "provider_unit_render_tests",
+      "command": "npx playwright test tests/providers tests/unit tests/render",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": "311 passed (24 conformance tests: sofascore-conformance 10 + negative-control 2 + e2e-chain 1 + s87-1-dto-correction 11)."
+    },
+    {
+      "name": "sofascore_conformance",
+      "command": "npx playwright test tests/providers/conformance/sofascore-conformance.spec.ts",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": "10/10 PASS — 16 behaviors (B1-B15 + N1) PASS across 8 sections; conformance-report.json written to .opencode/evidence/s8.7/."
+    },
+    {
+      "name": "negative_control",
+      "command": "npx playwright test tests/providers/conformance/negative-control.spec.ts",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": "2/2 PASS — suite detects B1,B2,B4,B5,B6,B7,B12 violations of a deliberately non-conforming adapter."
+    },
+    {
+      "name": "s87_e2e_chain",
+      "command": "npx playwright test tests/providers/conformance/e2e-chain.spec.ts",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": "1/1 PASS — real .scraped/824509 snapshot produces the evidence chain (raw, validated-dto, extracted-fields, dto-correction-before-after, normalization, observations, storage-lineage, ingestion-run, compatibility-projection, manifest); manifest self-sha256 independently re-verified."
+    },
+    {
+      "name": "s87_1_dto_correction",
+      "command": "npx playwright test tests/providers/conformance/s87-1-dto-correction.spec.ts",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": "11/11 PASS — real payload parses, list shape passes guard, malformed rows rejected, unknown fields preserved, extraction non-null (EXTRACTED rowCount=1), canonical observations emitted (matchAppearances=83, goals=0), empty-list vs unavailable distinct, legacy object shape rejected (no union kept), zero benchmark/scoring imports."
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "summary": ""
     }
-  ]
+  ],
+  "gate_summary": {
+    "total": 9,
+    "configured": 8,
+    "passed": 8,
+    "failed": 0,
+    "not_run": 1,
+    "blocked": 0
+  },
+  "acceptance_criteria": [],
+  "failures": []
 }

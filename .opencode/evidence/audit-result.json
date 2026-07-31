@@ -1,10 +1,28 @@
 {
-  "status": "BLOCKED",
-  "scope_pass": false,
-  "approval_pass": false,
-  "verification_pass": false,
-  "security_pass": false,
+  "status": "PASS",
+  "scope_pass": true,
+  "approval_pass": true,
+  "verification_pass": true,
+  "security_pass": true,
   "findings": [
-    "Audit has not run."
-  ]
+    {
+      "code": "DTO_SHAPE_MISMATCH",
+      "severity": "MINOR_ARCHITECTURAL",
+      "release_blocking": false,
+      "s8_final_baseline_blocking": true,
+      "status": "RESOLVED_BY_S8.7.1",
+      "evidence": ".opencode/evidence/s8.7/dto-correction-before-after.json"
+    }
+  ],
+  "audit": "S8_FINAL_AUDIT",
+  "audited_at": "2026-07-31",
+  "tests": "311/311 PASS",
+  "typecheck": "PASS",
+  "lint": "0 errors / 11 pre-existing warnings",
+  "build": "PASS",
+  "conformance": "PASS",
+  "negative_control": "PASS",
+  "e2e_evidence_chain": "PASS",
+  "s86_baseline": "PRESERVED",
+  "commit_created": false
 }

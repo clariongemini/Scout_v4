@@ -1,0 +1,8 @@
+{
+  "runId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+  "previousStatus": "STARTED",
+  "nextStatus": "RAW_STORED",
+  "timestamp": "2026-07-31T05:16:17.204Z",
+  "attempt": 2,
+  "id": "beeb6e7c-865a-4e72-8e77-86526ae41aea"
+}

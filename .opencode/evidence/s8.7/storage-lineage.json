@@ -1,0 +1,104 @@
+{
+  "chainStage": "storage-lineage",
+  "storageMode": "filesystem",
+  "basePath": "/Users/ulas/Documents/scout_report_v2/scout-v4/.opencode/evidence/s8.7/storage",
+  "run": {
+    "status": "COMPLETED",
+    "startedAt": "2026-07-31T05:16:17.198Z",
+    "completedAt": "2026-07-31T05:16:17.205Z"
+  },
+  "runEvents": [
+    {
+      "nextStatus": "STARTED",
+      "timestamp": "2026-07-31T05:16:17.198Z",
+      "attempt": 1
+    },
+    {
+      "previousStatus": "STARTED",
+      "nextStatus": "RAW_STORED",
+      "timestamp": "2026-07-31T05:16:17.204Z",
+      "attempt": 2
+    },
+    {
+      "previousStatus": "RAW_STORED",
+      "nextStatus": "NORMALIZED",
+      "timestamp": "2026-07-31T05:16:17.205Z",
+      "attempt": 3
+    },
+    {
+      "previousStatus": "NORMALIZED",
+      "nextStatus": "COMPLETED",
+      "timestamp": "2026-07-31T05:16:17.205Z",
+      "attempt": 4
+    }
+  ],
+  "rawPayload": [
+    {
+      "id": "1b8a3a95-fe19-410f-b036-a1295b24117a",
+      "checksum": "aa63ea1cf25f52368ae6c4704a2c36ecbf69cae4419615ddc3cf7922570a0158",
+      "externalId": "824509",
+      "payload": {
+        "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+        "resultStatus": "COMPLETED",
+        "observationCount": 6,
+        "quarantinedCount": 0,
+        "rawPayloadRefs": [
+          "player/824509",
+          "player/824509",
+          "player/824509",
+          "player/824509",
+          "player/824509",
+          "player/824509"
+        ],
+        "startedAt": "2026-07-31T05:16:17.200Z",
+        "completedAt": "2026-07-31T05:16:17.200Z",
+        "unsupportedCapabilities": []
+      },
+      "receivedAt": "2026-07-31T05:16:17.201Z"
+    }
+  ],
+  "audit": [
+    {
+      "eventType": "STARTED",
+      "attemptDomain": "provider",
+      "attemptNumber": 1,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": [],
+      "createdAt": "2026-07-31T05:16:17.199Z"
+    },
+    {
+      "eventType": "ATTEMPT_STARTED",
+      "attemptDomain": "provider",
+      "attemptNumber": 1,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": [],
+      "createdAt": "2026-07-31T05:16:17.200Z"
+    },
+    {
+      "eventType": "SUCCEEDED",
+      "attemptDomain": "provider",
+      "attemptNumber": 1,
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": [],
+      "createdAt": "2026-07-31T05:16:17.201Z"
+    },
+    {
+      "eventType": "COMPLETED",
+      "attemptDomain": "provider",
+      "attemptNumber": 1,
+      "terminalReason": "SUCCESS",
+      "adapterCalled": true,
+      "rawPayloadStored": true,
+      "observationsWritten": 6,
+      "reusedObservationIds": [],
+      "createdAt": "2026-07-31T05:16:17.206Z"
+    }
+  ],
+  "quarantinedCount": 0
+}
