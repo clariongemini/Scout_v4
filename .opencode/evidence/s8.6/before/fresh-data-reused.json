@@ -1,0 +1,55 @@
+{
+  "scenario": "fresh-data-reused",
+  "runId": "ingest-sofascore-824509-2026-01-15T10:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "SKIP_FRESH"
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> RAW_STORED",
+    "RAW_STORED -> NORMALIZED",
+    "NORMALIZED -> COMPLETED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null
+    },
+    {
+      "status": "SKIP_FRESH",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null
+    }
+  ],
+  "rawPayloadRefs": [],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [],
+  "providerRetryCount": 0,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "COMPLETED",
+  "terminalReason": "NOT_RECORDED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=COMPLETED",
+    "stateTransitions=STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+    "adapter.calls=0",
+    "BUG CAPTURED: adapter not called (0) but stateTransitions include RAW_STORED>NORMALIZED>COMPLETED",
+    "BUG CAPTURED: no raw payload write and no observation write occurred, yet RAW_STORED and NORMALIZED are recorded",
+    "BUG CAPTURED: reusedObservationIds empty and terminalReason NOT_RECORDED (no FRESH_DATA_REUSED lineage)"
+  ]
+}

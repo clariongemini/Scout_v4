@@ -1,0 +1,69 @@
+{
+  "scenario": "success-after-retry",
+  "runId": "ingest-sofascore-824509-2026-01-15T10:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "RETRY",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "SUCCESS",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> RAW_STORED",
+    "RAW_STORED -> NORMALIZED",
+    "NORMALIZED -> COMPLETED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null
+    },
+    {
+      "status": "RETRY",
+      "attempt": 1,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "status": "SUCCESS",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": 0
+    }
+  ],
+  "rawPayloadRefs": [],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [],
+  "providerRetryCount": 1,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "COMPLETED",
+  "terminalReason": "NOT_RECORDED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=COMPLETED",
+    "stateTransitions=STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+    "adapter.calls=2",
+    "expected adapter.calls=2 (1 failure + 1 success)",
+    "expected providerRetryCount=1 (single RETRY audit event)",
+    "observed stateTransitions STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+    "NOTE: RAW_STORED/NORMALIZED are recorded but no raw payload or observation was actually stored (rawPayloadRefs/writtenObservationIds empty)"
+  ]
+}

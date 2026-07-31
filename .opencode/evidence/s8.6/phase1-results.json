@@ -1,0 +1,121 @@
+{
+  "phase": "S8.6_PHASE1_BASELINE_REPRODUCTION",
+  "timestamp": "2026-07-31T00:00:00.000Z",
+  "repository": "/Users/ulas/Documents/scout_report_v2/scout-v4",
+  "headCommit": "b037b98",
+  "results": [
+    {
+      "command": "npx playwright test tests/providers/ingestion.spec.ts --reporter=list",
+      "exitCode": 0,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 810,
+      "failingAssertions": [],
+      "infrastructureError": null
+    },
+    {
+      "command": "npx playwright test tests/providers/ --reporter=list",
+      "exitCode": 0,
+      "passed": 176,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1000,
+      "failingAssertions": [],
+      "infrastructureError": null
+    },
+    {
+      "command": "npx playwright test tests/unit/ --reporter=list",
+      "exitCode": 0,
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 448,
+      "failingAssertions": [],
+      "infrastructureError": null
+    },
+    {
+      "command": "npx playwright test tests/render/ --reporter=list",
+      "exitCode": 0,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 502,
+      "failingAssertions": [],
+      "infrastructureError": null
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "exitCode": 1,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "durationMs": null,
+      "failingAssertions": [
+        "src/lib/providers/storage/database-audit-store.ts(11,9): error TS2353: Object literal may only specify known properties, and 'request_id' does not exist in type 'never[]'.",
+        "src/lib/providers/storage/database-audit-store.ts(32,17): error TS2339: Property 'id' does not exist on type 'never'.",
+        "src/lib/providers/storage/database-audit-store.ts(87,7): error TS2322: Type 'number' is not assignable to type 'string[]'.",
+        "src/lib/providers/storage/database-audit-store.ts(87,29): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.",
+        "src/lib/providers/storage/database-audit-store.ts(87,72): error TS18050: The value 'undefined' cannot be used here."
+      ],
+      "infrastructureError": null,
+      "rootCause": "Database type (src/lib/supabase/types.ts) has no 'ingestion_audit_events' table definition; database-audit-store.ts is untracked and was added without its schema."
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "durationMs": null,
+      "failingAssertions": [],
+      "infrastructureError": null,
+      "summary": "0 errors, 18 warnings (claimed report said 3 pre-existing warnings)"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 1,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "durationMs": null,
+      "failingAssertions": [
+        "Failed to type check. src/lib/providers/storage/database-audit-store.ts:11:9 'request_id' does not exist in type 'never[]'."
+      ],
+      "infrastructureError": null,
+      "rootCause": "Same as tsc --noEmit"
+    },
+    {
+      "command": "CI=1 npx playwright test -c tests/e2e/playwright.config.ts --reporter=list",
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": null,
+      "failingAssertions": [],
+      "infrastructureError": "browserType.launch: Executable doesn't exist at ~/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      "classification": "INFRASTRUCTURE_BLOCKED (missing browser binaries; no browsers installed in ms-playwright cache)"
+    }
+  ],
+  "claimed": {
+    "NON_E2E_TESTS": "267 PASS",
+    "E2E_TESTS": "4 INFRASTRUCTURE_FAILED",
+    "TYPECHECK": "PASS",
+    "LINT": "0 errors / 3 pre-existing warnings",
+    "BUILD": "PASS",
+    "S6_BASELINE": "PRESERVED"
+  },
+  "actual": {
+    "NON_E2E_TESTS": "267 PASS (reproduced: 176 provider + 60 unit + 31 render)",
+    "E2E_TESTS": "4 INFRASTRUCTURE_BLOCKED (reproduced: missing chromium binaries)",
+    "TYPECHECK": "FAIL (5 errors in src/lib/providers/storage/database-audit-store.ts)",
+    "LINT": "0 errors / 18 warnings (reproduced; claim of 3 warnings is NOT reproducible)",
+    "BUILD": "FAIL (type-check stage, same database-audit-store.ts root cause)",
+    "S6_BASELINE": "NOT VERIFIED (7 no-explicit-any warnings in tests/providers/storage.spec.ts; src/ layer not yet isolated)"
+  },
+  "mismatch": {
+    "summary": "Claimed baseline NOT fully reproducible. TYPECHECK and BUILD fail solely due to untracked src/lib/providers/storage/database-audit-store.ts referencing an undefined 'ingestion_audit_events' table in the Database type. LINT warning count differs (18 actual vs 3 claimed).",
+    "filesInvolved": ["src/lib/providers/storage/database-audit-store.ts", "src/lib/supabase/types.ts"],
+    "allFailuresInS86Scope": true
+  }
+}

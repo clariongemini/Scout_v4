@@ -1,0 +1,554 @@
+{
+  "plan_id": "S7-RENDER-API-SECURITY-HARDENING",
+  "status": "HUMAN_APPROVED",
+  "approved_at": "2026-07-30T13:45:00+03:00",
+  "approval_record": {
+    "approver": "HUMAN",
+    "dependencies": {
+      "zod": {
+        "approved": true,
+        "purpose": "strict render request validation, trusted configuration validation",
+        "prohibited": ["z.any() usage", "internal domain model coupling"]
+      },
+      "@upstash/redis": {
+        "approved": true,
+        "purpose": "distributed nonce replay prevention, distributed production rate limiting",
+        "prohibited": ["fail-open in production", "raw secret logging", "ham API key/nonce in keys"]
+      }
+    },
+    "prohibited_global": [
+      "process-local production replay guarantees",
+      "Origin-header-based navigation",
+      "optional production HMAC",
+      "raw secret logging",
+      "silent dependency substitution"
+    ]
+  },
+  "deployment_profiles": {
+    "vercel": {
+      "runtime": "Node.js (serverless function)",
+      "platform_limits": "Vercel-managed: maxDuration, memory, CPU, concurrency via vercel.json / route config",
+      "persistence": "No guaranteed shared process state; distributed KV (Upstash/Redis) required for replay and rate limiting",
+      "browser_reuse": "Warm-instance reuse is optimization only, not global shared state"
+    },
+    "self_hosted": {
+      "runtime": "Long-lived Node process (Docker)",
+      "platform_limits": "docker-compose.yml: deploy.resources.limits (memory, cpus, pids_limit), read_only, tmpfs, no-new-privileges",
+      "persistence": "In-memory structures are viable for single-process; optional Redis for multi-replica",
+      "browser_reuse": "Long-lived browser pool with isolated BrowserContext per request"
+    },
+    "notes": [
+      "All security controls MUST work correctly under Vercel serverless semantics.",
+      "Process-local state (in-memory caches, semaphores, singletons) is NEVER production security on Vercel.",
+      "Self-hosted profile extends Vercel profile with optional pooling and resource controls.",
+      "Where profiles diverge, runtime-conditional code paths are acceptable with clear guards."
+    ]
+  },
+  "objective": "Hardening of POST /api/render endpoint against SSRF, replay, timing, resource exhaustion, and information disclosure attacks — with deployment-model-aware controls that hold under Vercel serverless semantics.",
+  "scope": {
+    "allowed_files": [
+      "src/app/api/render/route.ts",
+      "src/middleware.ts",
+      "src/lib/render/**",
+      "src/types/render.ts",
+      "tests/render/**",
+      "vercel.json",
+      "docker-compose.yml",
+      ".env.local.example",
+      ".opencode/**"
+    ],
+    "new_dependencies_pending_approval": [
+      "@upstash/redis — distributed replay store (production)",
+      "zod — request body schema validation"
+    ],
+    "existing_dependencies_reused": [
+      "playwright (already present)",
+      "next (already present)",
+      "crypto (Node.js built-in)"
+    ],
+    "forbidden_files": [".env", "node_modules/**", ".next/**"],
+    "max_files_changed": 25,
+    "max_lines_added": 800,
+    "max_lines_deleted": 100
+  },
+  "checkpoints": [
+    {
+      "id": "CP1",
+      "title": "Deployment Model and Threat Model Documentation",
+      "description": "Document the two deployment profiles (Vercel serverless vs self-hosted Docker) with explicit guarantees and limitations of each security control under each profile.",
+      "deliverables": [
+        "Threat model matrix per deployment profile (STRIDE)",
+        "Documented boundary of what process-local state CAN and CANNOT guarantee on Vercel",
+        "Decision log for each security control (why this approach, what it does not cover)"
+      ],
+      "files": [".opencode/state/s7-plan.json"]
+    },
+    {
+      "id": "CP2",
+      "title": "Trusted Render Origin + Network Request Policy",
+      "description": "Eliminate SSRF via three-layer defense: fixed internal origin, redirect validation, subresource allowlist.",
+      "architectural_rules": [
+        "Origin header NEVER participates in URL construction for navigation",
+        "RENDER_INTERNAL_ORIGIN env var is the sole trusted base URL",
+        "Startup validation: RENDER_INTERNAL_ORIGIN must be a valid HTTPS (or localhost HTTP) origin"
+      ],
+      "implementation": {
+        "trusted_origin": {
+          "env_var": "RENDER_INTERNAL_ORIGIN",
+          "default_dev": "http://127.0.0.1:3000",
+          "default_prod": "https://scout-v4-nu.vercel.app",
+          "validation": "new URL(origin) — must be http or https, no path, no userinfo, no wildcard"
+        },
+        "url_construction": {
+          "path": "new URL(`/reports/${validatedReportId}`, RENDER_INTERNAL_ORIGIN)",
+          "post_validation": "url.origin === RENDER_INTERNAL_ORIGIN — if mismatch, abort"
+        },
+        "redirect_policy": {
+          "page.on('response')": "check response.status() in 3xx range",
+          "page.on('request')": "check final request.url() origin === RENDER_INTERNAL_ORIGIN",
+          "violation": "close page, return 403 render_navigation_aborted"
+        },
+        "subresource_allowlist": {
+          "route interception": "page.route('**', handler)",
+          "allowed_protocols": ["http:", "https:"],
+          "denied_protocols": ["file:", "data:", "blob:", "chrome:", "chrome-extension:", "about:"],
+          "allowed_origins": [RENDER_INTERNAL_ORIGIN, "https://img.sofascore.com", "https://cdn.sofascore.com"],
+          "private_network_block": "deny RFC 1918, RFC 4193, loopback, link-local unless origin === RENDER_INTERNAL_ORIGIN and IP === 127.0.0.1",
+          "violation": "abort request, return 403"
+        },
+        "ssrf_protection_tests": [
+          "Origin header ignored for URL construction",
+          "reportId with //evil.com blocked by regex",
+          "Redirect to external URL abort",
+          "Subresource request to private IP blocked",
+          "data: URI in subresource blocked"
+        ]
+      },
+      "files": [
+        "src/app/api/render/route.ts",
+        "src/lib/render/network-policy.ts",
+        "tests/render/ssrf.spec.ts"
+      ]
+    },
+    {
+      "id": "CP3",
+      "title": "Canonical Request Signing + Timing-Safe Auth",
+      "description": "Consolidate auth into a single authoritative module under src/lib/render/auth/. Middleware may fast-reject but route always re-verifies using the same module.",
+      "architecture": "src/lib/render/auth/",
+      "files_to_create": [
+        "src/lib/render/auth/canonical-request.ts",
+        "src/lib/render/auth/signature.ts",
+        "src/lib/render/auth/replay-store.ts",
+        "src/lib/render/auth/request-authenticator.ts",
+        "src/lib/render/auth/types.ts"
+      ],
+      "canonical_payload_v1": {
+        "fields": [
+          "HTTP_METHOD",
+          "CANONICAL_PATH",
+          "TIMESTAMP",
+          "NONCE",
+          "IDEMPOTENCY_KEY (optional)",
+          "SHA256_RAW_BODY"
+        ],
+        "encoding": "UTF-8, LF-separated, no trailing newline",
+        "raw_body_preservation": "HMAC computed over canonical payload of raw bytes, NOT re-parsed JSON"
+      },
+      "crypto_rules": [
+        "crypto.timingSafeEqual() for ALL comparisons (API key, HMAC signature)",
+        "Buffer length normalization before timingSafeEqual — same-length buffers required",
+        "No early returns or conditional branches based on partial comparison results",
+        "Reject if HMAC_SECRET is unset (fail-close, not fail-open)"
+      ],
+      "header_requirements": {
+        "x-timestamp": "required, integer UNIX ms, ±5min tolerance",
+        "x-nonce": "required, UUIDv4 or server-generated challenge",
+        "x-signature": "required, hex-encoded HMAC-SHA256 of canonical payload",
+        "x-api-key": "required (middleware check + route re-verify)",
+        "x-idempotency-key": "optional (reserved for future full idempotency)"
+      },
+      "middleware_role": "Fast preflight: reject requests missing headers or with expired timestamps. Does NOT duplicate auth logic.",
+      "files": [
+        "src/middleware.ts",
+        "src/lib/render/auth/*.ts",
+        "src/app/api/render/route.ts"
+      ]
+    },
+    {
+      "id": "CP4",
+      "title": "Distributed Replay Protection",
+      "description": "nonce-based replay protection using atomic distributed store in production, in-memory TTL for development.",
+      "nonce_requirements": {
+        "purpose": "Prevent replay of same signed request — one-time use",
+        "ttl": "300 seconds (matches timestamp tolerance)",
+        "production_store": "Upstash Redis (or equivalent durable KV) — SET nonce value NX EX 300",
+        "development_store": "In-memory Map with TTL cleanup",
+        "consumption": "Atomic: SET NX fails if nonce already exists → 403 nonce_already_used",
+        "scope": "Per-service (shared across instances via Redis)"
+      },
+      "idempotency_key_scope": "Deferred to future stage. In S7, idempotency-key is accepted but not enforced (reserved header).",
+      "files": [
+        "src/lib/render/auth/replay-store.ts",
+        "src/lib/render/auth/replay-store-upstash.ts",
+        "src/lib/render/auth/replay-store-memory.ts",
+        "src/app/api/render/route.ts",
+        "package.json (if Upstash added)",
+        "tests/render/replay.spec.ts"
+      ]
+    },
+    {
+      "id": "CP5",
+      "title": "Strict Raw-Body and Schema Validation",
+      "description": "Byte-level body cap before parse, schema validation after parse.",
+      "body_size_policy": {
+        "max_bytes": 16384,
+        "enforcement": "Read request body with byte cap; do NOT trust Content-Length alone",
+        "overflow_response": "413 — payload_too_large",
+        "raw_body_preservation": "Store raw bytes before parse for HMAC verification"
+      },
+      "schema_validation": {
+        "approach": "Schema validation via type guards or manual parser (Zod pending dependency approval).",
+        "fields": {
+          "reportId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "max_length": 64,
+            "required": true
+          },
+          "outputFormat": {
+            "type": "string",
+            "enum": ["pdf", "png"],
+            "required": false,
+            "default": "pdf"
+          }
+        },
+        "reject_unknown_keys": true,
+        "body_type": "plain object only (reject arrays, primitives)"
+      },
+      "schema_option_1_type_guards": "Extend existing type guard pattern — no new dependency",
+      "schema_option_2_zod": "Add zod — requires human approval; simpler, declarative, better error messages",
+      "files": [
+        "src/lib/render/validate-request.ts",
+        "src/app/api/render/route.ts",
+        "tests/render/validation.spec.ts"
+      ]
+    },
+    {
+      "id": "CP6",
+      "title": "Render Lifecycle, Timeout and Cancellation",
+      "description": "Deterministic render lifecycle with hard timeouts, cancellation, and cleanup at every stage.",
+      "timeouts": {
+        "total_request": "60000 ms (enforced via Promise.race with AbortController)",
+        "page_goto": "30000 ms (existing, preserved)",
+        "page_screenshot": "15000 ms",
+        "page_pdf": "30000 ms",
+        "browser_launch": "15000 ms (self-hosted only)"
+      },
+      "lifecycle": {
+        "1": "Validate request (CP5)",
+        "2": "Authenticate (CP3 + CP4)",
+        "3": "Acquire browser context (CP7)",
+        "4": "Navigate to trusted URL (CP2)",
+        "5": "Wait for network idle",
+        "6": "Render (PDF or screenshot)",
+        "7": "Validate output size (CP8)",
+        "8": "Return response",
+        "finally": "Close browser context + page (always)",
+        "abort": "AbortController.signal propagated to all async stages"
+      },
+      "cleanup_guarantees": [
+        "page.close() always called (not just browser.close())",
+        "BrowserContext.close() before browser.close()",
+        "finally block catches and logs cleanup errors without masking original error"
+      ],
+      "files": [
+        "src/lib/render/render-lifecycle.ts",
+        "src/app/api/render/route.ts",
+        "tests/render/lifecycle.spec.ts"
+      ]
+    },
+    {
+      "id": "CP7",
+      "title": "Deployment-Aware Browser Reuse and Concurrency",
+      "description": "Browser lifecycle adapted to deployment model. Self-hosted uses pooled browser; Vercel uses per-request launch with more limited guarantees.",
+      "self_hosted_strategy": {
+        "pattern": "Long-lived browser pool (2-3 instances)",
+        "context_per_request": "browser.newContext() — isolated storage, cookies, etc.",
+        "concurrency_guard": "Local semaphore (max 2 concurrent renders)",
+        "health_check": "Periodic navigatable check; restart on failure",
+        "idle_timeout": "Close browser after 5 min idle; re-launch on next request",
+        "files": [
+          "src/lib/render/browser-pool.ts"
+        ]
+      },
+      "vercel_strategy": {
+        "pattern": "Per-request launch (no pooling across instances)",
+        "context_per_request": "Direct page creation (context not needed for single-page render)",
+        "instance_concurrency_guard": "Per-instance counter (best-effort, no cross-instance guarantees)",
+        "limitation_note": "Global max-concurrency cannot be enforced on Vercel. Platform-level limits apply (Vercel max concurrent executions).",
+        "cold_start_note": "Browser launch adds ~1-3s latency on cold start. Accepted trade-off.",
+        "files": [
+          "src/lib/render/browser-manager.ts"
+        ]
+      },
+      "shared_lifecycle": {
+        "browser_launch_args": [
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+          "--disable-dev-shm-usage",
+          "--disable-gpu",
+          "--single-process"
+        ],
+        "page_close": "Always in finally block",
+        "browser_close": "Always in finally block (self-hosted: return to pool; Vercel: dispose)"
+      },
+      "files": [
+        "src/lib/render/browser-manager.ts",
+        "src/lib/render/browser-pool.ts",
+        "src/app/api/render/route.ts"
+      ]
+    },
+    {
+      "id": "CP8",
+      "title": "Rate Limiting and Resource Controls",
+      "description": "Multi-layer rate limiting, per-format response size limits, and platform-level resource configuration.",
+      "rate_limiting": {
+        "layer_1_platform": "Vercel Firewall / WAF rate limit (configured in Vercel dashboard)",
+        "layer_2_distributed": "Per-api-key token bucket via Upstash Redis (production) or in-memory (development)",
+        "layer_3_instance": "Per-instance concurrency guard (best-effort local semaphore)",
+        "ip_handling": "Use trustable IP from Vercel header (x-vercel-forwarded-for or x-forwarded-for first trustable proxy)",
+        "rate_limit_response": "429 — rate_limit_exceeded with Retry-After header"
+      },
+      "response_size_limits": {
+        "pdf_limit_bytes": 10485760,
+        "png_limit_bytes": 5242880,
+        "enforcement": "Buffer.byteLength check after render, before response",
+        "on_exceeded": "Log size, return 413 — response_too_large (do NOT return the oversized buffer)",
+        "baseline_measurement": "Log actual PDF/PNG sizes during testing to validate limits"
+      },
+      "resource_config": {
+        "vercel": {
+          "maxDuration": 60,
+          "memory": 1024,
+          "regions": ["iad1"]
+        },
+        "self_hosted": {
+          "docker_compose": {
+            "memory_limit": "1g",
+            "cpus": 1,
+            "pids_limit": 100,
+            "read_only": true,
+            "tmpfs": ["/tmp:size=64M"],
+            "no_new_privileges": true
+          },
+          "node_options": "--max-old-space-size=512"
+        }
+      },
+      "files": [
+        "src/lib/render/rate-limiter.ts",
+        "src/lib/render/rate-limiter-upstash.ts",
+        "src/lib/render/rate-limiter-memory.ts",
+        "src/lib/render/response-size-validator.ts",
+        "vercel.json",
+        "docker-compose.yml",
+        "tests/render/rate-limit.spec.ts",
+        "tests/render/resource.spec.ts"
+      ]
+    },
+    {
+      "id": "CP9",
+      "title": "Structured Logging and Safe Error Contract",
+      "description": "Observability without information disclosure. Every request generates a structured log entry; errors return stable codes with requestId.",
+      "log_schema": {
+        "included": [
+          "requestId",
+          "timestamp",
+          "event",
+          "route",
+          "method",
+          "status",
+          "durationMs",
+          "reportIdHash",
+          "apiKeyIdHash",
+          "outputFormat",
+          "renderPhase",
+          "errorCode"
+        ],
+        "redacted": [
+          "API key",
+          "HMAC secret",
+          "signature",
+          "full nonce value",
+          "raw request body",
+          "user-facing error detail"
+        ],
+        "stack_trace": "Logged server-side (redacted from user response)",
+        "output": "JSON structured (one line per event)"
+      },
+      "error_contract": {
+        "stable_error_codes": [
+          "unauthorized — 401",
+          "missing_timestamp — 403",
+          "invalid_timestamp — 403",
+          "invalid_signature — 403",
+          "nonce_already_used — 403",
+          "origin_not_allowed — 403",
+          "render_navigation_aborted — 403",
+          "invalid_json — 400",
+          "invalid_reportId — 400",
+          "reportId_required — 400",
+          "payload_too_large — 413",
+          "response_too_large — 413",
+          "rate_limit_exceeded — 429",
+          "render_failed — 500"
+        ],
+        "user_response": {
+          "error": "<stable_error_code>",
+          "requestId": "<uuid>",
+          "timestamp": "<iso8601>"
+        },
+        "no_detail_field": "Internal error details, stack traces, and Playwright errors are NEVER returned to the client."
+      },
+      "files": [
+        "src/lib/render/logger.ts",
+        "src/app/api/render/route.ts",
+        "src/middleware.ts",
+        "tests/render/error-contract.spec.ts"
+      ]
+    },
+    {
+      "id": "CP10",
+      "title": "Security, Abuse, Concurrency and Artifact Tests",
+      "description": "Comprehensive test suite covering all security controls, abuse scenarios, concurrent behavior, and output artifact validation.",
+      "test_categories": [
+        {
+          "category": "ssrf",
+          "tests": [
+            "Origin header is ignored for URL construction",
+            "reportId with //evil.com returns 400",
+            "Redirect to external domain aborts render",
+            "Subresource request to private IP (10.x.x.x) blocked",
+            "data: URI in subresource blocked",
+            "file: URI in subresource blocked",
+            "Redirect chain ending at external domain aborted"
+          ]
+        },
+        {
+          "category": "auth",
+          "tests": [
+            "Valid HMAC + timestamp + nonce → 200",
+            "Invalid signature → 403",
+            "Missing x-signature → 403",
+            "Missing x-nonce → 403",
+            "Missing x-timestamp → 403",
+            "Expired timestamp → 403",
+            "Replayed nonce → 403 (within TTL)",
+            "Expired nonce (after TTL) → accepted (new nonce)"
+          ]
+        },
+        {
+          "category": "validation",
+          "tests": [
+            "Empty body → 400",
+            "Oversized body (16KB+) → 413",
+            "Invalid reportId format → 400",
+            "reportId exceeding max length → 400",
+            "Unknown fields in body → 400 (reject)",
+            "Array as body → 400 (reject)",
+            "Null body → 400"
+          ]
+        },
+        {
+          "category": "lifecycle",
+          "tests": [
+            "Successful PDF render returns application/pdf",
+            "Successful PNG render returns image/png",
+            "Timeout abort returns 500 render_failed",
+            "Page close always called (use spy)",
+            "Browser close always called (use spy)"
+          ]
+        },
+        {
+          "category": "output",
+          "tests": [
+            "PDF size within limit",
+            "PNG size within limit",
+            "PDF is valid PDF (magic bytes %PDF)",
+            "PNG is valid PNG (magic bytes PNG)"
+          ]
+        },
+        {
+          "category": "rate_limit",
+          "tests": [
+            "Single request within limit → 200",
+            "Burst exceeding per-key limit → 429",
+            "Different api-keys independently rate-limited"
+          ]
+        },
+        {
+          "category": "error_contract",
+          "tests": [
+            "500 error never includes detail field",
+            "All error responses include requestId",
+            "All error responses include timestamp",
+            "No stack trace in any user-facing response"
+          ]
+        }
+      ],
+      "files": [
+        "tests/render/ssrf.spec.ts",
+        "tests/render/auth.spec.ts",
+        "tests/render/validation.spec.ts",
+        "tests/render/lifecycle.spec.ts",
+        "tests/render/output.spec.ts",
+        "tests/render/rate-limit.spec.ts",
+        "tests/render/error-contract.spec.ts",
+        "tests/render/playwright.config.ts"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    "CP1: Threat model documented per deployment profile with explicit control boundaries",
+    "CP2: SSRF closed — no Origin header in URL construction, redirect/subresource validation active",
+    "CP3: Auth consolidated in single module; timingSafeEqual used for all comparisons; fail-close on missing secret",
+    "CP4: Nonce replay protection works atomically (Upstash in prod, memory in dev)",
+    "CP5: Body size enforced at raw byte level; schema validation rejects invalid inputs",
+    "CP6: Render lifecycle with timeout, abort, and guaranteed cleanup",
+    "CP7: Browser strategy adapted to deployment model with documented limitations",
+    "CP8: Rate limiting at 3 layers; response size limits per format; platform resource config documented",
+    "CP9: Structured logging with redaction; stable error codes; no internal details leaked",
+    "CP10: Test suite covers SSRF, auth, validation, lifecycle, output, rate-limit, and error-contract categories",
+    "S5 and S6 baselines preserved: 60/60 tests, typecheck, build, 0 no-explicit-any",
+    "All new dependencies (Zod, Upstash) explicitly approved before inclusion"
+  ],
+  "verification_commands": [
+    "npm run lint",
+    "npx tsc --noEmit",
+    "npx playwright test tests/unit/ --reporter=list",
+    "npm run build",
+    "npx playwright test tests/render/ --reporter=list",
+    "python3 .opencode/scripts/run_quality_gates.py"
+  ],
+  "dependency_approval_required": [
+    {
+      "name": "zod",
+      "purpose": "Request body schema validation",
+      "alternatives": "Manual type guards (no new dependency)",
+      "decision": "PENDING"
+    },
+    {
+      "name": "@upstash/redis",
+      "purpose": "Distributed atomic replay store and rate limiter (production)",
+      "alternatives": "In-memory stores (dev only) or Vercel KV",
+      "decision": "PENDING"
+    }
+  ],
+  "risks": [
+    "S7 adds 2-3 new dependencies (Zod, Upstash Redis) — governance approval gates required",
+    "Upstash/Redis is an external service dependency for production replay/rate-limit — introduces latency and availability considerations",
+    "Browser launch per request on Vercel adds ~1-3s cold start latency — acceptable for render endpoint (not user-facing)",
+    "Test suite for render API requires Playwright-to-Playwright mocking (complex but isolated)",
+    "Network policy route interception may break legitimate subresource loads — must be verified with real report pages"
+  ],
+  "rollback": "Revert all S7 changes: git revert <s7-commit>; remove src/lib/render/ directory; restore route.ts, middleware.ts, docker-compose.yml, vercel.json"
+}

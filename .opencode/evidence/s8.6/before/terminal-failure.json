@@ -1,0 +1,92 @@
+{
+  "scenario": "terminal-failure",
+  "runId": "ingest-sofascore-824509-2026-01-15T11:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 4,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "RETRY",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "RETRY",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "attempt": 3,
+      "status": "RETRY",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "attempt": 4,
+      "status": "FAILED",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> FAILED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null
+    },
+    {
+      "status": "RETRY",
+      "attempt": 1,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "status": "RETRY",
+      "attempt": 2,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "status": "RETRY",
+      "attempt": 3,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "status": "FAILED",
+      "attempt": 4,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    }
+  ],
+  "rawPayloadRefs": [],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [],
+  "providerRetryCount": 3,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "FAILED",
+  "terminalReason": "NOT_RECORDED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=FAILED",
+    "stateTransitions=STARTED>FAILED",
+    "adapter.calls=4",
+    "expected adapter.calls=4 (max attempts)",
+    "expected final attempt event FAILED, no RETRY on attempt 4",
+    "expected exactly one terminal FAILED event",
+    "auditEvents sequence: STARTED, RETRY, RETRY, RETRY, FAILED"
+  ]
+}

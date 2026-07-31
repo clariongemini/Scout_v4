@@ -1,0 +1,552 @@
+{
+  "generatedAt": "2026-07-31T04:23:16.379Z",
+  "method": "before/after evidence harness comparison (same 7 scenarios, pre-correction vs post-correction ingestion service)",
+  "scenarios": [
+    {
+      "scenario": "success-after-retry",
+      "adapterCallCount": {
+        "before": 2,
+        "after": 2
+      },
+      "stateTransitions": {
+        "before": "STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+        "after": "STARTED>RAW_STORED>NORMALIZED>COMPLETED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>RETRY>SUCCESS",
+        "after": "STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>SUCCEEDED>COMPLETED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 1,
+          "after": 1
+        },
+        "storage": {
+          "before": 0,
+          "after": 0
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 0,
+          "status": "COMPLETED",
+          "reason": "NOT_RECORDED"
+        },
+        "after": {
+          "count": 1,
+          "status": "COMPLETED",
+          "reason": "SUCCESS"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 1,
+          "writtenObservationIds": 1
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    },
+    {
+      "scenario": "terminal-failure",
+      "adapterCallCount": {
+        "before": 4,
+        "after": 4
+      },
+      "stateTransitions": {
+        "before": "STARTED>FAILED",
+        "after": "STARTED>FAILED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>RETRY>RETRY>RETRY>FAILED",
+        "after": "STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>FAILED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 3,
+          "after": 3
+        },
+        "storage": {
+          "before": 0,
+          "after": 0
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 1,
+          "status": "FAILED",
+          "reason": "NOT_RECORDED"
+        },
+        "after": {
+          "count": 1,
+          "status": "FAILED",
+          "reason": "FAILURE"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    },
+    {
+      "scenario": "fresh-data-reused",
+      "adapterCallCount": {
+        "before": 0,
+        "after": 0
+      },
+      "stateTransitions": {
+        "before": "STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+        "after": "STARTED>COMPLETED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>SKIP_FRESH",
+        "after": "STARTED>SKIP_FRESH>COMPLETED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 0,
+          "after": 0
+        },
+        "storage": {
+          "before": 0,
+          "after": 0
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 0,
+          "status": "COMPLETED",
+          "reason": "NOT_RECORDED"
+        },
+        "after": {
+          "count": 1,
+          "status": "COMPLETED",
+          "reason": "FRESH_DATA_REUSED"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [
+            "obs-prev-824509"
+          ],
+          "sourceRunId": "prev-run"
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    },
+    {
+      "scenario": "stale-refresh-failure",
+      "adapterCallCount": {
+        "before": 4,
+        "after": 4
+      },
+      "stateTransitions": {
+        "before": "STARTED>FAILED",
+        "after": "STARTED>FAILED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>RETRY>RETRY>RETRY>FAILED",
+        "after": "STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>FAILED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 3,
+          "after": 3
+        },
+        "storage": {
+          "before": 0,
+          "after": 0
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 1,
+          "status": "FAILED",
+          "reason": "NOT_RECORDED"
+        },
+        "after": {
+          "count": 1,
+          "status": "FAILED",
+          "reason": "FAILURE"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    },
+    {
+      "scenario": "cancellation-during-backoff",
+      "adapterCallCount": {
+        "before": 1,
+        "after": 1
+      },
+      "stateTransitions": {
+        "before": "STARTED>FAILED",
+        "after": "STARTED>FAILED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>RETRY",
+        "after": "STARTED>ATTEMPT_STARTED>RETRY>CANCELLED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 1,
+          "after": 1
+        },
+        "storage": {
+          "before": 0,
+          "after": 0
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 0,
+          "status": "FAILED",
+          "reason": "INGESTION_CANCELLED"
+        },
+        "after": {
+          "count": 1,
+          "status": "FAILED",
+          "reason": "CANCELLED"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    },
+    {
+      "scenario": "storage-write-failure",
+      "adapterCallCount": {
+        "before": 1,
+        "after": 1
+      },
+      "stateTransitions": {
+        "before": "STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+        "after": "STARTED>FAILED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>SUCCESS",
+        "after": "STARTED>ATTEMPT_STARTED>SUCCEEDED>FAILED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 0,
+          "after": 0
+        },
+        "storage": {
+          "before": 0,
+          "after": 3
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 0,
+          "status": "COMPLETED",
+          "reason": "NOT_RECORDED"
+        },
+        "after": {
+          "count": 1,
+          "status": "FAILED",
+          "reason": "STORAGE_WRITE_FAILED"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 1,
+          "writtenObservationIds": 0
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    },
+    {
+      "scenario": "audit-lineage",
+      "adapterCallCount": {
+        "before": 2,
+        "after": 2
+      },
+      "stateTransitions": {
+        "before": "STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+        "after": "STARTED>RAW_STORED>NORMALIZED>COMPLETED"
+      },
+      "auditEventSequence": {
+        "before": "STARTED>RETRY>SUCCESS",
+        "after": "STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>SUCCEEDED>COMPLETED"
+      },
+      "retryCounts": {
+        "provider": {
+          "before": 1,
+          "after": 1
+        },
+        "storage": {
+          "before": 0,
+          "after": 0
+        },
+        "audit": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "terminalEvents": {
+        "before": {
+          "count": 0,
+          "status": "COMPLETED",
+          "reason": "NOT_RECORDED"
+        },
+        "after": {
+          "count": 1,
+          "status": "COMPLETED",
+          "reason": "SUCCESS"
+        }
+      },
+      "persistedAuditAvailability": {
+        "before": {
+          "storeBacked": false,
+          "persistenceMode": "in-memory"
+        },
+        "after": {
+          "storeBacked": true,
+          "persistenceMode": "filesystem"
+        }
+      },
+      "reusedObservationLineage": {
+        "before": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        },
+        "after": {
+          "reusedObservationIds": [],
+          "sourceRunId": null
+        }
+      },
+      "rawAndObservationWrites": {
+        "before": {
+          "rawPayloadRefs": 0,
+          "writtenObservationIds": 0
+        },
+        "after": {
+          "rawPayloadRefs": 1,
+          "writtenObservationIds": 1
+        }
+      },
+      "verdict": {
+        "stateTransitionsTruthful": true,
+        "terminalAuditEventWritten": true,
+        "noStorageFailureAdapterReinvocation": true,
+        "domainsIsolated": true
+      }
+    }
+  ],
+  "overall": {
+    "stateTransitionsTruthfulAcrossAll": true,
+    "terminalAuditEventWrittenAcrossAll": true,
+    "allVerdictsPass": true
+  }
+}

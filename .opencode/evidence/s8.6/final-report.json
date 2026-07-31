@@ -1,0 +1,115 @@
+{
+  "REPOSITORY": "/Users/ulas/Documents/scout_report_v2/scout-v4",
+  "BRANCH": "main",
+  "HEAD_COMMIT": "b037b987d09c51d42ef3be430ca2725ff373498b",
+  "HEAD_COMMIT_SHORT": "b037b98 docs: kapsamlı sistem dokümantasyonu (878 satır)",
+  "WORKING_TREE_BASELINE_HASH": "dc1b6ec155a6045877a49e649431e5e2c67efbd7fc1a30774ec39627a0b62a9f",
+  "WORKING_TREE_BASELINE_HASH_NOTE": "sha256 of .opencode/evidence/s8.6/baseline-manifest.json, which records the S8.6 pre-change state: per-file sha256 of the 7 S8.6 source files and the tracked-modified-file baseline. Working tree intentionally NOT committed (S8.6-CORRECTIVE-COMPLETION: no commit granted).",
+  "S8.6_RESULT": {
+    "status": "PASS",
+    "checkpoint": "S8.6 (retry/freshness/audit) re-verified after three approved corrections",
+    "corrections": [
+      {
+        "id": "A",
+        "name": "persistent_audit",
+        "summary": "IngestionAuditLogger is store-backed only; audit persisted through Memory/Filesystem/DatabaseIngestionAuditStore; append-only migration (RLS revoke update/delete) + generated supabase types; database-gateway typed; StorageStores.audit wired; filesystem stores return chronologically-ordered events via per-run sequence prefix."
+      },
+      {
+        "id": "B",
+        "name": "fresh_reuse_truthfulness",
+        "summary": "Fresh-reuse path emits only [STARTED, COMPLETED] run events with a single SKIP_FRESH audit event, truthful reusedObservationIds and sourceRunId (points at a real prior run), zero adapter calls, zero raw/observation writes, zero duration. One fresh + one missing field no longer skips the whole capability."
+      },
+      {
+        "id": "C",
+        "name": "retry_domain_separation",
+        "summary": "PROVIDER_FETCH_RETRY_POLICY / STORAGE_RETRY_POLICY / AUDIT_RETRY_POLICY with evaluateRetry({nowMs,random,signal}); storage-write failure never re-invokes the provider adapter; audit failure never re-fetches/re-stores and never self-recurses into the audit store (reported via auditFailureSink; optional deadlineMs maps to non-retryable INGESTION_TIMEOUT)."
+      }
+    ],
+    "verification": {
+      "nonE2E_tests": "287/287 PASS (176 provider + 60 unit + 31 render)",
+      "s86_corrections_spec": "19/19 PASS",
+      "typecheck": "PASS (npx tsc --noEmit)",
+      "lint": "0 errors / 11 warnings (baseline was 18 warnings; 7 pre-existing no-explicit-any removed; no new warnings)",
+      "build": "PASS (npm run build)",
+      "after_evidence_harness": "7/7 PASS under .opencode/evidence/s8.6/harness/after",
+      "before_evidence_harness": "7/7 PASS at capture time under .opencode/evidence/s8.6/harness/before",
+      "comparison": ".opencode/evidence/s8.6/evidence-comparison.json — 7/7 scenario verdicts PASS, allVerdictsPass=true"
+    }
+  },
+  "S8.6_AUDIT": {
+    "evidence_directory": ".opencode/evidence/s8.6/",
+    "before_captured_bugs": [
+      "fresh-data-reused fabricated STARTED>RAW_STORED>NORMALIZED>COMPLETED with 0 raw writes / 0 observation writes / 0 adapter calls and no FRESH_DATA_REUSED lineage",
+      "storage-write-failure EVIDENCE_BLOCKED — pre-fix service performed zero rawPayload.save / observation.saveMany calls, so a storage failure could not be induced",
+      "audit-lineage persistenceMode=in-memory — audit lost on process/instance change",
+      "cancellation-during-backoff — audit sequence ended at RETRY with NO terminal audit event"
+    ],
+    "after_observed_fixes": [
+      "success-after-retry: adapter.calls=2, providerRetryCount=1, audit STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>SUCCEEDED>COMPLETED, rawPayloadRefs=1 and writtenObservationIds=1 (transitions now backed by real writes)",
+      "terminal-failure: adapter.calls=4, exactly one terminal FAILED, no RETRY on attempt 4",
+      "fresh-data-reused: adapter.calls=0, transitions STARTED>COMPLETED, reusedObservationIds=[obs-prev-824509], sourceRunId=prev-run, audit STARTED>SKIP_FRESH>COMPLETED terminalReason=FRESH_DATA_REUSED",
+      "stale-refresh-failure: adapter.calls=4, prior observation preserved, transitions STARTED>FAILED",
+      "cancellation-during-backoff: adapter.calls=1, terminal CANCELLED audit event written, terminalReason=CANCELLED",
+      "storage-write-failure: adapter.calls=1 (no re-invocation), storageRetryCount=3, providerRetryCount=0, raw payload persisted (rawPayloadRefs=1), terminal FAILED STORAGE_WRITE_FAILED in storage domain",
+      "audit-lineage: persistenceMode=filesystem, a second store instance re-read the full STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>SUCCEEDED>COMPLETED lineage (6 events) from disk",
+      "filesystem audit + ingestion-run stores return chronologically-ordered events (UUID-sort defect fixed with per-run sequence prefix)"
+    ],
+    "verdict": "PASS"
+  },
+  "FILES_CREATED": [
+    "supabase/migrations/20260731000000_create_ingestion_audit_events.sql",
+    "tests/providers/s86-corrections.spec.ts",
+    ".opencode/evidence/s8.6/baseline-manifest.json",
+    ".opencode/evidence/s8.6/phase1-results.json",
+    ".opencode/evidence/s8.6/evidence-comparison.json",
+    ".opencode/evidence/s8.6/final-report.json",
+    ".opencode/evidence/s8.6/before/audit-lineage.json",
+    ".opencode/evidence/s8.6/before/cancellation-during-backoff.json",
+    ".opencode/evidence/s8.6/before/fresh-data-reused.json",
+    ".opencode/evidence/s8.6/before/stale-refresh-failure.json",
+    ".opencode/evidence/s8.6/before/storage-write-failure.json",
+    ".opencode/evidence/s8.6/before/success-after-retry.json",
+    ".opencode/evidence/s8.6/before/terminal-failure.json",
+    ".opencode/evidence/s8.6/after/audit-lineage.json",
+    ".opencode/evidence/s8.6/after/cancellation-during-backoff.json",
+    ".opencode/evidence/s8.6/after/fresh-data-reused.json",
+    ".opencode/evidence/s8.6/after/stale-refresh-failure.json",
+    ".opencode/evidence/s8.6/after/storage-write-failure.json",
+    ".opencode/evidence/s8.6/after/success-after-retry.json",
+    ".opencode/evidence/s8.6/after/terminal-failure.json",
+    ".opencode/evidence/s8.6/harness/before/ingestion-evidence-before.spec.ts",
+    ".opencode/evidence/s8.6/harness/after/ingestion-evidence-after.spec.ts",
+    ".opencode/evidence/s8.6/harness/compare.mjs"
+  ],
+  "FILES_CHANGED": [
+    "src/lib/providers/ingestion/ingestion-service.ts",
+    "src/lib/providers/ingestion/retry-policy.ts",
+    "src/lib/providers/ingestion/ingestion-audit.ts",
+    "src/lib/providers/ingestion/index.ts",
+    "src/lib/providers/core/provider-error.ts",
+    "src/lib/providers/storage/audit-store.ts",
+    "src/lib/providers/storage/memory-audit-store.ts",
+    "src/lib/providers/storage/filesystem-audit-store.ts",
+    "src/lib/providers/storage/database-audit-store.ts",
+    "src/lib/providers/storage/database-gateway.ts",
+    "src/lib/providers/storage/config.ts",
+    "src/lib/providers/storage/index.ts",
+    "src/lib/providers/storage/memory-ingestion-run-store.ts",
+    "src/lib/providers/storage/filesystem-ingestion-run-store.ts",
+    "src/lib/providers/storage/database-ingestion-run-store.ts",
+    "src/lib/supabase/types.ts",
+    "tests/providers/ingestion.spec.ts",
+    "tests/providers/storage.spec.ts",
+    ".opencode/evidence/verification-result.json",
+    ".opencode/evidence/evidence-ledger.jsonl"
+  ],
+  "UNRELATED_FILES_CHANGED": [],
+  "NO_EXPLICIT_ANY": true,
+  "NO_EXPLICIT_ANY_NOTE": "No new `as any`/`any` casts introduced in touched production files; the 7 pre-existing no-explicit-any occurrences in tests/providers/storage.spec.ts were removed mechanically. grep for 'as any' in src/lib/providers/ingestion and src/lib/providers/storage returns zero matches.",
+  "IDENTITY_RESOLUTION_ADDED": false,
+  "IDENTITY_RESOLUTION_ADDED_NOTE": "No player-identity matching/merging code added; S9 identity work remains out of scope.",
+  "CROSS_SOURCE_VERIFICATION_ADDED": false,
+  "CROSS_SOURCE_VERIFICATION_ADDED_NOTE": "No cross-source verification logic added; out of scope for S8.6.",
+  "BASELINES_PRESERVED": true,
+  "BASELINES_PRESERVED_NOTE": "baseline-manifest.json, phase1-results.json, and all 7 before/*.json evidences remain byte-identical from the pre-correction capture (before-harness was NOT re-run after the fixes). Stray .storage/ artifacts created during harness debugging were removed. No commit was made."
+}

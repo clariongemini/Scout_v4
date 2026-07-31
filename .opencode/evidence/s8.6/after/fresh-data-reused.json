@@ -1,0 +1,90 @@
+{
+  "scenario": "fresh-data-reused",
+  "runId": "ingest-sofascore-824509-2026-01-15T10:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "SKIP_FRESH"
+    },
+    {
+      "attempt": 1,
+      "status": "COMPLETED"
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> COMPLETED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "SKIP_FRESH",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": [
+        "obs-prev-824509"
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": "FRESH_DATA_REUSED",
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": [
+        "obs-prev-824509"
+      ]
+    }
+  ],
+  "rawPayloadRefs": [],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [
+    "obs-prev-824509"
+  ],
+  "sourceRunId": "prev-run",
+  "providerRetryCount": 0,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "COMPLETED",
+  "terminalReason": "FRESH_DATA_REUSED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=COMPLETED",
+    "stateTransitions=STARTED>COMPLETED",
+    "adapter.calls=0",
+    "terminalReason=FRESH_DATA_REUSED",
+    "FIXED: transitions are STARTED>COMPLETED only (no fabricated RAW_STORED/NORMALIZED)",
+    "FIXED: reusedObservationIds=[obs-prev-824509] and sourceRunId=prev-run (truthful lineage)",
+    "FIXED: audit sequence STARTED>SKIP_FRESH>COMPLETED with terminalReason=FRESH_DATA_REUSED",
+    "adapter.calls=0, rawPayloadRefs=[], writtenObservationIds=[] (real zero-write path)"
+  ]
+}

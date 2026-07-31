@@ -1,0 +1,142 @@
+{
+  "scenario": "audit-lineage",
+  "runId": "ingest-sofascore-824509-2026-01-15T14:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "ATTEMPT_STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "RETRY",
+      "errorCode": "RATE_LIMITED",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "ATTEMPT_STARTED"
+    },
+    {
+      "attempt": 2,
+      "status": "SUCCEEDED",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "COMPLETED",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> RAW_STORED",
+    "RAW_STORED -> NORMALIZED",
+    "NORMALIZED -> COMPLETED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "ATTEMPT_STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "RETRY",
+      "attempt": 1,
+      "errorCode": "RATE_LIMITED",
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "ATTEMPT_STARTED",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "COMPLETED",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": "SUCCESS",
+      "adapterCalled": true,
+      "rawPayloadStored": true,
+      "observationsWritten": 1,
+      "reusedObservationIds": []
+    }
+  ],
+  "rawPayloadRefs": [
+    "bf53b35f-f8c7-4f53-b53c-3106dafa737b"
+  ],
+  "writtenObservationIds": [
+    "246c55fa-362b-4bfe-b65c-8cbd6df445b8"
+  ],
+  "reusedObservationIds": [],
+  "sourceRunId": null,
+  "providerRetryCount": 1,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "COMPLETED",
+  "terminalReason": "SUCCESS",
+  "persistenceMode": "filesystem",
+  "assertions": [
+    "run.status=COMPLETED",
+    "stateTransitions=STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+    "adapter.calls=2",
+    "terminalReason=SUCCESS",
+    "FIXED: audit is store-backed and persisted on disk (filesystem store); a second store instance re-reads the full lineage",
+    "FIXED: complete audit chain STARTED>ATTEMPT_STARTED>RETRY>ATTEMPT_STARTED>SUCCEEDED>COMPLETED survives instance change",
+    "persistedEvents via second instance = 6",
+    "providerRetryCount=1, storageRetryCount=0, auditRetryCount=0"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "scenario": "storage-write-failure",
+  "runId": "ingest-sofascore-824509-2026-01-15T13:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "ATTEMPT_STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "durationMs": 0
+    },
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "errorCode": "STORAGE_ERROR",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> FAILED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "ATTEMPT_STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "FAILED",
+      "attempt": 1,
+      "errorCode": "STORAGE_ERROR",
+      "durationMs": 0,
+      "attemptDomain": "storage",
+      "terminalReason": "STORAGE_WRITE_FAILED",
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    }
+  ],
+  "rawPayloadRefs": [
+    "0629bee5-c98a-4855-90cf-947ae41931fe"
+  ],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [],
+  "sourceRunId": null,
+  "providerRetryCount": 0,
+  "storageRetryCount": 3,
+  "auditRetryCount": 0,
+  "terminalStatus": "FAILED",
+  "terminalReason": "STORAGE_WRITE_FAILED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=FAILED",
+    "stateTransitions=STARTED>FAILED",
+    "adapter.calls=1",
+    "terminalReason=STORAGE_WRITE_FAILED",
+    "FIXED: storage write failure is now induCIBLE and handled (service performs real rawPayload.save/observation.saveMany writes)",
+    "FIXED: adapter called once only (provider fetch succeeded; storage failure does NOT re-invoke the adapter)",
+    "storageRetryCount=3 (storage-domain retry policy), providerRetryCount=0, auditRetryCount=0 (domains isolated)",
+    "raw payload was persisted before observation write failed: rawPayloadRefs=1",
+    "terminal FAILED event in storage domain, terminalReason=STORAGE_WRITE_FAILED"
+  ]
+}

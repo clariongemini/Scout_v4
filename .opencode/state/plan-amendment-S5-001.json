@@ -1,0 +1,29 @@
+{
+  "amendment_id": "S5-PLAN-AMENDMENT-001",
+  "parent_plan_id": "PLAN-FSRS-REMEDIATION-001",
+  "parent_plan_hash": "a3cfd4414bedb8fd6e64ef73f9934cf6a7d945b924ee8c4c15bccef5b2827188",
+  "status": "HUMAN_APPROVED",
+  "rationale": "Pre-existing blocking lint error (prefer-const) in scripts/sandbox/test-fbref-stealth.ts:177 is caught by the quality gate lint runner. The file is outside the original plan scope. Rather than ignoring the error or masking it, we add only this file to the allowed scope and apply a semantically neutral let→const fix.",
+  "scope_change": {
+    "added_to_allowed_files": [
+      "scripts/sandbox/test-fbref-stealth.ts"
+    ],
+    "added_to_step_files": {
+      "S5": [
+        "scripts/sandbox/test-fbref-stealth.ts"
+      ]
+    }
+  },
+  "additional_limits": {
+    "max_additional_files_changed": 1,
+    "max_additional_lines_added": 1,
+    "max_additional_lines_deleted": 1
+  },
+  "allowed_change_description": "Line 177: change `let val` to `const val`. Semantically neutral. No functional S5 behavior impact. No production behavior impact.",
+  "functional_s5_behavior_impact": "none",
+  "production_behavior_impact": "none",
+  "created_at": "2026-07-30T07:40:00+03:00",
+  "approved_at": "2026-07-30T07:45:00+03:00",
+  "approved_by": "HUMAN",
+  "approval_sha256": "59e1a66200857b826231a142919cc63e9011a1ca83ac5597157ef40168b00187"
+}

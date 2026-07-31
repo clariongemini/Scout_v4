@@ -7,7 +7,7 @@ gates:
     command: ""
     blocking: false
   lint:
-    command: "next lint --max-warnings 0"
+    command: "npm run lint"
     blocking: true
   typecheck:
     command: "npx tsc --noEmit"

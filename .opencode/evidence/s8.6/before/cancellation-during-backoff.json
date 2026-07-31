@@ -1,0 +1,55 @@
+{
+  "scenario": "cancellation-during-backoff",
+  "runId": "ingest-sofascore-824509-2026-01-15T12:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "RETRY",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> FAILED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null
+    },
+    {
+      "status": "RETRY",
+      "attempt": 1,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    }
+  ],
+  "rawPayloadRefs": [],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [],
+  "providerRetryCount": 1,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "FAILED",
+  "terminalReason": "INGESTION_CANCELLED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=FAILED",
+    "stateTransitions=STARTED>FAILED",
+    "adapter.calls=1",
+    "adapter.calls=1 (cancelled during backoff sleep, no further fetch)",
+    "BUG CAPTURED: audit sequence is STARTED, RETRY with NO terminal FAILED audit event (outer catch transitions run to FAILED but does not log audit)",
+    "abort listener cleanup not verifiable in before state (sleep() keeps listener attached on resolve)"
+  ]
+}

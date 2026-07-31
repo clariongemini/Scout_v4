@@ -1,0 +1,141 @@
+{
+  "scenario": "success-after-retry",
+  "runId": "ingest-sofascore-824509-2026-01-15T10:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "ATTEMPT_STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "RETRY",
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "ATTEMPT_STARTED"
+    },
+    {
+      "attempt": 2,
+      "status": "SUCCEEDED",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "COMPLETED",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> RAW_STORED",
+    "RAW_STORED -> NORMALIZED",
+    "NORMALIZED -> COMPLETED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "ATTEMPT_STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "RETRY",
+      "attempt": 1,
+      "errorCode": "NETWORK_ERROR",
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "ATTEMPT_STARTED",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": null,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": false,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": null,
+      "adapterCalled": true,
+      "rawPayloadStored": false,
+      "observationsWritten": 0,
+      "reusedObservationIds": []
+    },
+    {
+      "status": "COMPLETED",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": 0,
+      "attemptDomain": "provider",
+      "terminalReason": "SUCCESS",
+      "adapterCalled": true,
+      "rawPayloadStored": true,
+      "observationsWritten": 1,
+      "reusedObservationIds": []
+    }
+  ],
+  "rawPayloadRefs": [
+    "6d229ec7-1f2d-4349-8a2a-16d4aafa0f20"
+  ],
+  "writtenObservationIds": [
+    "4bfd0338-cd2b-4440-a78f-89b795aa8e33"
+  ],
+  "reusedObservationIds": [],
+  "sourceRunId": null,
+  "providerRetryCount": 1,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "COMPLETED",
+  "terminalReason": "SUCCESS",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=COMPLETED",
+    "stateTransitions=STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+    "adapter.calls=2",
+    "terminalReason=SUCCESS",
+    "FIXED: transitions STARTED>RAW_STORED>NORMALIZED>COMPLETED now correspond to real writes (rawPayloadRefs=1, writtenObservationIds=1)",
+    "expected providerRetryCount=1 (single provider-domain RETRY)",
+    "expected storageRetryCount=0 and auditRetryCount=0 (no conflation)"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "scenario": "audit-lineage",
+  "runId": "ingest-sofascore-824509-2026-01-15T14:00:00.000Z",
+  "provider": "sofascore",
+  "canonicalPlayerId": "824509",
+  "capability": "PROFILE",
+  "adapterCallCount": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "STARTED"
+    },
+    {
+      "attempt": 1,
+      "status": "RETRY",
+      "errorCode": "RATE_LIMITED",
+      "durationMs": 0
+    },
+    {
+      "attempt": 2,
+      "status": "SUCCESS",
+      "durationMs": 0
+    }
+  ],
+  "stateTransitions": [
+    "STARTED",
+    "STARTED -> RAW_STORED",
+    "RAW_STORED -> NORMALIZED",
+    "NORMALIZED -> COMPLETED"
+  ],
+  "auditEvents": [
+    {
+      "status": "STARTED",
+      "attempt": 1,
+      "errorCode": null,
+      "durationMs": null
+    },
+    {
+      "status": "RETRY",
+      "attempt": 1,
+      "errorCode": "RATE_LIMITED",
+      "durationMs": 0
+    },
+    {
+      "status": "SUCCESS",
+      "attempt": 2,
+      "errorCode": null,
+      "durationMs": 0
+    }
+  ],
+  "rawPayloadRefs": [],
+  "writtenObservationIds": [],
+  "reusedObservationIds": [],
+  "providerRetryCount": 1,
+  "storageRetryCount": 0,
+  "auditRetryCount": 0,
+  "terminalStatus": "COMPLETED",
+  "terminalReason": "NOT_RECORDED",
+  "persistenceMode": "in-memory",
+  "assertions": [
+    "run.status=COMPLETED",
+    "stateTransitions=STARTED>RAW_STORED>NORMALIZED>COMPLETED",
+    "adapter.calls=2",
+    "complete audit chain: STARTED -> RETRY -> SUCCESS",
+    "GAP CAPTURED: audit is in-memory only (persistenceMode=in-memory); process restart or instance change loses the lineage",
+    "one authoritative audit source does not exist yet (IngestionAuditLogger holds its own array)"
+  ]
+}

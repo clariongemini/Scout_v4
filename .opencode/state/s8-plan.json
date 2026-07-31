@@ -1,0 +1,315 @@
+{
+  "plan_id": "S8-MULTI-SOURCE-PROVIDER-INGESTION",
+  "status": "HUMAN_APPROVED_WITH_CONDITIONS",
+  "approved_at": "2026-07-30T15:30:00+03:00",
+  "approval_record": {
+    "required_corrections": [
+      "BENCHMARKS must remain outside provider adapters (analytical scoring is separate from normalization)",
+      "Provider capabilities must be explicit (ProviderCapability union, not monolithic fetch)",
+      "Identity resolution strictly S9; provider_player_mappings used only for existing links",
+      "No production storage fallback from database to filesystem",
+      "Field-level provenance (ProviderObservation<T>) is mandatory",
+      "Ingestion-run lifecycle (IngestionRunStore) must be recorded"
+    ],
+    "prohibited": [
+      "direct provider payload → PlayerDataJson",
+      "automatic identity matching",
+      "global fallback from database to filesystem",
+      "provider-specific types leaking into core contracts",
+      "cross-provider conflict resolution",
+      "provider adapter performing scout scoring (BENCHMARKS, percentiles)"
+    ],
+    "start_checkpoint": "S8.1",
+    "notes": "S8.1 produces ONLY contract files + typecheck + contract tests. No Sofascore behavior changes in S8.1."
+  },
+  "objective": "Provider-agnostic ingestion core contracts, observation model, normalization layer, and first vertical slice migration (Sofascore) — without writing new scrapers for Transfermarkt/FotMob/Capology.",
+  "pre_s8_findings": {
+    "existing_infrastructure": {
+      "database_tables": [
+        "raw_provider_payloads (provider: ProviderName, endpoint_type, raw_body, fetched_at, etag)",
+        "provider_player_mappings (player_id, provider, external_id, external_url, last_synced_at, confidence, match_strategy)"
+      ],
+      "existing_types": {
+        "ProviderName": "union type in supabase/types.ts: 'opta' | 'wyscout' | 'fbref' | 'transfermarkt' | 'fotmob' | 'sofascore' | 'manual'",
+        "raw_provider_payloads": "table definition with all columns",
+        "provider_player_mappings": "table definition with all columns"
+      },
+      "sofascore_types": "src/lib/scraping/types/sofascore.ts — 9 DTOs covering all Sofascore API responses"
+    },
+    "current_coupling_points": [
+      ".scraped/ filesystem convention — hardcoded directory per Sofascore ID",
+      "SOFASCORE_PLAYERS / SOFASCORE_ID_MAP — hardcoded maps bypass provider_player_mappings table",
+      "enrichWithSofascore() — provider name baked into function name",
+      "DETAILED_MAP / ADVANCED_CONFIG / BENCHMARKS in stats-aggregator.ts — Sofascore raw key names hardcoded",
+      "buildMockFromScraped() — assumes Sofascore .scraped directory structure",
+      "report-source.ts loadMockById — checks SOFASCORE_PLAYERS first"
+    ],
+    "already_provider_agnostic": [
+      "Render pipeline (lifecycle.ts, route.ts, auth/)",
+      "Report page components (consume PlayerDataJson DTO)",
+      "PlayerDataJson type itself (no provider-specific fields)",
+      "Provenance model (DataSource enum + SourceProvenance per field)"
+    ]
+  },
+  "scope": {
+    "allowed_files": [
+      "src/lib/providers/**",
+      "src/lib/report-data/**",
+      "src/lib/data/**",
+      "src/lib/scraping/**",
+      "src/types/**",
+      "src/lib/serialize-report.ts",
+      "tests/providers/**",
+      "tests/unit/**"
+    ],
+    "new_dependencies": ["none (all existing)"],
+    "max_files_changed": 35,
+    "max_lines_added": 1200,
+    "max_lines_deleted": 400
+  },
+  "checkpoints": [
+    {
+      "id": "S8.1",
+      "title": "Provider Core Contracts",
+      "description": "Define the provider-agnostic interfaces and types that all providers must implement. No Sofascore implementation in this checkpoint.",
+      "architectural_rules": [
+        "Provider interface must NOT have per-endpoint methods (fetchStats, fetchMatches, etc.). Use ProviderCapability + single fetch() instead.",
+        "ProviderAdapter.fetch() returns typed observations, not raw DTOs.",
+        "ProviderCapability models WHAT a provider can supply, not HOW it fetches.",
+        "UNSUPPORTED_CAPABILITY is a distinct return value, not empty data.",
+        "Identity resolution is PROHIBITED in this layer — only use pre-existing mappings.",
+        "BENCHMARKS, percentiles, and analytical scoring are CORE concerns, NOT provider concerns."
+      ],
+      "files_to_create": [
+        "src/lib/providers/core/provider.ts",
+        "src/lib/providers/core/observation.ts",
+        "src/lib/providers/core/ingestion-result.ts",
+        "src/lib/providers/core/provider-error.ts",
+        "src/lib/providers/core/field-registry.ts",
+        "src/types/provider.ts"
+      ],
+      "key_types": {
+        "ProviderName": "Re-export union from supabase/types.ts: 'opta' | 'wyscout' | 'fbref' | 'transfermarkt' | 'fotmob' | 'sofascore' | 'manual'",
+        "ProviderCapability": "Union of supported data categories: PLAYER_IDENTITY | PROFILE | MATCH_STATISTICS | CAREER | TRANSFER_HISTORY | MARKET_VALUE | CONTRACT | SALARY | INJURY_HISTORY | LINEUP | POSITION_USAGE",
+        "ProviderAdapter": "{ readonly name: ProviderName; readonly capabilities: ReadonlySet<ProviderCapability>; fetch(request: ProviderRequest, context: ProviderExecutionContext): Promise<ProviderIngestionResult>; }",
+        "ProviderObservation<T>": "Field-level observation: { observationId, canonicalField, value, provider, providerPlayerId, fetchedAt, observedAt?, confidence, rawPayloadRef, normalizationVersion, status }",
+        "ProviderIngestionResult": "{ observations: ProviderObservation<unknown>[], runId: string, startedAt, completedAt, status: 'COMPLETED' | 'PARTIAL' | 'FAILED' }",
+        "CanonicalPlayerField": "Union of all canonical field names that the system recognizes"
+      },
+      "acceptance": [
+        "All contract types compile with zero Sofascore-specific imports",
+        "ProviderCapability is a union (not enum), extensible from outside",
+        "ProviderAdapter uses single fetch() + capabilities set (not per-endpoint methods)",
+        "ProviderObservation is generic over value type",
+        "FieldRegistry is queryable by canonical field name",
+        "Existing tests (91/91) still pass unchanged",
+        "No Sofascore types leak into src/lib/providers/core/"
+      ]
+    },
+    {
+      "id": "S8.2",
+      "title": "Observation & Provenance Model",
+      "description": "Replace the current DataSource-only provenance with observation-level tracking. Each data field carries (provider, fetchedAt, confidence, rawPayloadRef) instead of just DataSource enum.",
+      "files_to_modify": [
+        "src/lib/report-data/provenance.ts",
+        "src/types/report.ts (ProvenanceMap type)",
+        "tests/unit/integrity.spec.ts (provenance tests)"
+      ],
+      "key_changes": {
+        "current": "SourceProvenance = { [field]: DataSource }",
+        "target": "SourceProvenance = { [field]: { provider, fetchedAt, confidence, rawPayloadRef } }"
+      },
+      "acceptance": [
+        "Provenance carries provider identity per field",
+        "Old DataSource enum remains for backward compat during migration",
+        "FooterSources component still renders correctly",
+        "All provenance tests pass"
+      ]
+    },
+    {
+      "id": "S8.3",
+      "title": "Normalization Layer",
+      "description": "Create field-mapping and normalization modules that transform provider raw keys into canonical player field observations. BENCHMARKS and percentile scoring remain in the analytical engine (stats-aggregator.ts), NOT moved into providers.",
+      "architectural_boundary": {
+        "provider_adapter": "raw DTO validation + field extraction + canonical observations",
+        "normalization_core": "units, dates, money, positions, canonical field semantics",
+        "analytical_engine": "per90, BENCHMARKS, percentile, scouting evaluation (STAYS in stats-aggregator.ts)"
+      },
+      "files_to_create": [
+        "src/lib/providers/normalization/identity-normalizer.ts",
+        "src/lib/providers/normalization/money-normalizer.ts",
+        "src/lib/providers/normalization/unit-normalizer.ts",
+        "src/lib/providers/normalization/field-mapper.ts"
+      ],
+      "files_to_modify": [
+        "src/lib/data/stats-aggregator.ts",
+        "src/lib/report-data/report-enricher.ts"
+      ],
+      "key_changes": {
+        "current": "DETAILED_MAP, ADVANCED_CONFIG hardcoded; BENCHMARKS mixed in same file",
+        "target": "DETAILED_MAP, ADVANCED_CONFIG → FieldMapper per provider; BENCHMARKS stays in stats-aggregator.ts untouched"
+      },
+      "acceptance": [
+        "Stats aggregator accepts a FieldMapper instead of reading hardcoded configs",
+        "BENCHMARKS is NOT moved — remains in stats-aggregator.ts as analytical methodology",
+        "Default behavior matches current Sofascore output at byte level",
+        "DETAILED_MAP and ADVANCED_CONFIG extracted into Sofascore adapter module"
+      ]
+    },
+    {
+      "id": "S8.4",
+      "title": "Sofascore Adapter Migration",
+      "description": "Create the first provider adapter by wrapping existing Sofascore scraping+normalization logic behind the Provider interface. This is the vertical slice.",
+      "files_to_create": [
+        "src/lib/providers/adapters/sofascore/index.ts",
+        "src/lib/providers/adapters/sofascore/scraper.ts",
+        "src/lib/providers/adapters/sofascore/normalizer.ts",
+        "src/lib/providers/adapters/sofascore/field-config.ts",
+        "src/lib/providers/adapters/sofascore/types.ts"
+      ],
+      "sourcing": {
+        "normalizer.ts": "Extract DETAILED_MAP, ADVANCED_CONFIG, BENCHMARKS from stats-aggregator.ts",
+        "scraper.ts": "Wrap existing sofascore-interceptor.ts scraping logic",
+        "types.ts": "Re-export from src/lib/scraping/types/sofascore.ts"
+      },
+      "acceptance": [
+        "SofascoreAdapter implements Provider interface",
+        "All current report generation paths work through the adapter",
+        "Existing .scraped/ directory structure still supported during migration",
+        "No runtime regression on 4-player reports"
+      ]
+    },
+    {
+      "id": "S8.5",
+      "title": "Storage Boundary (3 Stores)",
+      "description": "Create three distinct storage interfaces: RawPayloadStore (immutable raw HTTP bodies), ObservationStore (field-level normalized observations), IngestionRunStore (per-run lifecycle tracking). Mode selected via INGESTION_STORAGE_MODE env var, no silent fallback.",
+      "files_to_create": [
+        "src/lib/providers/storage/raw-payload-store.ts",
+        "src/lib/providers/storage/observation-store.ts",
+        "src/lib/providers/storage/ingestion-run-store.ts",
+        "src/lib/providers/storage/filesystem-store.ts",
+        "src/lib/providers/storage/database-store.ts"
+      ],
+      "key_design": {
+        "raw_payload_store": "Write-once, immutable. Stores complete HTTP response bodies with metadata (provider, endpointType, fetchedAt, etag, status).",
+        "observation_store": "Write-many (same raw payload can yield updated normalizations). Stores field-level ProviderObservation with provenance.",
+        "ingestion_run_store": "Tracks lifecycle: STARTED → RAW_STORED → NORMALIZED → COMPLETED | PARTIAL | FAILED",
+        "filesystem": "Current .scraped/ convention wrapped in interface. Dev only.",
+        "database": "raw_provider_payloads table + new observation/run tables. Prod only.",
+        "memory": "Deterministic test store. In-memory Maps."
+      },
+      "storage_mode_config": {
+        "env_var": "INGESTION_STORAGE_MODE",
+        "values": {
+          "filesystem": "Development: reads/writes .scraped/ directory",
+          "database": "Production: uses PostgreSQL/Supabase tables",
+          "memory": "Tests: in-memory Maps, no persistence"
+        },
+        "rules": [
+          "Production mode EQUALS 'database' — filesystem fallback FORBIDDEN",
+          "If store fails on its mode, ingestion FAILS (no fallback to other mode)",
+          "Partial write policy: raw payload persisted first; if normalization fails, raw payload is retained",
+          "IngestionRunStore records each attempt before and after storage operations"
+        ]
+      },
+      "acceptance": [
+        "Three distinct stores with separate interfaces and responsibilities",
+        "INGESTION_STORAGE_MODE env var selects store at startup",
+        "No silent fallback between modes",
+        "FilesystemStore reads existing .scraped/ data without modification",
+        "MemoryStore produces deterministic test fixtures",
+        "IngestionRunStore records state transitions"
+      ]
+    },
+    {
+      "id": "S8.6",
+      "title": "Ingestion Audit & Retry Policy",
+      "description": "Add ingestion-level error handling, retry logic, freshness checks, and audit logging. Scraping failure must NOT overwrite existing validated data.",
+      "files_to_create": [
+        "src/lib/providers/ingestion/ingestion-service.ts",
+        "src/lib/providers/ingestion/ingestion-policy.ts",
+        "src/lib/providers/ingestion/freshness-policy.ts",
+        "src/lib/providers/ingestion/ingestion-audit.ts"
+      ],
+      "key_policies": {
+        "retry": "Exponential backoff (1s, 2s, 4s, 8s), max 4 attempts, non-retryable errors (4xx) skip immediately",
+        "freshness": "Provider TTL config (Sofascore: 1h, FBref: 4h). Skip fetch if recent valid observation exists.",
+        "failure_isolation": "Scraping failure does NOT clear existing validated data. Previous observations remain.",
+        "audit": "Every ingestion attempt logged: provider, playerId, timestamp, status, durationMs, errorCode"
+      },
+      "acceptance": [
+        "Retry with backoff works on transient errors",
+        "Freshness check skips fetch when data is current",
+        "Scraping failure leaves existing data intact",
+        "Audit log entry created per ingestion attempt"
+      ]
+    },
+    {
+      "id": "S8.7",
+      "title": "Provider Contract Tests",
+      "description": "Create tests that verify every provider adapter satisfies the Provider contract contractually. Tests must be provider-agnostic (same test suite for any adapter).",
+      "files_to_create": [
+        "tests/providers/provider-contract.spec.ts",
+        "tests/providers/sofascore-adapter.spec.ts",
+        "tests/providers/normalization.spec.ts",
+        "tests/providers/storage.spec.ts"
+      ],
+      "contract_tests": [
+        "Adapter implements Provider interface",
+        "fetchStats returns valid PlayerStatsObservation",
+        "fetchProfile returns valid ProfileObservation",
+        "Normalization produces correct canonical fields from Sofascore raw keys",
+        "FilesystemStore round-trips raw payload",
+        "Freshness policy correctly identifies stale vs current data",
+        "Retry policy does not retry 4xx errors",
+        "Scraping failure preserves existing data"
+      ],
+      "acceptance": [
+        "Contract tests pass for SofascoreAdapter",
+        "Same test suite can be reused for future adapters (Transfermarkt, FotMob, etc.)",
+        "All existing 91 tests still pass"
+      ]
+    }
+  ],
+  "integration_points": {
+    "serialize-report.ts": "MINIMAL CHANGE: replace direct Sofascore function calls with ProviderRegistry.get('sofascore').fetchAndNormalize(); rest of orchestration unchanged",
+    "report-source.ts": "MODERATE CHANGE: buildMockFromScraped becomes generic; accepts Store + Provider + PlayerId instead of assuming .scraped/ path",
+    "report-enricher.ts": "MINIMAL CHANGE: enrichWithSofascore becomes enrichFromProvider; signature unchanged internally",
+    "stats-aggregator.ts": "MODERATE CHANGE: accept FieldMapper config; Sofascore-specific configs move to adapter",
+    "player-registry.ts": "MODERATE CHANGE: add ProviderPlayerMapping store interface; hardcoded maps become initial seed data"
+  },
+  "non_goals": [
+    "Writing Transfermarkt/FotMob/Capology scrapers",
+    "Deploying the database store to production",
+    "Cross-source conflict detection (S9 scope)",
+    "Canonical identity resolution (S9 scope)",
+    "Removing .scraped/ filesystem support",
+    "Migrating Supabase v_report_full view"
+  ],
+  "acceptance_criteria": [
+    "S8.1: Provider interface compiles, Observation generic type defined, FieldRegistry queryable",
+    "S8.2: Provenance carries provider+timestamp+confidence, backward compatible",
+    "S8.3: FieldMapper config replaces hardcoded stat key maps; regression match on 4 players",
+    "S8.4: SofascoreAdapter produces identical output to current pipeline (byte-level diff on PlayerDataJson)",
+    "S8.5: FilesystemStore wraps existing .scraped/; DatabaseStore round-trips",
+    "S8.6: Ingestion retry/freshness/failure-isolation policies implemented and tested",
+    "S8.7: Contract tests pass for SofascoreAdapter; same suite reusable for future providers",
+    "All existing 91 tests (60 unit + 31 render) still pass",
+    "4-player report output unchanged (visual regression check on PDF)",
+    "no-explicit-any: 0, typecheck: PASS, build: PASS"
+  ],
+  "verification_commands": [
+    "npm run lint",
+    "npx tsc --noEmit",
+    "npx playwright test tests/unit/ tests/render/ tests/providers/ --reporter=list",
+    "npm run build"
+  ],
+  "risks": [
+    "Provider interface abstraction may leak Sofascore-specific patterns — must review against second provider during design",
+    "FieldMapper abstraction may be too generic or too specific — start with existing Sofascore keys, generalize as needed",
+    "Database store integration requires running Supabase local stack — filesystem store sufficient for vertical slice",
+    "Provenance model change may affect FooterSources component rendering — verify visual output",
+    "stats-aggregator.ts refactoring is highest risk — must preserve exact numeric output for 4 players"
+  ],
+  "rollback": "Revert S8 commit; restore provenance.ts, stats-aggregator.ts, report-enricher.ts, serialize-report.ts from S7 baseline; delete src/lib/providers/ directory"
+}
