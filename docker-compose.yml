@@ -29,6 +29,19 @@ services:
     container_name: fsrs-app
     ports:
       - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+          cpus: "1"
+        reservations:
+          memory: 256m
+    pids_limit: 100
+    read_only: true
+    tmpfs:
+      - /tmp:size=64M
+    security_opt:
+      - no-new-privileges:true
     environment:
       NODE_ENV: production
       NEXT_PUBLIC_SUPABASE_URL: http://kong:8000

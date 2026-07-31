@@ -1,113 +1,125 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { chromium } from 'playwright'
+import { validateRenderOrigin } from '@/lib/render/env-schema'
+import { createNetworkPolicy, validateNavigationUrl } from '@/lib/render/network-policy'
+import { authenticateRequest } from '@/lib/render/auth/request-authenticator'
+import { createReplayStore } from '@/lib/render/auth/replay-store-factory'
+import type { AuthHeaders } from '@/lib/render/auth/types'
+import { readBody, parseAndValidate } from '@/lib/render/validate-request'
+import { renderReport, TIMEOUTS } from '@/lib/render/render-lifecycle'
+import { generateRequestId, hashForLog, logEvent, safeErrorResponse } from '@/lib/render/logger'
 
-interface RenderParams {
-  reportId?: string
-  outputFormat?: 'pdf' | 'png'
-}
+const replayStore = createReplayStore()
 
-const ALLOWED_ORIGINS = ['http://localhost:3000', 'https://localhost:3000']
-
-function buildUrl(base: string, reportId: string): URL {
-  const url = new URL(`/reports/${reportId}`, base)
-  return url
-}
-
-async function launchBrowser() {
-  return await chromium.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-  })
-}
-
-async function verifyHmac(body: string, timestamp: string, signature: string): Promise<boolean> {
-  const secret = process.env.HMAC_SECRET
-  if (!secret) return true
-  const encoder = new TextEncoder()
-  const key = await crypto.subtle.importKey(
-    'raw', encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false, ['sign']
-  )
-  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(timestamp + body))
-  const expected = Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('')
-  return expected === signature
+function getRenderOrigin(): string {
+  const env = process.env.RENDER_INTERNAL_ORIGIN
+  if (!env) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('RENDER_INTERNAL_ORIGIN is required in production')
+    }
+    return 'http://127.0.0.1:3000'
+  }
+  return validateRenderOrigin(env)
 }
 
 export async function POST(req: NextRequest) {
-  const origin = req.headers.get('origin') ?? 'http://localhost:3000'
-  if (!ALLOWED_ORIGINS.includes(origin)) {
-    return NextResponse.json({ error: 'origin_not_allowed' }, { status: 403 })
-  }
+  const requestId = generateRequestId()
+  const startTime = Date.now()
 
-  // HMAC payload integrity check
-  const timestamp = req.headers.get('x-timestamp') ?? ''
-  const signature = req.headers.get('x-signature')
   const rawBody = await req.text()
-  if (signature) {
-    const valid = await verifyHmac(rawBody, timestamp, signature)
-    if (!valid) {
-      return NextResponse.json({ error: 'invalid_signature' }, { status: 403 })
-    }
+  const bodyCheck = readBody(rawBody)
+  if (!bodyCheck.ok) {
+    logEvent({ requestId, event: 'body_rejected', route: '/api/render', method: 'POST', errorCode: bodyCheck.error })
+    return NextResponse.json(safeErrorResponse(requestId, bodyCheck.error), { status: bodyCheck.status })
   }
 
-  let params: RenderParams
+  const parsed = parseAndValidate(rawBody)
+  if (!parsed.ok) {
+    logEvent({ requestId, event: 'validation_failed', route: '/api/render', method: 'POST', errorCode: parsed.error })
+    return NextResponse.json(safeErrorResponse(requestId, parsed.error), { status: parsed.status })
+  }
+
+  const { reportId, outputFormat } = parsed.data
+
+  const hmacSecret = process.env.HMAC_SECRET ?? ''
+  const apiKey = process.env.SCOUT_API_KEY ?? ''
+
+  const authHeaders: AuthHeaders = {
+    timestamp: req.headers.get('x-timestamp') ?? '',
+    nonce: req.headers.get('x-nonce') ?? '',
+    signature: req.headers.get('x-signature') ?? '',
+    apiKey: req.headers.get('x-api-key') ?? '',
+    idempotencyKey: req.headers.get('x-idempotency-key') ?? undefined,
+  }
+
+  const auth = await authenticateRequest(authHeaders, rawBody, {
+    hmacSecret,
+    apiKey,
+    replayStore,
+  })
+
+  if (!auth.ok) {
+    logEvent({
+      requestId, event: 'auth_failed', route: '/api/render', method: 'POST',
+      status: auth.status, errorCode: auth.error, durationMs: Date.now() - startTime,
+      reportIdHash: hashForLog(reportId),
+    })
+    return NextResponse.json(safeErrorResponse(requestId, auth.error), { status: auth.status })
+  }
+
+  const origin = getRenderOrigin()
+  const targetUrl = new URL(`/reports/${reportId}`, origin).toString()
+  const validatedUrl = validateNavigationUrl(targetUrl, origin)
+
+  const ac = new AbortController()
+  const totalTimeout = setTimeout(() => ac.abort(), TIMEOUTS.TOTAL_REQUEST_MS)
+  if (typeof totalTimeout === 'object' && typeof totalTimeout.unref === 'function') totalTimeout.unref()
+
   try {
-    params = JSON.parse(rawBody)
-  } catch {
-    return NextResponse.json({ error: 'invalid_json' }, { status: 400 })
-  }
-
-  const { reportId, outputFormat = 'pdf' } = params
-  if (!reportId) {
-    return NextResponse.json({ error: 'reportId_required' }, { status: 400 })
-  }
-
-  const targetUrl = buildUrl(origin, reportId).toString()
-  let browser
-
-  try {
-    browser = await launchBrowser()
-    const page = await browser.newPage()
-
-    await page.goto(targetUrl, { waitUntil: 'networkidle', timeout: 30000 })
-
-    await page.emulateMedia({ media: 'print' })
-
-    if (outputFormat === 'png') {
-      const screenshotBuffer = await page.screenshot({
-        type: 'png',
-        fullPage: false,
-      })
-      return new Response(new Uint8Array(screenshotBuffer), {
-        status: 200,
-        headers: {
-          'Content-Type': 'image/png',
-          'Content-Disposition': `attachment; filename="scout_report_${reportId}.png"`,
-          'Cache-Control': 'no-cache',
-        },
-      })
-    }
-
-    const pdfBuffer = await page.pdf({
-      format: 'A4',
-      margin: { top: '0mm', right: '0mm', bottom: '0mm', left: '0mm' },
-      printBackground: true,
-      preferCSSPageSize: true,
+    const networkPolicy = createNetworkPolicy({
+      trustedOrigin: origin,
+      allowedSubresourceOrigins: [
+        'https://img.sofascore.com',
+        'https://cdn.sofascore.com',
+      ],
     })
 
-    return new Response(new Uint8Array(pdfBuffer), {
+    const result = await renderReport({
+      targetUrl: validatedUrl,
+      outputFormat,
+      signal: ac.signal,
+      onPageCreated: async (page) => {
+        await page.route('**', networkPolicy)
+      },
+    })
+
+    const durationMs = Date.now() - startTime
+    logEvent({
+      requestId, event: 'render_success', route: '/api/render', method: 'POST',
+      status: 200, durationMs, reportIdHash: hashForLog(reportId),
+      apiKeyIdHash: auth.ok ? auth.apiKeyId : undefined,
+      outputFormat,
+    })
+
+    const contentType = result.format === 'png' ? 'image/png' : 'application/pdf'
+    const ext = result.format === 'png' ? 'png' : 'pdf'
+    return new Response(new Uint8Array(result.buffer), {
       status: 200,
       headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="scout_report_${reportId}.pdf"`,
+        'Content-Type': contentType,
+        'Content-Disposition': `attachment; filename="scout_report_${reportId}.${ext}"`,
         'Cache-Control': 'no-cache',
       },
     })
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
-    return NextResponse.json({ error: 'render_failed', detail: msg }, { status: 500 })
+    const durationMs = Date.now() - startTime
+    const errorCode = err instanceof Error && err.name === 'RenderTimeoutError' ? 'render_timed_out' : 'render_failed'
+    logEvent({
+      requestId, event: 'render_error', route: '/api/render', method: 'POST',
+      status: 500, durationMs, errorCode, reportIdHash: hashForLog(reportId),
+      outputFormat,
+    })
+    return NextResponse.json(safeErrorResponse(requestId, errorCode), { status: 500 })
   } finally {
-    if (browser) await browser.close()
+    clearTimeout(totalTimeout)
   }
 }
