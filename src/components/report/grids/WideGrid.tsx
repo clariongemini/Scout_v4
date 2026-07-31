@@ -7,15 +7,15 @@ interface Props {
 }
 
 function amPct(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]; if (v == null) return fb
-  return typeof v === 'number' ? v : v.percentage ?? fb
+  const v: unknown = (m as Record<string, unknown>)[key]; if (v == null) return fb
+  return typeof v === 'number' ? v : (v as { percentage?: number }).percentage ?? fb
 }
 function amTotal(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]; if (v == null) return fb
-  return typeof v === 'number' ? v : v.total ?? fb
+  const v: unknown = (m as Record<string, unknown>)[key]; if (v == null) return fb
+  return typeof v === 'number' ? v : (v as { total?: number }).total ?? fb
 }
-function t(o: Record<string, { total: number; percentile: number }>, key: string, fb = 0) {
-  return o[key]?.total ?? fb
+function t(o: Record<string, { total: number; percentile: number }>, key: string): number | null {
+  return o[key]?.total ?? null
 }
 
 export default function WideGrid({ data }: Props) {
@@ -100,7 +100,7 @@ export default function WideGrid({ data }: Props) {
             <StatRow label="Sarı Kart" val={t(di, 'yellow_cards')} />
             <StatRow label="Kırmızı Kart" val={t(di, 'red_cards')} />
             <StatRow label="Topla Buluşma" val={t(po, 'touches')} />
-            <StatRow label="Pas İsabet %" val={t(ps, 'pass_accuracy') ? `${(t(ps, 'pass_accuracy')).toFixed(1)}%` : null} />
+            <StatRow label="Pas İsabet %" val={t(ps, 'pass_accuracy') != null ? `${(t(ps, 'pass_accuracy')!).toFixed(1)}%` : null} />
             <StatRow label="Top Kaybı" val={t(po, 'dispossessed')} />
           </div>
         </Card>

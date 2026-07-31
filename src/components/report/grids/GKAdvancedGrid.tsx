@@ -7,23 +7,23 @@ interface Props {
 }
 
 function amNum(m: AdvancedMetrics, key: string, objectKey: 'total' | 'percentage', fb = 0): number {
-  const v = (m as any)[key]
+  const v: unknown = (m as Record<string, unknown>)[key]
   if (v == null) return fb
   if (typeof v === 'number') return v
-  if (typeof v === 'object' && v !== null) return v[objectKey] ?? fb
+  if (typeof v === 'object' && v !== null) return (v as Record<string, unknown>)[objectKey] as number ?? fb
   return fb
 }
 
 function amObj(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]
+  const v: unknown = (m as Record<string, unknown>)[key]
   if (v == null) return fb
   if (typeof v === 'number') return v
-  if (typeof v === 'object' && v !== null) return v.total ?? fb
+  if (typeof v === 'object' && v !== null) return (v as { total?: number }).total ?? fb
   return fb
 }
 
-function t(o: Record<string, { total: number; percentile: number }>, key: string, fb = 0) {
-  return o[key]?.total ?? fb
+function t(o: Record<string, { total: number; percentile: number }>, key: string): number | null {
+  return o[key]?.total ?? null
 }
 
 export default function GKAdvancedGrid({ data }: Props) {
@@ -40,7 +40,7 @@ export default function GKAdvancedGrid({ data }: Props) {
         <Card title="Şut Çıkarma & Savunma" width="col-span-4">
           <div className="space-y-1.5">
             <PercentBar label="PSxG+/-" val={amNum(am, 'psxgGa', 'total')} />
-            <PercentBar label="Kurtarış %" val={t(sv, 'save_percentage')} />
+            <PercentBar label="Kurtarış %" val={t(sv, 'save_percentage') ?? 0} />
             <PercentBar label="Ceza Sahası Kurtarış %" val={amObj(am, 'sweeperActionsOutsideBox')} />
             <PercentBar label="Penaltı Kurtarma %" val={amNum(am, 'penaltySaveRatio', 'percentage')} />
             <PercentBar label="Yüksek Top Toplama %" val={amNum(am, 'claimSuccessRate', 'percentage')} />
@@ -48,7 +48,7 @@ export default function GKAdvancedGrid({ data }: Props) {
               <StatRow label="Toplam Kurtarış" val={t(sv, 'saves')} />
               <StatRow label="Ceza Sahası Kurtarış" val={t(sv, 'shots_on_target_against')} />
               <StatRow label="Penaltı Kurtarılan" val={t(sv, 'penalty_saves')} />
-              <StatRow label="PSxG" val={t(sv, 'psxg') ? t(sv, 'psxg').toFixed(1) : null} />
+              <StatRow label="PSxG" val={t(sv, 'psxg') != null ? t(sv, 'psxg')!.toFixed(1) : null} />
             </div>
           </div>
         </Card>
@@ -73,7 +73,7 @@ export default function GKAdvancedGrid({ data }: Props) {
           <div className="space-y-1.5">
             <PercentBar label="Ceza Alanı Dışı Müdahale" val={amObj(am, 'sweeperActionsOutsideBox')} />
             <PercentBar label="Havadan Top Kazanma %" val={amNum(am, 'claimSuccessRate', 'percentage')} />
-            <PercentBar label="Sprint Sayısı" val={t(po, 'sprints')} />
+            <PercentBar label="Sprint Sayısı" val={t(po, 'sprints') ?? 0} />
             <div className="mt-1 space-y-0.5">
               <StatRow label="Sweeper Aksiyon (Dışarıda)" val={amObj(am, 'sweeperActionsOutsideBox')} />
               <StatRow label="Defansif Aksiyon (Dışarıda)" val={amObj(am, 'defensiveActionsOutsideBox')} />
@@ -89,11 +89,11 @@ export default function GKAdvancedGrid({ data }: Props) {
         <Card title="Dağıtım Detay" width="col-span-4">
           <div className="space-y-0.5">
             <StatRow label="Kısa Pas" val={t(ps, 'passes_into_box')} />
-            <StatRow label="Kısa Pas %" val={t(ps, 'successful_passes') && t(ps, 'successful_passes_accuracy') ? `${((t(ps, 'successful_passes_accuracy') / Math.max(t(ps, 'successful_passes'), 1)) * 100).toFixed(0)}%` : null} />
+            <StatRow label="Kısa Pas %" val={t(ps, 'successful_passes') != null && t(ps, 'successful_passes_accuracy') != null ? `${((t(ps, 'successful_passes_accuracy')! / Math.max(t(ps, 'successful_passes')!, 1)) * 100).toFixed(0)}%` : null} />
             <StatRow label="Uzun Top" val={t(ps, 'long_balls_accurate')} />
-            <StatRow label="Uzun Top %" val={t(ps, 'long_balls_accurate') && t(ps, 'long_ball_succeeeded_accuracy') ? `${((t(ps, 'long_ball_succeeeded_accuracy') / Math.max(t(ps, 'long_balls_accurate'), 1)) * 100).toFixed(0)}%` : null} />
+            <StatRow label="Uzun Top %" val={t(ps, 'long_balls_accurate') != null && t(ps, 'long_ball_succeeeded_accuracy') != null ? `${((t(ps, 'long_ball_succeeeded_accuracy')! / Math.max(t(ps, 'long_balls_accurate')!, 1)) * 100).toFixed(0)}%` : null} />
             <StatRow label="Goal Kick" val={t(ps, 'goal_kicks')} />
-            <StatRow label="Goal Kick %" val={t(ps, 'goal_kicks') && t(po, 'claims') ? `${((t(po, 'claims') / Math.max(t(ps, 'goal_kicks'), 1)) * 100).toFixed(0)}%` : null} />
+            <StatRow label="Goal Kick %" val={t(ps, 'goal_kicks') != null && t(po, 'claims') != null ? `${((t(po, 'claims')! / Math.max(t(ps, 'goal_kicks')!, 1)) * 100).toFixed(0)}%` : null} />
           </div>
         </Card>
 
@@ -113,7 +113,7 @@ export default function GKAdvancedGrid({ data }: Props) {
             <StatRow label="Sarı Kart" val={t(di, 'yellow_cards')} />
             <StatRow label="Kırmızı Kart" val={t(di, 'red_cards')} />
             <StatRow label="Topla Oynama Süresi" val={t(sv, 'psxg_minus_ga')} unit=" dk/maç" />
-            <StatRow label="Pas Denemesi (Avg)" val={t(ps, 'successful_passes') ? Math.round(t(ps, 'successful_passes') / Math.max(data.stats.appearances, 1)) : null} unit="/maç" />
+            <StatRow label="Pas Denemesi (Avg)" val={t(ps, 'successful_passes') != null ? Math.round(t(ps, 'successful_passes')! / Math.max(data.stats.appearances, 1)) : null} unit="/maç" />
             <StatRow label="Sprint Mesafe (Avg)" val={am?.avgDistanceCoveredKm} unit="m" />
             <StatRow label="Yüksek Yoğunluk Koşu" val={amObj(am, 'sweeperActionsOutsideBox')} />
           </div>

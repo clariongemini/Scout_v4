@@ -1,16 +1,9 @@
 import { readFileSync, readdirSync } from 'fs'
 import { join } from 'path'
 import type { SofascoreHeatmapResponse, SofascoreShotmapResponse, SofascorePlayerMatchStatsResponse } from '../scraping/types/sofascore'
+import { SOFASCORE_ID_MAP } from '@/lib/report-data/player-registry'
 
 const SCRAPED = join(process.cwd(), '.scraped')
-
-// Bridges internal player_id → Sofascore numeric ID
-const SOFASCORE_ID_MAP: Record<string, number> = {
-  '31826': 824509, // Donnarumma (GK)
-  '31827': 566102, // Sánchez (CB)
-  '31828': 233114, // Icardi (FW)
-  '31829': 904096, // Yılmaz (WING)
-}
 
 export interface MatchData {
   eventId: number

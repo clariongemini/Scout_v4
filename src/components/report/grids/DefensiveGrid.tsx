@@ -7,15 +7,15 @@ interface Props {
 }
 
 function amPct(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]; if (v == null) return fb
-  return typeof v === 'number' ? v : v.percentage ?? fb
+  const v: unknown = (m as Record<string, unknown>)[key]; if (v == null) return fb
+  return typeof v === 'number' ? v : (v as { percentage?: number }).percentage ?? fb
 }
 function amTotal(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]; if (v == null) return fb
-  return typeof v === 'number' ? v : v.total ?? fb
+  const v: unknown = (m as Record<string, unknown>)[key]; if (v == null) return fb
+  return typeof v === 'number' ? v : (v as { total?: number }).total ?? fb
 }
-function t(o: Record<string, { total: number; percentile: number }>, key: string, fb = 0) {
-  return o[key]?.total ?? fb
+function t(o: Record<string, { total: number; percentile: number }>, key: string): number | null {
+  return o[key]?.total ?? null
 }
 
 export default function DefensiveGrid({ data }: Props) {
@@ -48,9 +48,9 @@ export default function DefensiveGrid({ data }: Props) {
 
         <Card title="Pas & Top Dağıtımı" width="col-span-4">
           <div className="space-y-1.5">
-            <PercentBar label="Pas İsabet %" val={t(ps, 'pass_accuracy')} />
-            <PercentBar label="İlerletici Pas" val={t(ps, 'progressive_passes')} />
-            <PercentBar label="Uzun Top İsabet %" val={t(ps, 'long_balls') ? (t(ps, 'accurate_long_balls') / Math.max(t(ps, 'long_balls'), 1) * 100) : 0} />
+            <PercentBar label="Pas İsabet %" val={t(ps, 'pass_accuracy') ?? 0} />
+            <PercentBar label="İlerletici Pas" val={t(ps, 'progressive_passes') ?? 0} />
+            <PercentBar label="Uzun Top İsabet %" val={t(ps, 'long_balls') != null ? (t(ps, 'accurate_long_balls')! / Math.max(t(ps, 'long_balls')!, 1) * 100) : 0} />
             <div className="mt-1 space-y-0.5">
               <StatRow label="Toplam Pas" val={t(ps, 'total_passes')} />
               <StatRow label="İsabetli Pas" val={t(ps, 'accurate_passes')} />
@@ -81,7 +81,7 @@ export default function DefensiveGrid({ data }: Props) {
         <Card title="Savunma Detay" width="col-span-6">
           <div className="space-y-0.5">
             <StatRow label="Hava Topu Kazanma" val={t(de, 'aerials_won')} />
-            <StatRow label="Hava Topu %" val={t(de, 'aerials_won_percent') ? `${(t(de, 'aerials_won_percent')).toFixed(1)}%` : null} />
+            <StatRow label="Hava Topu %" val={t(de, 'aerials_won_percent') != null ? `${(t(de, 'aerials_won_percent')!).toFixed(1)}%` : null} />
             <StatRow label="İkili Mücadele Kazanma" val={t(de, 'duel_won')} />
             <StatRow label="Top Kapma" val={t(de, 'ball_recoveries')} />
             <StatRow label="Baskıda Kazanma" val={t(de, 'pressure_regains')} />

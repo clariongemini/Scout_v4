@@ -7,15 +7,15 @@ interface Props {
 }
 
 function amPct(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]; if (v == null) return fb
-  return typeof v === 'number' ? v : v.percentage ?? fb
+  const v: unknown = (m as Record<string, unknown>)[key]; if (v == null) return fb
+  return typeof v === 'number' ? v : (v as { percentage?: number }).percentage ?? fb
 }
 function amTotal(m: AdvancedMetrics, key: string, fb = 0): number {
-  const v = (m as any)[key]; if (v == null) return fb
-  return typeof v === 'number' ? v : v.total ?? fb
+  const v: unknown = (m as Record<string, unknown>)[key]; if (v == null) return fb
+  return typeof v === 'number' ? v : (v as { total?: number }).total ?? fb
 }
-function t(o: Record<string, { total: number; percentile: number }>, key: string, fb = 0) {
-  return o[key]?.total ?? fb
+function t(o: Record<string, { total: number; percentile: number }>, key: string): number | null {
+  return o[key]?.total ?? null
 }
 
 export default function AttackingGrid({ data }: Props) {
@@ -63,8 +63,8 @@ export default function AttackingGrid({ data }: Props) {
 
         <Card title="Pas & Yaratıcılık" width="col-span-4">
           <div className="space-y-1.5">
-            <PercentBar label="Pas İsabet %" val={t(ps, 'pass_accuracy')} />
-            <PercentBar label="Anahtar Pas" val={t(ps, 'key_passes')} />
+            <PercentBar label="Pas İsabet %" val={t(ps, 'pass_accuracy') ?? 0} />
+            <PercentBar label="Anahtar Pas" val={t(ps, 'key_passes') ?? 0} />
             <div className="mt-1 space-y-0.5">
               <StatRow label="Toplam Pas" val={t(ps, 'total_passes')} />
               <StatRow label="İsabetli Pas" val={t(ps, 'accurate_passes')} />
@@ -82,7 +82,7 @@ export default function AttackingGrid({ data }: Props) {
           <div className="space-y-0.5">
             <StatRow label="Toplam Şut" val={t(at, 'shots')} />
             <StatRow label="İsabetli Şut" val={t(at, 'shots_on_target')} />
-            <StatRow label="İsabet %" val={t(at, 'shots') ? `${((t(at, 'shots_on_target') / Math.max(t(at, 'shots'), 1)) * 100).toFixed(1)}%` : null} />
+            <StatRow label="İsabet %" val={t(at, 'shots') != null ? `${((t(at, 'shots_on_target')! / Math.max(t(at, 'shots')!, 1)) * 100).toFixed(1)}%` : null} />
             <StatRow label="Kafa Golü" val={t(at, 'headers')} />
             <StatRow label="Penaltı" val={t(at, 'penalties_scored')} />
           </div>

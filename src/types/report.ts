@@ -218,6 +218,19 @@ export interface NationalTeamLevel {
   years: string
 }
 
+export interface SourceProvenance {
+  playerInfo: string
+  matchStats: string
+  advancedMetrics: string
+  detailedStats: string
+  radarScores: string
+  financialData: string
+  heatmap: string
+  shotmap: string
+  clubHistory: string
+  nationalTeam: string
+}
+
 // ─── Root DTO ───────────────────────────────────────────────────────────────
 
 export interface PlayerDataJson {
@@ -267,6 +280,7 @@ export interface PlayerDataJson {
   scoutNotes: string
   teamColors?: TeamColors
   traits?: Traits
+  provenance?: SourceProvenance
   nextMatch?: NextMatch
   sourceUrls?: Record<string, string>
   rawDataHashes?: string[]

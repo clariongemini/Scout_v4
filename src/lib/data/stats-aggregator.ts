@@ -1,15 +1,9 @@
 import { readFileSync, readdirSync, existsSync } from 'fs'
 import { join } from 'path'
 import type { AdvancedMetrics, DetailedStats } from '@/types/report'
+import { SOFASCORE_ID_MAP } from '@/lib/report-data/player-registry'
 
 const SCRAPED = join(process.cwd(), '.scraped')
-
-const SOFASCORE_ID_MAP: Record<string, number> = {
-  '31826': 824509,
-  '31827': 566102,
-  '31828': 233114,
-  '31829': 904096,
-}
 
 const PEAK_STATS = new Set([
   'topSpeed', 'rating', 'bestBallCarryProgression',
@@ -92,6 +86,10 @@ const DETAILED_MAP: Record<string, Array<{ group: string; target: string }>> = {
   saves: [{ group: 'saving', target: 'saves' }],
   savedShotsFromInsideTheBox: [{ group: 'saving', target: 'shots_on_target_against' }],
   goalsPrevented: [{ group: 'saving', target: 'psxg' }],
+  penaltySave: [{ group: 'saving', target: 'penalty_saves' }],
+  savePercentage: [{ group: 'saving', target: 'save_percentage' }],
+  psxgMinusGa: [{ group: 'saving', target: 'psxg_minus_ga' }],
+  cleanSheet: [{ group: 'saving', target: 'clean_sheets' }],
 
   totalPass: [
     { group: 'passing', target: 'successful_passes' },
@@ -116,6 +114,10 @@ const DETAILED_MAP: Record<string, Array<{ group: string; target: string }>> = {
     { group: 'passing', target: 'accurate_crosses' },
   ],
   keyPass: [{ group: 'passing', target: 'key_passes' }],
+  passIntoBox: [{ group: 'passing', target: 'passes_into_box' }],
+  goalKick: [{ group: 'passing', target: 'goal_kicks' }],
+  accurateThroughBall: [{ group: 'passing', target: 'through_balls' }],
+  progressivePass: [{ group: 'passing', target: 'progressive_passes' }],
 
   wonTackle: [{ group: 'defensive', target: 'tackles' }],
   interceptionWon: [{ group: 'defensive', target: 'interceptions' }],
@@ -133,11 +135,15 @@ const DETAILED_MAP: Record<string, Array<{ group: string; target: string }>> = {
   progressiveBallCarriesCount: [{ group: 'possession', target: 'progressive_carries' }],
   dispossessed: [{ group: 'possession', target: 'dispossessed' }],
   punches: [{ group: 'possession', target: 'punches' }],
+  claim: [{ group: 'possession', target: 'claims' }],
+  successfulDribble: [{ group: 'possession', target: 'successful_dribbles' }],
 
   goals: [{ group: 'attacking', target: 'goals' }],
   goalAssist: [{ group: 'attacking', target: 'assists' }],
   totalShots: [{ group: 'attacking', target: 'shots' }],
   onTargetScoringAttempt: [{ group: 'attacking', target: 'shots_on_target' }],
+  penaltyGoal: [{ group: 'attacking', target: 'penalties_scored' }],
+  headerGoal: [{ group: 'attacking', target: 'headers' }],
 
   fouls: [{ group: 'discipline', target: 'fouls' }],
   totalOffside: [{ group: 'discipline', target: 'offsides' }],
@@ -233,11 +239,14 @@ const BENCHMARKS: Record<string, [number, number]> = {
   offsides: [0, 2],
 }
 
-function estimatePercentile(value: number, key: string): number {
+function scoreToPercentile(value: number, key: string): number {
   const range = BENCHMARKS[key]
   if (!range) return 50
+  const rangeSize = range[1] - range[0]
+  if (rangeSize <= 0) return 50
   const clamped = Math.max(range[0], Math.min(range[1], value))
-  return Math.round(((clamped - range[0]) / (range[1] - range[0])) * 100)
+  const raw = ((clamped - range[0]) / rangeSize) * 100
+  return Math.max(0, Math.min(100, Math.round(raw)))
 }
 
 function normalizePosition(pos: string): string {
@@ -272,10 +281,10 @@ export function buildAdvancedMetrics(
 
       const isPer90Display = ['psxg'].includes(target)
       const displayVal = isPer90Display
-        ? Math.round(rawPer90 * 100) / 100
-        : Math.round(rawTotal)
+        ? (Number.isFinite(rawPer90) ? Math.round(rawPer90 * 100) / 100 : 0)
+        : (Number.isFinite(rawTotal) ? Math.round(rawTotal) : 0)
 
-      const pct = estimatePercentile(rawPer90, target)
+      const pct = Number.isFinite(rawPer90) ? scoreToPercentile(rawPer90, target) : 50
       groupBuckets[group][target] = { total: displayVal, percentile: pct }
     }
   }
@@ -287,7 +296,7 @@ export function buildAdvancedMetrics(
     const grp = groupBuckets['passing'] ??= {}
     grp['pass_accuracy'] = {
       total: acc,
-      percentile: estimatePercentile(acc, 'pass_accuracy'),
+      percentile: scoreToPercentile(acc, 'pass_accuracy'),
     }
   }
 
@@ -298,7 +307,7 @@ export function buildAdvancedMetrics(
       const pct = Math.round((totals.aerialWon / total) * 1000) / 10
       const grp = groupBuckets['defensive'] ??= {}
       const possessionGrp = groupBuckets['possession'] ??= {}
-      const entry = { total: pct, percentile: estimatePercentile(pct, 'aerials_won_percent') }
+      const entry = { total: pct, percentile: scoreToPercentile(pct, 'aerials_won_percent') }
       grp['aerials_won_percent'] = entry
       possessionGrp['aerials_won_percent'] = entry
     }
@@ -306,7 +315,7 @@ export function buildAdvancedMetrics(
 
   // Flush groupBuckets into detailedStats
   for (const [groupName, entries] of Object.entries(groupBuckets)) {
-    ;(detailedStats as any)[groupName] = entries
+    ;(detailedStats as Record<string, unknown>)[groupName] = entries
   }
 
   // ── Build advancedMetrics ──
@@ -322,10 +331,10 @@ export function buildAdvancedMetrics(
     if (rawValue == null) continue
 
     if (cfg.shape === 'number') {
-      ;(advancedMetrics as any)[cfg.targetKey] = Math.round(rawValue * 100) / 100
+      ;(advancedMetrics as Record<string, unknown>)[cfg.targetKey] = Math.round(rawValue * 100) / 100
     } else {
-      const pct = estimatePercentile(rawValue, cfg.targetKey)
-      ;(advancedMetrics as any)[cfg.targetKey] = { total: Math.round(rawValue * 100) / 100, percentile: pct }
+      const pct = scoreToPercentile(rawValue, cfg.targetKey)
+      ;(advancedMetrics as Record<string, unknown>)[cfg.targetKey] = { total: Math.round(rawValue * 100) / 100, percentile: pct }
     }
   }
 
@@ -335,9 +344,9 @@ export function buildAdvancedMetrics(
     const total = totals.aerialWon + totals.aerialLost
     if (total > 0) {
       const pct = Math.round((totals.aerialWon / total) * 1000) / 10
-      ;(advancedMetrics as any)['aerial_duel_win_pct'] = {
+      ;(advancedMetrics as Record<string, unknown>)['aerial_duel_win_pct'] = {
         percentage: pct,
-        percentile: estimatePercentile(pct, 'aerials_won_percent'),
+        percentile: scoreToPercentile(pct, 'aerials_won_percent'),
       }
     }
   }
@@ -347,9 +356,9 @@ export function buildAdvancedMetrics(
     const total = totals.duelWon + totals.duelLost
     if (total > 0) {
       const pct = Math.round((totals.duelWon / total) * 1000) / 10
-      ;(advancedMetrics as any)['duel_win_pct'] = {
+      ;(advancedMetrics as Record<string, unknown>)['duel_win_pct'] = {
         percentage: pct,
-        percentile: estimatePercentile(pct, 'aerials_won_percent'),
+        percentile: scoreToPercentile(pct, 'aerials_won_percent'),
       }
     }
   }
@@ -357,24 +366,24 @@ export function buildAdvancedMetrics(
   // shot_accuracy_pct = onTargetScoringAttempt / totalShots * 100
   if (pos !== 'GK' && totals.onTargetScoringAttempt != null && totals.totalShots != null && totals.totalShots > 0) {
     const pct = Math.round((totals.onTargetScoringAttempt / totals.totalShots) * 1000) / 10
-    ;(advancedMetrics as any)['shot_accuracy_pct'] = {
+    ;(advancedMetrics as Record<string, unknown>)['shot_accuracy_pct'] = {
       percentage: pct,
-      percentile: estimatePercentile(pct, 'aerials_won_percent'),
+      percentile: scoreToPercentile(pct, 'aerials_won_percent'),
     }
     // conversion_rate_pct = goals / totalShots * 100
     if (totals.goals != null) {
       const convPct = Math.round((totals.goals / totals.totalShots) * 1000) / 10
-      ;(advancedMetrics as any)['conversion_rate_pct'] = {
+      ;(advancedMetrics as Record<string, unknown>)['conversion_rate_pct'] = {
         percentage: convPct,
-        percentile: estimatePercentile(convPct, 'aerials_won_percent'),
+        percentile: scoreToPercentile(convPct, 'aerials_won_percent'),
       }
     }
     // xg_per_shot = expectedGoals / totalShots
     if (totals.expectedGoals != null) {
       const xgPerShot = Math.round((totals.expectedGoals / totals.totalShots) * 1000) / 1000
-      ;(advancedMetrics as any)['xg_per_shot'] = {
+      ;(advancedMetrics as Record<string, unknown>)['xg_per_shot'] = {
         total: xgPerShot,
-        percentile: estimatePercentile(xgPerShot * 100, 'aerials_won_percent'),
+        percentile: scoreToPercentile(xgPerShot * 100, 'aerials_won_percent'),
       }
     }
   }
@@ -382,9 +391,9 @@ export function buildAdvancedMetrics(
   // cross_accuracy_pct = accurateCross / totalCross * 100
   if (totals.accurateCross != null && totals.totalCross != null && totals.totalCross > 0) {
     const pct = Math.round((totals.accurateCross / totals.totalCross) * 1000) / 10
-    ;(advancedMetrics as any)['cross_accuracy_pct'] = {
+    ;(advancedMetrics as Record<string, unknown>)['cross_accuracy_pct'] = {
       percentage: pct,
-      percentile: estimatePercentile(pct, 'aerials_won_percent'),
+      percentile: scoreToPercentile(pct, 'aerials_won_percent'),
     }
   }
 
@@ -392,47 +401,47 @@ export function buildAdvancedMetrics(
   // GK launchPct = accurateLongBalls / totalLongBalls * 100
   if (pos === 'GK' && totals.accurateLongBalls != null && totals.totalLongBalls != null && totals.totalLongBalls > 0) {
     const pct = Math.round((totals.accurateLongBalls / totals.totalLongBalls) * 1000) / 10
-    ;(advancedMetrics as any)['launchPct'] = {
+    ;(advancedMetrics as Record<string, unknown>)['launchPct'] = {
       percentage: pct,
-      percentile: estimatePercentile(pct, 'aerials_won_percent'),
+      percentile: scoreToPercentile(pct, 'aerials_won_percent'),
     }
   }
 
   // GK penaltySaveRatio — from saves
   if (pos === 'GK' && totals.saves != null) {
     const faced = Math.round(totals.saves + (totals.savedShotsFromInsideTheBox ?? 0))
-    ;(advancedMetrics as any)['penaltySaveRatio'] = {
+    ;(advancedMetrics as Record<string, unknown>)['penaltySaveRatio'] = {
       saved: Math.round(totals.saves),
       faced: Math.max(faced, 1),
       percentage: Math.round((totals.saves / Math.max(faced, 1)) * 100),
-      percentile: estimatePercentile(per90.saves ?? 0, 'saves'),
+      percentile: scoreToPercentile(per90.saves ?? 0, 'saves'),
     }
   }
 
   // GK crossClaimingPct — from goodHighClaim
   if (pos === 'GK' && totals.goodHighClaim != null) {
-    ;(advancedMetrics as any)['crossClaimingPct'] = {
+    ;(advancedMetrics as Record<string, unknown>)['crossClaimingPct'] = {
       percentage: Math.round((per90.goodHighClaim ?? 0) * 100) / 100,
       attempted: Math.round(totals.goodHighClaim),
       successful: Math.round(totals.goodHighClaim),
-      percentile: estimatePercentile(per90.goodHighClaim ?? 0, 'saves'),
+      percentile: scoreToPercentile(per90.goodHighClaim ?? 0, 'saves'),
     }
   }
 
   // GK sweeperActionsOutsideBox — from accurateKeeperSweeper
   if (pos === 'GK' && totals.accurateKeeperSweeper != null) {
-    ;(advancedMetrics as any)['sweeperActionsOutsideBox'] = {
+    ;(advancedMetrics as Record<string, unknown>)['sweeperActionsOutsideBox'] = {
       total: Math.round(totals.accurateKeeperSweeper),
       perMatch: Math.round((per90.accurateKeeperSweeper ?? 0) * 100) / 100,
-      percentile: estimatePercentile(per90.accurateKeeperSweeper ?? 0, 'saves'),
+      percentile: scoreToPercentile(per90.accurateKeeperSweeper ?? 0, 'saves'),
     }
   }
 
   // GK claimSuccessRate — from punches (proxy for claim-related action)
   if (pos === 'GK' && totals.punches != null) {
-    ;(advancedMetrics as any)['claimSuccessRate'] = {
+    ;(advancedMetrics as Record<string, unknown>)['claimSuccessRate'] = {
       percentage: Math.round((per90.punches ?? 0) * 100) / 100,
-      percentile: estimatePercentile(per90.punches ?? 0, 'punches'),
+      percentile: scoreToPercentile(per90.punches ?? 0, 'punches'),
     }
   }
 
