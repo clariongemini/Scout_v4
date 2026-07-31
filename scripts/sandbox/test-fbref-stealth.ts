@@ -8,6 +8,7 @@
  */
 
 import { chromium } from 'playwright-extra'
+import type { Browser, Page } from 'playwright'
 import StealthPlugin from 'puppeteer-extra-plugin-stealth'
 import { mkdirSync, writeFileSync, existsSync } from 'fs'
 import { join, resolve } from 'path'
@@ -52,7 +53,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 // ─── Stealth context factory ────────────────────────────────────────
-async function createStealthContext(browser: any) {
+async function createStealthContext(browser: Browser) {
   const ua = randomItem(USER_AGENTS)
   const vp = randomItem(VIEWPORTS)
 
@@ -83,7 +84,7 @@ async function createStealthContext(browser: any) {
         { name: 'Chrome PDF Plugin', filename: 'internal-pdf-viewer' },
         { name: 'Chrome PDF Viewer', filename: 'mhjfbmdgcfjbbpaeojofohoefgiehjai' },
         { name: 'Native Client', filename: 'internal-nacl-plugin' },
-      ] as any,
+      ] as unknown as PluginArray,
     })
 
     // Override navigator.languages
@@ -99,7 +100,7 @@ async function createStealthContext(browser: any) {
     Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 0 })
 
     // Override navigator.connection
-    if ((navigator as any).connection) {
+    if ((navigator as unknown as Record<string, unknown>).connection) {
       Object.defineProperty(navigator, 'connection', {
         get: () => ({
           effectiveType: '4g',
@@ -112,8 +113,8 @@ async function createStealthContext(browser: any) {
 
     // Spoof WebGL vendor/renderer
     const getParameterProxyHandler = {
-      apply(target: any, thisArg: any, args: any[]) {
-        const param = args[0]
+      apply(target: (...args: unknown[]) => unknown, thisArg: unknown, args: unknown[]) {
+        const param = args[0] as number
         if (param === 37445) return 'Intel Inc.'     // UNMASKED_VENDOR_WEBGL
         if (param === 37446) return 'Intel Iris OpenGL Engine'  // UNMASKED_RENDERER_WEBGL
         return Reflect.apply(target, thisArg, args)
@@ -123,7 +124,7 @@ async function createStealthContext(browser: any) {
     const gl = canvas.getContext('webgl')
     if (gl) {
       const orig = gl.getParameter.bind(gl)
-      gl.getParameter = new Proxy(orig, getParameterProxyHandler) as any
+      gl.getParameter = new Proxy(orig, getParameterProxyHandler) as unknown as WebGLRenderingContext['getParameter']
     }
 
     // Override screen dimensions for consistent fingerprint
@@ -135,19 +136,27 @@ async function createStealthContext(browser: any) {
     Object.defineProperty(screen, 'pixelDepth', { get: () => 24 })
 
     // Remove phantom `chrome` runtime if present (Playwright adds it)
-    const c = (window as any).chrome
-    if (c && c.runtime && c.runtime.id) {
-      delete (window as any).chrome
+    const w = window as unknown as Record<string, unknown>
+    const c = w.chrome as Record<string, unknown> | undefined
+    if (c && c.runtime && (c.runtime as Record<string, unknown>).id) {
+      delete w.chrome
     }
   })
 
   return context
 }
 
+interface TableData {
+  caption: string
+  headers: string[]
+  rowCount: number
+  rows: Record<string, string>[]
+}
+
 // ─── Table extraction logic ─────────────────────────────────────────
-async function extractTables(page: any): Promise<Record<string, any>> {
+async function extractTables(page: Page): Promise<Record<string, TableData>> {
   return page.evaluate(() => {
-    const result: Record<string, any> = {}
+    const result: Record<string, TableData> = {}
     const tables = document.querySelectorAll('table')
 
     for (const table of tables) {
@@ -168,17 +177,16 @@ async function extractTables(page: any): Promise<Record<string, any>> {
         }
       }
 
-      const rows: Record<string, any>[] = []
+      const rows: Record<string, string>[] = []
       if (tbody) {
         tbody.querySelectorAll('tr').forEach(tr => {
-          const row: Record<string, any> = {}
+          const row: Record<string, string> = {}
           tr.querySelectorAll('td, th').forEach((cell, i) => {
             const key = headers[i] || cell.getAttribute('data-stat') || `col_${i}`
-            let val: any = cell.textContent?.trim() || ''
+            const val: string = cell.textContent?.trim() || ''
             const dataStat = cell.getAttribute('data-stat') || ''
             if (dataStat) row[dataStat] = val
             row[key] = val
-            // Also capture data-* attributes for additional context
             const dataShot = cell.getAttribute('data-shot')
             if (dataShot) row['data_shot'] = dataShot
           })
@@ -202,7 +210,7 @@ async function extractTables(page: any): Promise<Record<string, any>> {
 
 // ─── Main ───────────────────────────────────────────────────────────
 async function scrapePlayer(
-  browser: any,
+  browser: Browser,
   player: typeof PLAYERS[0],
   silent: boolean
 ): Promise<{ ok: boolean; error?: string; tables: number }> {
@@ -293,8 +301,8 @@ async function scrapePlayer(
         console.log(`    ✅ Saved ${Object.keys(tableData).length} tables to ${outDir}`)
       }
       break
-    } catch (err: any) {
-      if (!silent) console.log(`    Error: ${err.message?.slice(0, 100)}`)
+    } catch (err: unknown) {
+      if (!silent && err instanceof Error) console.log(`    Error: ${err.message?.slice(0, 100)}`)
       continue
     }
   }

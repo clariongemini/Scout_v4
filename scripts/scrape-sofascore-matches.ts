@@ -6,6 +6,7 @@
 // ============================================================================
 
 import { chromium } from 'playwright'
+import type { Page } from 'playwright'
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, existsSync } from 'fs'
 import { join, resolve } from 'path'
 
@@ -43,17 +44,19 @@ function loadMatches(playerId: number): MatchInfo[] {
 
   const latest = files.sort().reverse()[0]
   const raw = readFileSync(join(dir, latest), 'utf-8')
-  const data = JSON.parse(raw)
-  const events: any[] = data.events ?? []
+  const data: Record<string, unknown> = JSON.parse(raw) as Record<string, unknown>
+  const rawEvents = data.events
+  const events = Array.isArray(rawEvents) ? (rawEvents as Record<string, unknown>[]) : []
   const matches: MatchInfo[] = []
 
   for (const e of events) {
-    if (e.hasEventPlayerHeatMap !== true) continue
-    const numericId = e.id
-    const customId = e.customId
-    const slug = e.slug
-    const home = e.homeTeam?.name ?? '?'
-    const away = e.awayTeam?.name ?? '?'
+    const ev = e as unknown as { hasEventPlayerHeatMap?: boolean; id: number; customId: string; slug: string; homeTeam?: { name: string }; awayTeam?: { name: string } }
+    if (ev.hasEventPlayerHeatMap !== true) continue
+    const numericId = ev.id
+    const customId = ev.customId
+    const slug = ev.slug
+    const home = ev.homeTeam?.name ?? '?'
+    const away = ev.awayTeam?.name ?? '?'
     matches.push({ id: numericId, customId, home, away, slug })
   }
   return matches
@@ -64,7 +67,7 @@ function randomDelay(min: number, max: number): number {
 }
 
 async function scrapeMatch(
-  page: any,
+  page: Page,
   eventId: number,
   playerId: number,
   label: string,

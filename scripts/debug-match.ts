@@ -33,7 +33,7 @@ async function main() {
       console.log(`Status: ${resp.status()}, keys: ${topKeys}`)
       // Print first few items of first list
       for (const k of topKeys) {
-        const v = (body as any)[k]
+        const v = (body as Record<string, unknown>)[k]
         if (Array.isArray(v)) {
           console.log(`  ${k}: [${v.length} items]`)
           if (v.length > 0 && typeof v[0] === 'object') {
