@@ -1,0 +1,18 @@
+{
+  "suite": "S9",
+  "chainStage": "mapping-lookup",
+  "generatedAt": "2026-07-31T05:55:27.189Z",
+  "query": {
+    "provider": "sofascore",
+    "externalId": "824509"
+  },
+  "result": {
+    "id": "seed-31826-sofascore",
+    "playerId": "31826",
+    "provider": "sofascore",
+    "externalId": "824509",
+    "lastSyncedAt": "2026-07-31T00:00:00.000Z",
+    "confidence": 1,
+    "matchStrategy": "seed"
+  }
+}

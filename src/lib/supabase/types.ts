@@ -508,6 +508,38 @@ export interface Database {
           metadata: Json | null
         }>
       }
+      provider_player_mappings: {
+        Row: {
+          id: string
+          player_id: string
+          provider: ProviderName
+          external_id: string
+          external_url: string | null
+          last_synced_at: string
+          confidence: number | null
+          match_strategy: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          player_id: string
+          provider: ProviderName
+          external_id: string
+          external_url?: string | null
+          last_synced_at?: string
+          confidence?: number | null
+          match_strategy?: string | null
+        }
+        Update: {
+          player_id?: string
+          provider?: ProviderName
+          external_id?: string
+          external_url?: string | null
+          last_synced_at?: string
+          confidence?: number | null
+          match_strategy?: string | null
+        }
+      }
     }
     Views: {
       v_report_full: {
@@ -596,38 +628,6 @@ export interface Database {
           source_url?: string | null
           etl_status?: EtlStatus
           etl_error?: string | null
-        }
-      }
-      provider_player_mappings: {
-        Row: {
-          id: string
-          player_id: string
-          provider: ProviderName
-          external_id: string
-          external_url: string | null
-          last_synced_at: string
-          confidence: number | null
-          match_strategy: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          player_id: string
-          provider: ProviderName
-          external_id: string
-          external_url?: string | null
-          last_synced_at?: string
-          confidence?: number | null
-          match_strategy?: string | null
-        }
-        Update: {
-          player_id?: string
-          provider?: ProviderName
-          external_id?: string
-          external_url?: string | null
-          last_synced_at?: string
-          confidence?: number | null
-          match_strategy?: string | null
         }
       }
     }

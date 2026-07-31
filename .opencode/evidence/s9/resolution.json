@@ -1,0 +1,64 @@
+{
+  "suite": "S9",
+  "chainStage": "resolution",
+  "generatedAt": "2026-07-31T05:55:27.203Z",
+  "identityProfile": {
+    "name": "Gianluigi Donnarumma",
+    "club": "PSG",
+    "position": "GK",
+    "citizenship": [
+      "Italy"
+    ],
+    "heightCm": 196,
+    "weightKg": 90,
+    "foot": "Left"
+  },
+  "knownPlayer": {
+    "provider": "sofascore",
+    "externalId": "824509",
+    "expectedCanonicalId": "31826"
+  },
+  "outcomes": {
+    "known": {
+      "status": "LINKED",
+      "canonicalPlayerId": "31826",
+      "source": "mapping",
+      "confidence": 1,
+      "matchStrategy": "seed"
+    },
+    "fuzzy": {
+      "status": "SUGGESTED",
+      "resolution": {
+        "outcome": "SUGGESTION",
+        "candidate": {
+          "playerId": "31826",
+          "name": "Gianluigi Donnarumma",
+          "club": "PSG",
+          "position": "GK",
+          "citizenship": [
+            "Italy"
+          ]
+        },
+        "confidence": 0.7400000000000001,
+        "matchStrategy": "fuzzy",
+        "reasons": [
+          "name similarity 0.90",
+          "club match",
+          "position match",
+          "below auto-link threshold 0.9"
+        ]
+      }
+    },
+    "unmatched": {
+      "status": "UNRESOLVED",
+      "resolution": {
+        "outcome": "NO_MATCH",
+        "confidence": 0,
+        "reasons": [
+          "name similarity 0.19",
+          "no overlapping identity signal"
+        ]
+      }
+    }
+  }
+}

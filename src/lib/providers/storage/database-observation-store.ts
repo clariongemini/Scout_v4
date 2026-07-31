@@ -97,6 +97,14 @@ export class DatabaseObservationStore implements ObservationStore, StorageMainte
     return rows.map(rowToQuarantine)
   }
 
+  async getByPlayerId(canonicalPlayerId: string): Promise<ObservationRecord[]> {
+    const rows = await selectByColumns<ProviderObservationRow>(
+      TABLES.providerObservations.name,
+      { canonical_player_id: canonicalPlayerId },
+    )
+    return rows.map(rowToObservation)
+  }
+
   async getLatestByField(
     canonicalPlayerId: string,
     canonicalField: CanonicalPlayerField,

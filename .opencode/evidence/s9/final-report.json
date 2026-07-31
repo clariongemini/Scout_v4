@@ -1,0 +1,68 @@
+{
+  "audit": "S9_FINAL_AUDIT",
+  "status": "PASS",
+  "phase_status": "S9_STATUS: FUNCTIONALLY_COMPLETE",
+  "audited_at": "2026-07-31",
+  "repository": "/Users/ulas/Documents/scout_report_v2/scout-v4",
+  "branch": "main",
+  "plan": "S9-IDENTITY-RESOLUTION-AND-CROSS-SOURCE-CONFLICT (HUMAN_APPROVED 2026-07-31)",
+  "objective": "Canonical identity resolution (provider external player IDs resolved to canonical player IDs via provider_player_mappings seeded from existing hardcoded maps) and cross-source conflict detection (severity classification + deterministic resolution policy). Zero new dependencies. Sofascore remains the only wired provider.",
+  "results": {
+    "S9.1": "PASS — PlayerMappingStore (memory/filesystem/database) + seed from SOFASCORE_PLAYERS/SOFASCORE_ID_MAP; seed = 4 sofascore mappings, matchStrategy 'seed', confidence 1.0",
+    "S9.2": "PASS — DefaultIdentityResolver fail-closed (AUTO_LINK >= 0.90, MIN_SIGNAL 0.20, ambiguous tie -> SUGGESTION, never fabricates); Turkish/accent-aware normalizeName, dependency-free Levenshtein",
+    "S9.3": "PASS — DefaultConflictDetector (CORROBORATED/MINOR/MAJOR, unit-aware numeric compare, normalized strings, epsilon 1e-6, MINOR_DELTA 5%); resolveConflict freshness > confidence > provider priority; read-only",
+    "S9.4": "PASS — IdentityResolutionService outside the immutable IngestionService; exact mapping short-circuits scoring; SUGGESTION/UNRESOLVED never auto-ingest; resolveAndIngest injectable; extractIdentityProfile helper for future adapters",
+    "S9.5": "PASS — conformance + evidence chain over real .scraped/824509 (seed-mappings -> mapping-lookup -> resolution -> conflict-report), manifest self-sha verified",
+    "final_tests": "354/354 PASS (311 unchanged + 43 new: identity 24 + conflict 12 + conformance 7)",
+    "typecheck": "PASS",
+    "lint": "0 errors / 11 pre-existing warnings (no new warnings)",
+    "build": "PASS",
+    "s86_baseline": "PRESERVED — ingestion-service.ts sha256 verified == committed baseline 0d1e946"
+  },
+  "evidence": {
+    "s9_dir": ".opencode/evidence/s9/",
+    "chain": [
+      "seed-mappings.json",
+      "mapping-lookup.json",
+      "resolution.json",
+      "conflict-report.json",
+      "evidence-manifest.json",
+      "final-report.json"
+    ],
+    "manifest_self_sha256_verified": true,
+    "real_snapshot": ".scraped/824509 (Gianluigi Donnarumma) — identity fields from player-registry single source",
+    "resolution": {
+      "known_player": "824509 -> 31826 via mapping store (resolver NOT called)",
+      "unknown_fuzzy": "SUGGESTED (no auto-ingest)",
+      "unknown_no_signal": "UNRESOLVED (no auto-ingest)"
+    },
+    "conflict": {
+      "height": "sofascore 196 (fresher) vs fbref 170 -> MAJOR, chosen sofascore",
+      "resolution_policy": "freshness > confidence > provider priority"
+    }
+  },
+  "constraints_and_deviations": [
+    {
+      "constraint": "no new dependencies",
+      "result": "COMPLIANT (all existing)"
+    },
+    {
+      "constraint": "S8.6 immutable ingestion core untouched",
+      "result": "COMPLIANT — ingestion-service.ts byte-identical (sha256 verified)"
+    },
+    {
+      "constraint": "conformance harness untouched",
+      "result": "MINOR_DEVIATION — harness.ts and s86-corrections.spec.ts gained a getByPlayerId delegation in the two FailingObservationStore test doubles (required because the ObservationStore interface added getByPlayerId per S9.3 acceptance). No B1-B15 behavior/check altered."
+    },
+    {
+      "constraint": "scope budget (max 20 files / 1000 added / 200 deleted)",
+      "result": "DEVIATION — ~25 files, ~1554 new source/test lines + 113 tracked insertions. Driven by the approved module structure: 11 identity + 4 conflict source files and 3 new test files (669 lines of tests) required to meet the per-checkpoint acceptance criteria."
+    }
+  ],
+  "audit_conclusion": "PASS",
+  "summary": "S9 delivers both S8-deferred features over the immutable S8.6 ingestion core. Identity resolution links the real .scraped/824509 snapshot (Gianluigi Donnarumma) to canonical player 31826 via the seeded provider_player_mappings store without running the resolver, suggests instead of fabricating for fuzzy/unmatched identities, and conflict detection classifies/resolves cross-provider observation differences deterministically. 354/354 tests pass (all 311 S8 tests unchanged), tsc/build PASS, lint 0 errors. Evidence chain written under .opencode/evidence/s9/ with a self-sha-verified manifest. Two non-blocking scope notes recorded: additive test-double methods in two spec harnesses and a line-budget overage driven by the approved module+test structure.",
+  "commit_created": false,
+  "next": {
+    "order": ["S9_COMMIT", "S9_REVIEW"]
+  }
+}

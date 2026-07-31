@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "phase": "S8.7.1_COMPLETE",
+  "phase": "S9_COMPLETE",
   "verified_at": "2026-07-31",
   "gates": [
     {
@@ -17,7 +17,7 @@
       "status": "PASS",
       "exit_code": 0,
       "duration_seconds": 0.0,
-      "summary": "0 errors, 11 warnings (all pre-existing: scripts + <img> + ingestion.spec unused imports). 0 warnings in tests/providers/conformance."
+      "summary": "0 errors, 11 warnings (all pre-existing baseline: scripts + <img> + unused imports). 0 warnings introduced by S9 modules/tests."
     },
     {
       "name": "typecheck",
@@ -33,39 +33,15 @@
       "status": "PASS",
       "exit_code": 0,
       "duration_seconds": 0.0,
-      "summary": "311 passed (24 conformance tests: sofascore-conformance 10 + negative-control 2 + e2e-chain 1 + s87-1-dto-correction 11)."
+      "summary": "354 passed (311 S8 baseline unchanged + 43 new: identity.spec 24 + conflict.spec 12 + s9-identity-conflict.spec 7)."
     },
     {
-      "name": "sofascore_conformance",
-      "command": "npx playwright test tests/providers/conformance/sofascore-conformance.spec.ts",
+      "name": "s9_identity_conflict_conformance",
+      "command": "npx playwright test tests/providers/conformance/s9-identity-conflict.spec.ts",
       "status": "PASS",
       "exit_code": 0,
       "duration_seconds": 0.0,
-      "summary": "10/10 PASS — 16 behaviors (B1-B15 + N1) PASS across 8 sections; conformance-report.json written to .opencode/evidence/s8.7/."
-    },
-    {
-      "name": "negative_control",
-      "command": "npx playwright test tests/providers/conformance/negative-control.spec.ts",
-      "status": "PASS",
-      "exit_code": 0,
-      "duration_seconds": 0.0,
-      "summary": "2/2 PASS — suite detects B1,B2,B4,B5,B6,B7,B12 violations of a deliberately non-conforming adapter."
-    },
-    {
-      "name": "s87_e2e_chain",
-      "command": "npx playwright test tests/providers/conformance/e2e-chain.spec.ts",
-      "status": "PASS",
-      "exit_code": 0,
-      "duration_seconds": 0.0,
-      "summary": "1/1 PASS — real .scraped/824509 snapshot produces the evidence chain (raw, validated-dto, extracted-fields, dto-correction-before-after, normalization, observations, storage-lineage, ingestion-run, compatibility-projection, manifest); manifest self-sha256 independently re-verified."
-    },
-    {
-      "name": "s87_1_dto_correction",
-      "command": "npx playwright test tests/providers/conformance/s87-1-dto-correction.spec.ts",
-      "status": "PASS",
-      "exit_code": 0,
-      "duration_seconds": 0.0,
-      "summary": "11/11 PASS — real payload parses, list shape passes guard, malformed rows rejected, unknown fields preserved, extraction non-null (EXTRACTED rowCount=1), canonical observations emitted (matchAppearances=83, goals=0), empty-list vs unavailable distinct, legacy object shape rejected (no union kept), zero benchmark/scoring imports."
+      "summary": "7/7 PASS — evidence chain written to .opencode/evidence/s9/ (seed-mappings, mapping-lookup, resolution, conflict-report, evidence-manifest self-sha verified); IngestionService sha256 matches S8.6 committed baseline 0d1e946."
     },
     {
       "name": "build",
@@ -77,13 +53,21 @@
     }
   ],
   "gate_summary": {
-    "total": 9,
-    "configured": 8,
-    "passed": 8,
+    "total": 6,
+    "configured": 5,
+    "passed": 5,
     "failed": 0,
     "not_run": 1,
     "blocked": 0
   },
-  "acceptance_criteria": [],
+  "acceptance_criteria": [
+    "S9.1 PlayerMappingStore works in memory mode; seed = 4 sofascore mappings — PASS",
+    "S9.2 Resolver auto-links exact matches (>=0.90), suggests ambiguous/fuzzy, never fabricates — PASS",
+    "S9.3 Conflict detector classifies and resolves cross-provider conflicts without mutation — PASS",
+    "S9.4 Identity orchestration resolves known players without scoring; unknown players quarantined — PASS",
+    "S9.5 S9 evidence chain + final audit complete — PASS",
+    "All existing 311 tests still pass unchanged — PASS (311/311 within 354 total)",
+    "no-explicit-any: 0, typecheck: PASS, build: PASS, lint: 0 errors — PASS"
+  ],
   "failures": []
 }

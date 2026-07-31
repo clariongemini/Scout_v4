@@ -32,6 +32,10 @@ export class MemoryObservationStore implements ObservationStore, StorageMaintena
     return [...this.quarantined.values()].filter((q) => q.ingestionRunId === runId)
   }
 
+  async getByPlayerId(canonicalPlayerId: string): Promise<ObservationRecord[]> {
+    return [...this.observations.values()].filter((o) => o.canonicalPlayerId === canonicalPlayerId)
+  }
+
   async getLatestByField(
     canonicalPlayerId: string,
     canonicalField: CanonicalPlayerField,

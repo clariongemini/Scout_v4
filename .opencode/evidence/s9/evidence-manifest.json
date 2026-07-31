@@ -1,0 +1,43 @@
+{
+  "suite": "S9",
+  "phase": "identity resolution + cross-source conflict detection",
+  "player": {
+    "sofascoreId": "824509",
+    "internalId": "31826",
+    "name": "Gianluigi Donnarumma"
+  },
+  "generatedAt": "2026-07-31T05:55:27.245Z",
+  "chain": [
+    "seed-mappings",
+    "mapping-lookup",
+    "resolution",
+    "conflict-report"
+  ],
+  "files": [
+    {
+      "name": "conflict-report.json",
+      "chainStage": "conflict-report",
+      "sha256": "4520f88ec1a574d141d5b0316c72abba58234e2621a01da8dfb09d1b1b31261c",
+      "sizeBytes": 1604
+    },
+    {
+      "name": "mapping-lookup.json",
+      "chainStage": "mapping-lookup",
+      "sha256": "5961ccfdb5fb216252741604be0b65982be0addf78354c46b2a0004e3dad8763",
+      "sizeBytes": 405
+    },
+    {
+      "name": "resolution.json",
+      "chainStage": "resolution",
+      "sha256": "c7cab69922405099974d571783b418f2aba7b45cb25682cf881fe101c4a1b82c",
+      "sizeBytes": 1420
+    },
+    {
+      "name": "seed-mappings.json",
+      "chainStage": "seed-mappings",
+      "sha256": "64726664741c01699f242c57b32b59bb0c27e25aefeb31a16664743185b46213",
+      "sizeBytes": 1256
+    }
+  ],
+  "selfSha256": "2f571ceb1ce9642f0c24d7c0a0b80b936e87f1e6083cefb8afb9fbcd313a4a5f"
+}

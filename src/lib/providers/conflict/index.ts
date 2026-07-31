@@ -1,0 +1,5 @@
+export type { ConflictReport, FieldConflict, FieldResolution, ConflictSummary, ConflictSeverity } from './conflict-types'
+export { DefaultConflictDetector, valuesEquivalent, severityFor } from './conflict-detector'
+export type { ConflictDetector } from './conflict-detector'
+export { resolveConflict, DEFAULT_PROVIDER_PRIORITY } from './resolution-policy'
+export type { ResolutionPolicy } from './resolution-policy'

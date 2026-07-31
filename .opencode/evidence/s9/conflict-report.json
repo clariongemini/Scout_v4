@@ -1,0 +1,61 @@
+{
+  "canonicalPlayerId": "31826",
+  "generatedAt": "2026-07-31T05:55:27.227Z",
+  "conflicts": [
+    {
+      "canonicalPlayerId": "31826",
+      "canonicalField": "height",
+      "providers": [
+        "fbref",
+        "sofascore"
+      ],
+      "severity": "MAJOR",
+      "observations": [
+        {
+          "id": "s9-obs-1",
+          "ingestionRunId": "run-s9",
+          "canonicalPlayerId": "31826",
+          "provider": "sofascore",
+          "providerPlayerId": "824509",
+          "canonicalField": "height",
+          "value": 196,
+          "valueType": "number",
+          "status": "VALID",
+          "confidence": 1,
+          "rawPayloadRef": "characteristics/824509",
+          "normalizationVersion": "1.0",
+          "fetchedAt": "2026-07-31T00:00:00.000Z"
+        },
+        {
+          "id": "s9-obs-2",
+          "ingestionRunId": "run-s9",
+          "canonicalPlayerId": "31826",
+          "provider": "fbref",
+          "providerPlayerId": "donnarumma",
+          "canonicalField": "height",
+          "value": 170,
+          "valueType": "number",
+          "status": "VALID",
+          "confidence": 0.9,
+          "rawPayloadRef": "raw/fbref/donnarumma",
+          "normalizationVersion": "1.0",
+          "fetchedAt": "2026-07-30T00:00:00.000Z"
+        }
+      ],
+      "resolution": {
+        "chosenObservationId": "s9-obs-1",
+        "provider": "sofascore",
+        "rationale": [
+          "freshest fetchedAt",
+          "sofascore newer than fbref"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "corroborated": 0,
+    "minor": 0,
+    "major": 1
+  }
+}

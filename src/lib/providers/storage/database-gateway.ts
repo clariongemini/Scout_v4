@@ -20,6 +20,7 @@ export type QuarantineRecordRow = Database['public']['Tables']['quarantine_recor
 export type IngestionRunRow = Database['public']['Tables']['ingestion_runs']['Row']
 export type IngestionRunEventRow = Database['public']['Tables']['ingestion_run_events']['Row']
 export type IngestionAuditEventRow = Database['public']['Tables']['ingestion_audit_events']['Row']
+export type ProviderPlayerMappingRow = Database['public']['Tables']['provider_player_mappings']['Row']
 
 export const TABLES = {
   rawProviderPayloads: { name: 'raw_provider_payloads' },
@@ -28,6 +29,7 @@ export const TABLES = {
   ingestionRuns: { name: 'ingestion_runs' },
   ingestionRunEvents: { name: 'ingestion_run_events' },
   ingestionAuditEvents: { name: 'ingestion_audit_events' },
+  providerPlayerMappings: { name: 'provider_player_mappings' },
 } as const
 
 type QueryResult = { data: unknown[] | null; error: unknown }

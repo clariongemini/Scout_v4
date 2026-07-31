@@ -1,0 +1,49 @@
+{
+  "suite": "S9",
+  "phase": "identity resolution + cross-source conflict detection",
+  "player": {
+    "sofascoreId": "824509",
+    "internalId": "31826",
+    "name": "Gianluigi Donnarumma"
+  },
+  "chainStage": "seed-mappings",
+  "generatedAt": "2026-07-31T05:55:27.173Z",
+  "mappings": [
+    {
+      "id": "seed-31826-sofascore",
+      "playerId": "31826",
+      "provider": "sofascore",
+      "externalId": "824509",
+      "lastSyncedAt": "2026-07-31T00:00:00.000Z",
+      "confidence": 1,
+      "matchStrategy": "seed"
+    },
+    {
+      "id": "seed-31827-sofascore",
+      "playerId": "31827",
+      "provider": "sofascore",
+      "externalId": "566102",
+      "lastSyncedAt": "2026-07-31T00:00:00.000Z",
+      "confidence": 1,
+      "matchStrategy": "seed"
+    },
+    {
+      "id": "seed-31828-sofascore",
+      "playerId": "31828",
+      "provider": "sofascore",
+      "externalId": "233114",
+      "lastSyncedAt": "2026-07-31T00:00:00.000Z",
+      "confidence": 1,
+      "matchStrategy": "seed"
+    },
+    {
+      "id": "seed-31829-sofascore",
+      "playerId": "31829",
+      "provider": "sofascore",
+      "externalId": "904096",
+      "lastSyncedAt": "2026-07-31T00:00:00.000Z",
+      "confidence": 1,
+      "matchStrategy": "seed"
+    }
+  ]
+}

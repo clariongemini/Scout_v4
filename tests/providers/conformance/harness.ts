@@ -280,6 +280,10 @@ class FailingObservationStore implements ObservationStore {
     return this.inner.getQuarantinedByRunId(runId)
   }
 
+  async getByPlayerId(canonicalPlayerId: string): Promise<ObservationRecord[]> {
+    return this.inner.getByPlayerId(canonicalPlayerId)
+  }
+
   async getLatestByField(
     canonicalPlayerId: string,
     canonicalField: CanonicalPlayerField,

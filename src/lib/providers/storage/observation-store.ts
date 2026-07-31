@@ -7,5 +7,6 @@ export interface ObservationStore {
   saveQuarantined(record: QuarantineRecord): Promise<string>
   getByRunId(runId: string): Promise<ObservationRecord[]>
   getQuarantinedByRunId(runId: string): Promise<QuarantineRecord[]>
+  getByPlayerId(canonicalPlayerId: string): Promise<ObservationRecord[]>
   getLatestByField(canonicalPlayerId: string, canonicalField: CanonicalPlayerField, provider: ProviderName): Promise<ObservationRecord | null>
 }

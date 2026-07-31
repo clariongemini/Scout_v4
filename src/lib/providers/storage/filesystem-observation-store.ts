@@ -89,6 +89,19 @@ export class FilesystemObservationStore implements ObservationStore, StorageMain
     }
   }
 
+  async getByPlayerId(canonicalPlayerId: string): Promise<ObservationRecord[]> {
+    const byIdDir = join(this.basePath, 'observations', 'by_id')
+    if (!existsSync(byIdDir)) return []
+    try {
+      return readdirSync(byIdDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => JSON.parse(readFileSync(join(byIdDir, f), 'utf-8')) as ObservationRecord)
+        .filter((o) => o.canonicalPlayerId === canonicalPlayerId)
+    } catch {
+      return []
+    }
+  }
+
   async getLatestByField(
     canonicalPlayerId: string,
     canonicalField: CanonicalPlayerField,

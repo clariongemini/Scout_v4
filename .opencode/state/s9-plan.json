@@ -1,0 +1,244 @@
+{
+  "plan_id": "S9-IDENTITY-RESOLUTION-AND-CROSS-SOURCE-CONFLICT",
+  "status": "HUMAN_APPROVED",
+  "approved_at": "2026-07-31",
+  "objective": "Deliver the two features explicitly deferred from S8 to S9: canonical identity resolution (provider external player IDs resolved to canonical player IDs via provider_player_mappings, seeded from existing hardcoded maps) and cross-source conflict detection (compare observations of the same canonical player+field across providers, classify severity, and apply a deterministic resolution policy). Zero new dependencies. Sofascore remains the only wired provider.",
+  "pre_s9_findings": {
+    "deferred_from_s8": [
+      "S8 non_goals: 'Cross-source conflict detection (S9 scope)', 'Canonical identity resolution (S9 scope)'",
+      "S8 approval record: 'Identity resolution strictly S9; provider_player_mappings used only for existing links'",
+      "S8.7.1 forbidden list: identity resolution and cross-source verification untouched in S8"
+    ],
+    "existing_infrastructure": {
+      "provider_player_mappings": "DB table (player_id, provider, external_id, external_url, last_synced_at, confidence, match_strategy) already defined in supabase/types.ts + migration 20260726000001_fsrs_v8_etl.sql",
+      "hardcoded_identity_maps": "src/lib/report-data/player-registry.ts: SOFASCORE_PLAYERS (4 players: 233114,566102,824509,904096) + SOFASCORE_ID_MAP (internalId -> sofascore id); consumed by mock-fetcher.ts, stats-aggregator.ts, report-source.ts, sofascore-extractor.ts",
+      "observation_model": "ProviderObservation carries canonicalPlayerId + provider + providerPlayerId + canonicalField + confidence + fetchedAt + status (VALID/INVALID/STALE/UNAVAILABLE)",
+      "unmapped_quarantine": "createUnmappedObservation (reason IDENTITY_MAPPING_REQUIRED) + ObservationStore.saveQuarantined; conformance behavior B7 covers identity quarantine when mapping is missing",
+      "canonical_players_index": "players table (name, first_name, last_name, birth_date, age, height_cm, weight_kg, foot, citizenship, position, team_name, league_name) in supabase/types.ts; no in-memory canonical index exists yet",
+      "ingestion_service": "IngestionRequest requires canonicalPlayerId from caller; core service is part of the S8.6 immutable baseline and MUST NOT be modified for identity flow"
+    },
+    "non_determinism_note": "S8.7 evidence JSONs are run-specific snapshots (runAt/generatedAt + run UUIDs) by design; .opencode/evidence/*/storage/ is gitignored (commit 3d027cd)"
+  },
+  "scope": {
+    "allowed_files": [
+      "src/lib/providers/identity/**",
+      "src/lib/providers/conflict/**",
+      "src/lib/providers/storage/observation-store.ts",
+      "src/lib/providers/storage/memory-observation-store.ts",
+      "src/lib/providers/storage/filesystem-observation-store.ts",
+      "src/lib/providers/storage/database-observation-store.ts",
+      "src/lib/providers/index.ts",
+      "src/lib/report-data/player-registry.ts",
+      "src/types/provider.ts",
+      "tests/providers/identity.spec.ts",
+      "tests/providers/conflict.spec.ts",
+      "tests/providers/conformance/s9-identity-conflict.spec.ts",
+      ".opencode/evidence/s9/**",
+      ".opencode/evidence/verification-result.json",
+      ".opencode/evidence/evidence-ledger.jsonl",
+      ".opencode/state/workflow-state.json",
+      ".opencode/state/s9-plan.json",
+      ".opencode/state/approved-plan.json",
+      "supabase/types.ts",
+      "supabase/migrations/20260731000001_fsrs_v8_identity.sql"
+    ],
+    "new_dependencies": ["none (all existing)"],
+    "max_files_changed": 20,
+    "max_lines_added": 1000,
+    "max_lines_deleted": 200
+  },
+  "checkpoints": [
+    {
+      "id": "S9.1",
+      "title": "Player Mapping Store & Seed",
+      "description": "PlayerMappingStore interface over provider_player_mappings semantics; memory/filesystem/database implementations; existing hardcoded maps (SOFASCORE_PLAYERS, SOFASCORE_ID_MAP) become deterministic seed data with match_strategy 'seed'.",
+      "architectural_rules": [
+        "PlayerMappingStore API mirrors provider_player_mappings columns (playerId, provider, externalId, externalUrl, lastSyncedAt, confidence, matchStrategy)",
+        "matchStrategy union: 'exact' | 'fuzzy' | 'manual' | 'seed'",
+        "getByProviderExternal(provider, externalId) is the primary lookup; must be indexed in every implementation",
+        "Seed data derived from existing hardcoded maps — player-registry stays the single source, store consumes it",
+        "No identity resolution logic in this layer (pure CRUD + seed)"
+      ],
+      "files_to_create": [
+        "src/lib/providers/identity/player-mapping.ts",
+        "src/lib/providers/identity/mapping-store.ts",
+        "src/lib/providers/identity/memory-mapping-store.ts",
+        "src/lib/providers/identity/filesystem-mapping-store.ts",
+        "src/lib/providers/identity/database-mapping-store.ts"
+      ],
+      "files_to_modify": [
+        "src/lib/providers/index.ts",
+        "src/lib/report-data/player-registry.ts",
+        "supabase/migrations/20260731000001_fsrs_v8_identity.sql"
+      ],
+      "key_types": {
+        "PlayerMapping": "{ id, playerId, provider, externalId, externalUrl?, lastSyncedAt, confidence, matchStrategy }",
+        "PlayerMappingStore": "{ getByProviderExternal(provider, externalId), getByPlayerId(playerId), getAll(), save(mapping), saveMany(mappings) }",
+        "SeedPlayerMappings": "() => PlayerMapping[] built from SOFASCORE_PLAYERS + SOFASCORE_ID_MAP"
+      },
+      "acceptance": [
+        "Store round-trips mappings in memory mode",
+        "Seed load yields exactly 4 mappings for provider 'sofascore' with matchStrategy 'seed' and correct playerIds",
+        "getByProviderExternal returns null for unknown external id",
+        "provider_player_mappings contract preserved in database implementation (no new columns)",
+        "Existing report pipeline consumers (mock-fetcher, stats-aggregator, report-source) still pass unchanged"
+      ]
+    },
+    {
+      "id": "S9.2",
+      "title": "Identity Resolution Core",
+      "description": "Pure, deterministic resolver that scores candidate canonical players against a provider player identity profile (name, birthDate, club, position, citizenship, height, weight, foot) and returns either a high-confidence auto-link, a best-candidate suggestion below threshold, or 'no match' — never fabricates identities.",
+      "architectural_rules": [
+        "Fail-closed: below AUTO_LINK_THRESHOLD (0.90) the resolver returns a suggestion, never an auto-link",
+        "Ambiguous ties above threshold → classified as suggestion, not auto-link",
+        "Scoring is a pure function of the identity profile + candidate index (no network, no clock, no randomness)",
+        "Candidates come from an injected PlayerIndex (in-memory seed for tests; players-table shape contract)",
+        "Name matching is case/accent-insensitive; fuzzy matching uses a small dependency-free string-distance helper",
+        "Resolution NEVER overwrites an existing 'manual' or 'exact' mapping"
+      ],
+      "files_to_create": [
+        "src/lib/providers/identity/identity-profile.ts",
+        "src/lib/providers/identity/confidence.ts",
+        "src/lib/providers/identity/resolver.ts"
+      ],
+      "key_types": {
+        "IdentityProfile": "{ name, birthDate?, club?, position?, citizenship?, heightCm?, weightKg?, foot? }",
+        "CanonicalPlayerCandidate": "{ playerId, name, birthDate?, club?, position?, citizenship? }",
+        "ResolutionOutcome": "AUTO_LINK | SUGGESTION | NO_MATCH",
+        "IdentityResolution": "{ outcome, candidate?, confidence, matchStrategy, reasons[] }"
+      },
+      "acceptance": [
+        "Exact name + birthDate match scores >= 0.95 and yields AUTO_LINK",
+        "Exact name + club (no DOB) scores >= 0.90 and yields AUTO_LINK",
+        "Fuzzy name + club + position scores below 0.90 → SUGGESTION",
+        "Multiple tied high-confidence candidates → SUGGESTION (ambiguous)",
+        "No candidate → NO_MATCH with reasons",
+        "0.90 threshold constant exported and used by tests"
+      ]
+    },
+    {
+      "id": "S9.3",
+      "title": "Cross-Source Conflict Detection",
+      "description": "ConflictDetector that compares observations for the same canonicalPlayerId + canonicalField across providers, classifies severity (CORROBORATED / MINOR / MAJOR), and applies a deterministic resolution policy (freshness > confidence > provider priority). Read-only: never mutates stored observations.",
+      "architectural_rules": [
+        "Comparison is normalization-aware: numeric fields compare with unit-consistency (cm/kg already canonical); string fields compare after text normalization",
+        "Severity: CORROBORATED (same value), MINOR (numeric delta below threshold or equivalent value), MAJOR (materially different value)",
+        "Resolution policy order: newer fetchedAt wins; tie-break by higher confidence; final tie-break by explicit provider priority order",
+        "Detector is a pure function over an observation set + policy; returns a ConflictReport, never writes storage",
+        "No cross-provider identity linking here — identity is resolved upstream (S9.2)"
+      ],
+      "files_to_create": [
+        "src/lib/providers/conflict/conflict-types.ts",
+        "src/lib/providers/conflict/conflict-detector.ts",
+        "src/lib/providers/conflict/resolution-policy.ts"
+      ],
+      "files_to_modify": [
+        "src/lib/providers/storage/observation-store.ts",
+        "src/lib/providers/storage/memory-observation-store.ts",
+        "src/lib/providers/storage/filesystem-observation-store.ts",
+        "src/lib/providers/storage/database-observation-store.ts",
+        "src/lib/providers/index.ts"
+      ],
+      "key_types": {
+        "ConflictSeverity": "CORROBORATED | MINOR | MAJOR",
+        "FieldConflict": "{ canonicalPlayerId, canonicalField, providers: string[], severity, observations: [], resolution: { chosenObservationId, rationale } }",
+        "ConflictReport": "{ canonicalPlayerId, generatedAt, conflicts: FieldConflict[], summary: { total, corroborated, minor, major } }"
+      },
+      "acceptance": [
+        "Identical values from two providers → CORROBORATED",
+        "Different numeric values (beyond epsilon) → MAJOR conflict with chosen observation from freshest/highest-confidence provider",
+        "Equivalent normalized values (e.g. 'Left foot' vs 'left') → MINOR or CORROBORATED",
+        "Resolution never mutates the input observation records",
+        "getByPlayerId(canonicalPlayerId) query added to ObservationStore and all implementations"
+      ]
+    },
+    {
+      "id": "S9.4",
+      "title": "Integration & Wiring",
+      "description": "IdentityResolutionService orchestration layer that runs OUTSIDE the immutable IngestionService: resolve provider external player → canonical player via mapping store (exact hit) or resolver (suggestion), then call the existing ingest flow with the resolved canonicalPlayerId; expose conflict detection over stored observations.",
+      "architectural_rules": [
+        "IngestionService core is NOT modified — S8.6 immutable baseline preserved; identity lives in a separate orchestration layer",
+        "If resolution yields SUGGESTION or NO_MATCH, the service records the unmapped/quarantine outcome and does NOT auto-ingest under a fabricated identity",
+        "Exact mapping hit short-circuits resolution (no candidate scoring on known players)",
+        "Conflict detection is invoked over ObservationStore.getByPlayerId results; report is returned, not persisted by default",
+        "IdentityProfile for a provider player is supplied by the adapter capability or caller — S9 ships an extractor helper usable by future adapters, not a new scraper"
+      ],
+      "files_to_create": [
+        "src/lib/providers/identity/identity-service.ts",
+        "src/lib/providers/identity/index.ts",
+        "src/lib/providers/conflict/index.ts"
+      ],
+      "files_to_modify": [
+        "src/lib/providers/index.ts"
+      ],
+      "acceptance": [
+        "Known player (824509) resolves via mapping store to 31826 without candidate scoring",
+        "Unknown player with matching profile resolves to SUGGESTION (no auto-ingest)",
+        "Conflict report generated for the two-provider scenario using stored observations",
+        "IngestionService file byte-identical to S8.6 baseline (unmodified)"
+      ]
+    },
+    {
+      "id": "S9.5",
+      "title": "Conformance, Evidence & Final Audit",
+      "description": "Runtime evidence for identity resolution + conflict detection over the real .scraped/824509 snapshot, reusing the S8 conformance patterns; final independent S9 audit; ledger + verification-result update.",
+      "architectural_rules": [
+        "Evidence written under .opencode/evidence/s9/ as run-specific JSON snapshots (consistent with S8.7 convention); volatile storage under .opencode/evidence/s9/storage/ is gitignored by existing pattern",
+        "Conformance harness (harness.ts, sofascore-subject.ts) is untouched — S9 adds a standalone spec, does not modify B1-B15",
+        "Evidence chain stages: seed-mappings -> mapping-lookup -> resolution -> conflict-report",
+        "Final audit records S9 status, test counts, tsc/lint/build, and immutability of S8.6 baseline"
+      ],
+      "files_to_create": [
+        "tests/providers/conformance/s9-identity-conflict.spec.ts",
+        ".opencode/evidence/s9/final-report.json"
+      ],
+      "files_to_modify": [
+        ".opencode/evidence/verification-result.json",
+        ".opencode/evidence/evidence-ledger.jsonl",
+        ".opencode/state/workflow-state.json"
+      ],
+      "acceptance": [
+        "S9 spec passes with evidence files written (seed-mappings, mapping-lookup, resolution, conflict-report)",
+        "verification-result.json updated with S9 phase + gate results",
+        "evidence-ledger.jsonl gains S9 ledger entries",
+        "workflow-state.json updated"
+      ]
+    }
+  ],
+  "integration_points": {
+    "player-registry.ts": "MINIMAL: export seed mapping builder; existing SOFASCORE_PLAYERS / SOFASCORE_ID_MAP remain the single source for seed data",
+    "ingestion-service.ts": "UNTOUCHED (S8.6 immutable baseline); identity orchestration is a separate layer that resolves canonicalPlayerId before calling ingest",
+    "observation-store.ts": "ADD getByPlayerId(canonicalPlayerId) query across all three implementations (non-breaking addition)",
+    "report pipeline": "UNCHANGED in this phase — mock-fetcher / stats-aggregator / report-source continue to read the existing maps (now seed-backed)"
+  },
+  "non_goals": [
+    "Writing Transfermarkt/FotMob/Capology scrapers",
+    "Deploying database store to production",
+    "Modifying the S8.6 immutable ingestion core",
+    "Changing benchmark/scoring logic (stats-aggregator BENCHMARKS)",
+    "Cross-source identity LINKING (resolving two provider IDs to each other without canonical player)"
+  ],
+  "acceptance_criteria": [
+    "S9.1: PlayerMappingStore works in memory mode; seed = 4 sofascore mappings",
+    "S9.2: Resolver auto-links exact matches (>=0.90), suggests ambiguous/fuzzy, never fabricates",
+    "S9.3: Conflict detector classifies and resolves cross-provider conflicts without mutation",
+    "S9.4: Identity orchestration resolves known players without scoring; unknown players quarantined",
+    "S9.5: S9 evidence chain + final audit complete",
+    "All existing 311 tests still pass unchanged",
+    "no-explicit-any: 0, typecheck: PASS, build: PASS, lint: 0 errors"
+  ],
+  "verification_commands": [
+    "npm run lint",
+    "npx tsc --noEmit",
+    "npx playwright test tests/providers tests/unit tests/render --reporter=list",
+    "npm run build"
+  ],
+  "risks": [
+    "Identity resolution false positives → fail-closed threshold 0.90 + ambiguous-tie handling; evidence records every outcome",
+    "Fuzzy name matching without dependencies → small hand-written string-distance helper with unit coverage",
+    "Adding getByPlayerId to observation stores touches S8.5 files → additive-only, no signature changes to existing methods",
+    "Player-registry consumers break → seed exports preserve the exact existing map shapes",
+    "Evidence regeneration churn → follow S8.7 convention (run-specific snapshots, storage/ gitignored)"
+  ],
+  "rollback": "Revert the S9 commit; restore player-registry.ts, observation-store*.ts, supabase/types.ts, supabase/migrations from S8 baseline; delete src/lib/providers/identity/ and src/lib/providers/conflict/"
+}
