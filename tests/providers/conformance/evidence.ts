@@ -4,6 +4,14 @@ import { join } from 'node:path'
 
 export const S87_EVIDENCE_DIR = join(process.cwd(), '.opencode', 'evidence', 's8.7')
 
+export type EvidenceOutputMode = 'canonical' | 'runtime'
+
+export function resolveEvidenceOutput(opts: { mode: EvidenceOutputMode; checkpoint: string }): string {
+  return opts.mode === 'runtime'
+    ? join(process.cwd(), '.opencode', 'runtime-evidence', opts.checkpoint)
+    : join(process.cwd(), '.opencode', 'evidence', opts.checkpoint)
+}
+
 export function sha256(data: string | Buffer): string {
   return createHash('sha256').update(data).digest('hex')
 }

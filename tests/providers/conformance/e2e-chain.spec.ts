@@ -20,7 +20,7 @@ import {
 import { DEFAULT_FRESHNESS_POLICY } from '@/lib/providers/ingestion/freshness-policy'
 import { createStores } from '@/lib/providers/storage/config'
 import type { CanonicalPlayerField, ProviderCapability } from '@/types/provider'
-import { writeEvidenceJson, sha256, S87_EVIDENCE_DIR } from './evidence'
+import { writeEvidenceJson, sha256, resolveEvidenceOutput } from './evidence'
 
 const PLAYER_ID = '824509'
 
@@ -82,7 +82,7 @@ function analyzeStatisticsShape(payload: unknown): {
 
 test.describe('S8.7 real Sofascore snapshot e2e chain', () => {
   test('produces the 9-file evidence chain from a real snapshot', async () => {
-    const evidenceDir = S87_EVIDENCE_DIR
+    const evidenceDir = resolveEvidenceOutput({ mode: 'runtime', checkpoint: 's8.7' })
     rmSync(join(evidenceDir, 'storage'), { recursive: true, force: true })
 
     // ── Step 1: raw snapshot ────────────────────────────────────────────────

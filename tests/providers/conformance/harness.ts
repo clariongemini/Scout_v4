@@ -1004,7 +1004,7 @@ export async function checkConformance(subject: ConformanceSubject): Promise<Con
   } as const
 
   let evidenceOk = true
-  let evidenceDetail = 'conformance report model is JSON-serializable; runtime evidence is written to .opencode/evidence/s8.7 by the spec layer'
+  let evidenceDetail = 'conformance report model is JSON-serializable; runtime evidence is written to .opencode/runtime-evidence/s8.7 by the spec layer'
   try {
     JSON.stringify(probe)
   } catch (err) {

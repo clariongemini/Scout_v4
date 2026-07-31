@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
-import { sha256, writeEvidenceJson } from './evidence'
+import { sha256, writeEvidenceJson, resolveEvidenceOutput } from './evidence'
 import { MemoryPlayerMappingStore } from '@/lib/providers/identity/memory-mapping-store'
 import { seedPlayerMappings } from '@/lib/providers/identity/seed-mappings'
 import { IdentityResolutionService, extractIdentityProfile } from '@/lib/providers/identity/identity-service'
@@ -12,7 +12,7 @@ import { MemoryObservationStore } from '@/lib/providers/storage/memory-observati
 import { SOFASCORE_PLAYERS } from '@/lib/report-data/player-registry'
 import type { CanonicalPlayerCandidate } from '@/lib/providers/identity/identity-profile'
 
-const S9_EVIDENCE_DIR = join(process.cwd(), '.opencode', 'evidence', 's9')
+const S9_EVIDENCE_DIR = resolveEvidenceOutput({ mode: 'runtime', checkpoint: 's9' })
 const PLAYER_ID = '824509'
 const CANONICAL_ID = '31826'
 

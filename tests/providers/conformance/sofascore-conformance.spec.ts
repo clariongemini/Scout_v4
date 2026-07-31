@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { checkConformance } from './harness'
 import type { ConformanceReport } from './harness'
 import { sofascoreConformanceSubject } from './sofascore-subject'
-import { writeEvidenceJson, S87_EVIDENCE_DIR } from './evidence'
+import { writeEvidenceJson, resolveEvidenceOutput } from './evidence'
 
 let report: ConformanceReport | null = null
 
@@ -45,7 +45,7 @@ for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
 }
 
 test('S8.7 evidence: writes the conformance report as runtime evidence', () => {
-  const written = writeEvidenceJson(S87_EVIDENCE_DIR, 'conformance-report.json', report!)
+  const written = writeEvidenceJson(resolveEvidenceOutput({ mode: 'runtime', checkpoint: 's8.7' }), 'conformance-report.json', report!)
   expect(written.sha256).toMatch(/^[0-9a-f]{64}$/)
   expect(written.sizeBytes).toBeGreaterThan(0)
 })

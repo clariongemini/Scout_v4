@@ -48,6 +48,7 @@ next-env.d.ts
 .opencode/state/*.tmp
 .opencode/evidence/*.tmp
 .opencode/evidence/*/storage/
+.opencode/runtime-evidence/
 .opencode/benchmarks/results/*.local.json
 __pycache__/
 *.pyc
