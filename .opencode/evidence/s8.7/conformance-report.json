@@ -3,7 +3,7 @@
   "suiteVersion": "1.0",
   "subject": "SofascoreAdapter",
   "adapterName": "sofascore",
-  "runAt": "2026-07-31T05:16:17.187Z",
+  "runAt": "2026-07-31T05:16:49.441Z",
   "sections": [
     {
       "section": 1,
@@ -108,7 +108,7 @@
           "title": "fresh-data reuse without adapter call",
           "section": 5,
           "pass": true,
-          "detail": "field 'height' reused from 81982d53-019d-4696-a9f8-4a716b31916f; adapter not called, lineage truthful (SKIP_FRESH)"
+          "detail": "field 'height' reused from fbd75744-1463-440b-add3-f03d611ebfda; adapter not called, lineage truthful (SKIP_FRESH)"
         },
         {
           "id": "B9",

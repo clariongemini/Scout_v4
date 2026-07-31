@@ -4,41 +4,41 @@
   "basePath": "/Users/ulas/Documents/scout_report_v2/scout-v4/.opencode/evidence/s8.7/storage",
   "run": {
     "status": "COMPLETED",
-    "startedAt": "2026-07-31T05:16:17.198Z",
-    "completedAt": "2026-07-31T05:16:17.205Z"
+    "startedAt": "2026-07-31T05:16:49.531Z",
+    "completedAt": "2026-07-31T05:16:49.548Z"
   },
   "runEvents": [
     {
       "nextStatus": "STARTED",
-      "timestamp": "2026-07-31T05:16:17.198Z",
+      "timestamp": "2026-07-31T05:16:49.531Z",
       "attempt": 1
     },
     {
       "previousStatus": "STARTED",
       "nextStatus": "RAW_STORED",
-      "timestamp": "2026-07-31T05:16:17.204Z",
+      "timestamp": "2026-07-31T05:16:49.544Z",
       "attempt": 2
     },
     {
       "previousStatus": "RAW_STORED",
       "nextStatus": "NORMALIZED",
-      "timestamp": "2026-07-31T05:16:17.205Z",
+      "timestamp": "2026-07-31T05:16:49.546Z",
       "attempt": 3
     },
     {
       "previousStatus": "NORMALIZED",
       "nextStatus": "COMPLETED",
-      "timestamp": "2026-07-31T05:16:17.205Z",
+      "timestamp": "2026-07-31T05:16:49.548Z",
       "attempt": 4
     }
   ],
   "rawPayload": [
     {
-      "id": "1b8a3a95-fe19-410f-b036-a1295b24117a",
-      "checksum": "aa63ea1cf25f52368ae6c4704a2c36ecbf69cae4419615ddc3cf7922570a0158",
+      "id": "2eb298f5-5812-4779-9b2b-7cff5aa38fba",
+      "checksum": "7bcabe59800c8b112597987e56512e50fed092cf7c33e7afd3bbe5d172b64860",
       "externalId": "824509",
       "payload": {
-        "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+        "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
         "resultStatus": "COMPLETED",
         "observationCount": 6,
         "quarantinedCount": 0,
@@ -50,11 +50,11 @@
           "player/824509",
           "player/824509"
         ],
-        "startedAt": "2026-07-31T05:16:17.200Z",
-        "completedAt": "2026-07-31T05:16:17.200Z",
+        "startedAt": "2026-07-31T05:16:49.536Z",
+        "completedAt": "2026-07-31T05:16:49.536Z",
         "unsupportedCapabilities": []
       },
-      "receivedAt": "2026-07-31T05:16:17.201Z"
+      "receivedAt": "2026-07-31T05:16:49.537Z"
     }
   ],
   "audit": [
@@ -66,7 +66,7 @@
       "rawPayloadStored": false,
       "observationsWritten": 0,
       "reusedObservationIds": [],
-      "createdAt": "2026-07-31T05:16:17.199Z"
+      "createdAt": "2026-07-31T05:16:49.535Z"
     },
     {
       "eventType": "ATTEMPT_STARTED",
@@ -76,7 +76,7 @@
       "rawPayloadStored": false,
       "observationsWritten": 0,
       "reusedObservationIds": [],
-      "createdAt": "2026-07-31T05:16:17.200Z"
+      "createdAt": "2026-07-31T05:16:49.535Z"
     },
     {
       "eventType": "SUCCEEDED",
@@ -86,7 +86,7 @@
       "rawPayloadStored": false,
       "observationsWritten": 0,
       "reusedObservationIds": [],
-      "createdAt": "2026-07-31T05:16:17.201Z"
+      "createdAt": "2026-07-31T05:16:49.536Z"
     },
     {
       "eventType": "COMPLETED",
@@ -97,7 +97,7 @@
       "rawPayloadStored": true,
       "observationsWritten": 6,
       "reusedObservationIds": [],
-      "createdAt": "2026-07-31T05:16:17.206Z"
+      "createdAt": "2026-07-31T05:16:49.549Z"
     }
   ],
   "quarantinedCount": 0

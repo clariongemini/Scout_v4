@@ -1,8 +1,0 @@
-{
-  "runId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
-  "previousStatus": "RAW_STORED",
-  "nextStatus": "NORMALIZED",
-  "timestamp": "2026-07-31T05:16:17.205Z",
-  "attempt": 3,
-  "id": "63022f18-d07e-43b9-841d-d9ff67d89c2f"
-}

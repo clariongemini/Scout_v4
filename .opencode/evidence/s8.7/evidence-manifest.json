@@ -6,7 +6,7 @@
     "internalId": "31826",
     "name": "Gianluigi Donnarumma"
   },
-  "generatedAt": "2026-07-31T05:16:17.210Z",
+  "generatedAt": "2026-07-31T05:16:49.557Z",
   "chain": [
     "raw-snapshot",
     "validated-dto",
@@ -52,19 +52,19 @@
     {
       "name": "observations.json",
       "chainStage": "observations",
-      "sha256": "01b9ddc8e0429d15a4ad28fa60a6dd0769c417e348659e12508ff0811c5fddd4",
+      "sha256": "893555dbc5e3586f62ceb9ab59dbc02b12f4ea781fa05af728a7998e39db029f",
       "sizeBytes": 3312
     },
     {
       "name": "storage-lineage.json",
       "chainStage": "storage-lineage",
-      "sha256": "302ab5a508f30ced0b2cfde9e38aee695b73805bbf526680ae6aa849d20d30de",
+      "sha256": "fcc2282a6e58e9a09ad39c2b00a5511eae0db768433d51b5358afadd3d86454a",
       "sizeBytes": 2874
     },
     {
       "name": "ingestion-run.json",
       "chainStage": "ingestion-run",
-      "sha256": "5a7e7090d873d5d875a7b4ca8f5357012a97bba92474cf3f7aef31e187256668",
+      "sha256": "5cc3e5d31d4f8a3c826dd15e9a1fca78485ad9a2353b05028378895b0fcb6b37",
       "sizeBytes": 381
     },
     {
@@ -76,7 +76,7 @@
     {
       "name": "evidence-manifest.json",
       "chainStage": "evidence-manifest",
-      "sha256": "6e41893a2413d7d8bb8b8229463e3e01984321df96f21a5812060327f969309b",
+      "sha256": "a139da149d57ddaf01796b8f713d8decf3b5e5f8fecffc97bebc3fe7600b2fb4",
       "sizeBytes": 2672
     }
   ],
@@ -88,6 +88,6 @@
     }
   ],
   "verdict": "PASS",
-  "selfSha256": "6e41893a2413d7d8bb8b8229463e3e01984321df96f21a5812060327f969309b",
+  "selfSha256": "a139da149d57ddaf01796b8f713d8decf3b5e5f8fecffc97bebc3fe7600b2fb4",
   "selfReferenceNote": "selfSha256 is the sha256 of this manifest as written WITHOUT the selfSha256 key and WITHOUT its own files entry"
 }

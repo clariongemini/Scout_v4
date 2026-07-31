@@ -1,9 +1,9 @@
 {
   "chainStage": "ingestion-run",
-  "runId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+  "runId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
   "status": "COMPLETED",
   "attempts": 1,
-  "totalDurationMs": 3,
+  "totalDurationMs": 5,
   "completionReason": "SUCCESS",
   "adapterCalled": true,
   "rawPayloadStored": true,

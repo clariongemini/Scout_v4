@@ -1,11 +1,11 @@
 {
   "chainStage": "observations",
-  "runId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+  "runId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
   "count": 6,
   "observations": [
     {
-      "id": "331950a0-852d-4df6-afec-d974c5f18628",
-      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "id": "be68ca9a-7dc2-43a2-a2da-41194daf07b0",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
       "canonicalPlayerId": "31826",
       "provider": "sofascore",
       "providerPlayerId": "824509",
@@ -19,11 +19,11 @@
       "confidence": 1,
       "rawPayloadRef": "player/824509",
       "normalizationVersion": "1.0",
-      "fetchedAt": "2026-07-31T05:16:17.200Z"
+      "fetchedAt": "2026-07-31T05:16:49.536Z"
     },
     {
-      "id": "a8ab50e9-446a-4791-a6f3-a01accd55dbf",
-      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "id": "b95b0fe6-8ecb-4d8e-ba11-3c3e8d416d11",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
       "canonicalPlayerId": "31826",
       "provider": "sofascore",
       "providerPlayerId": "824509",
@@ -37,11 +37,11 @@
       "confidence": 1,
       "rawPayloadRef": "player/824509",
       "normalizationVersion": "1.0",
-      "fetchedAt": "2026-07-31T05:16:17.200Z"
+      "fetchedAt": "2026-07-31T05:16:49.536Z"
     },
     {
-      "id": "5ac0d88c-b92c-48eb-8ed1-94575b0bc469",
-      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "id": "01554a36-cc4a-4842-930e-ceb33e98959e",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
       "canonicalPlayerId": "31826",
       "provider": "sofascore",
       "providerPlayerId": "824509",
@@ -52,11 +52,11 @@
       "confidence": 1,
       "rawPayloadRef": "player/824509",
       "normalizationVersion": "1.0",
-      "fetchedAt": "2026-07-31T05:16:17.200Z"
+      "fetchedAt": "2026-07-31T05:16:49.536Z"
     },
     {
-      "id": "537b078e-a432-464d-8482-d689449bfdee",
-      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "id": "ade6de89-2bc4-495f-b0f5-9f204f226407",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
       "canonicalPlayerId": "31826",
       "provider": "sofascore",
       "providerPlayerId": "824509",
@@ -67,14 +67,14 @@
       "confidence": 1,
       "rawPayloadRef": "player/824509",
       "normalizationVersion": "1.0",
-      "fetchedAt": "2026-07-31T05:16:17.200Z",
+      "fetchedAt": "2026-07-31T05:16:49.536Z",
       "metadata": {
         "positionFamily": "GK"
       }
     },
     {
-      "id": "05e0b632-e364-405b-a30c-0dcf798eb869",
-      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "id": "df5263e0-cc9f-4b67-b24b-66647cbd6d20",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
       "canonicalPlayerId": "31826",
       "provider": "sofascore",
       "providerPlayerId": "824509",
@@ -85,11 +85,11 @@
       "confidence": 1,
       "rawPayloadRef": "player/824509",
       "normalizationVersion": "1.0",
-      "fetchedAt": "2026-07-31T05:16:17.200Z"
+      "fetchedAt": "2026-07-31T05:16:49.536Z"
     },
     {
-      "id": "9075248a-edc3-4c14-934d-025b0a3912c0",
-      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:17.198Z",
+      "id": "57900ff5-4531-411b-a90d-232c4374a3fb",
+      "ingestionRunId": "ingest-sofascore-824509-2026-07-31T05:16:49.531Z",
       "canonicalPlayerId": "31826",
       "provider": "sofascore",
       "providerPlayerId": "824509",
@@ -102,7 +102,7 @@
       "confidence": 1,
       "rawPayloadRef": "player/824509",
       "normalizationVersion": "1.0",
-      "fetchedAt": "2026-07-31T05:16:17.200Z"
+      "fetchedAt": "2026-07-31T05:16:49.536Z"
     }
   ]
 }
