@@ -309,6 +309,205 @@ export interface Database {
         Insert: Omit<Database['public']['Tables']['heatmap']['Row'], 'id' | 'created_at'>
         Update: Partial<Database['public']['Tables']['heatmap']['Row']>
       }
+      provider_observations: {
+        Row: {
+          id: string
+          ingestion_run_id: string
+          canonical_player_id: string
+          provider: ProviderName
+          provider_player_id: string
+          canonical_field: string
+          value: Json | null
+          value_type: string
+          status: string
+          confidence: number
+          raw_payload_ref: string
+          normalization_version: string
+          fetched_at: string
+          observed_at: string | null
+          metadata: Json | null
+          created_at: string
+        }
+        Insert: {
+          ingestion_run_id: string
+          canonical_player_id: string
+          provider: ProviderName
+          provider_player_id: string
+          canonical_field: string
+          value?: Json | null
+          value_type: string
+          status: string
+          confidence: number
+          raw_payload_ref: string
+          normalization_version: string
+          fetched_at: string
+          observed_at?: string | null
+          metadata?: Json | null
+        }
+        Update: Partial<{
+          ingestion_run_id: string
+          canonical_player_id: string
+          provider: ProviderName
+          provider_player_id: string
+          canonical_field: string
+          value: Json | null
+          value_type: string
+          status: string
+          confidence: number
+          raw_payload_ref: string
+          normalization_version: string
+          fetched_at: string
+          observed_at: string | null
+          metadata: Json | null
+        }>
+      }
+      quarantine_records: {
+        Row: {
+          id: string
+          ingestion_run_id: string
+          provider: ProviderName
+          provider_player_id: string
+          reason: string
+          fetched_at: string
+          created_at: string
+        }
+        Insert: {
+          ingestion_run_id: string
+          provider: ProviderName
+          provider_player_id: string
+          reason: string
+          fetched_at: string
+        }
+        Update: Partial<{
+          ingestion_run_id: string
+          provider: ProviderName
+          provider_player_id: string
+          reason: string
+          fetched_at: string
+        }>
+      }
+      ingestion_runs: {
+        Row: {
+          run_id: string
+          provider_name: ProviderName
+          provider_player_id: string
+          status: string
+          started_at: string
+          completed_at: string | null
+          error: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          run_id: string
+          provider_name: ProviderName
+          provider_player_id: string
+          status: string
+          started_at: string
+          completed_at?: string | null
+          error?: string | null
+        }
+        Update: Partial<{
+          provider_name: ProviderName
+          provider_player_id: string
+          status: string
+          started_at: string
+          completed_at: string | null
+          error: string | null
+        }>
+      }
+      ingestion_run_events: {
+        Row: {
+          id: string
+          run_id: string
+          previous_status: string | null
+          next_status: string
+          timestamp: string
+          reason: string | null
+          attempt: number
+          error_code: string | null
+          correlation_id: string | null
+          created_at: string
+        }
+        Insert: {
+          run_id: string
+          previous_status?: string | null
+          next_status: string
+          timestamp: string
+          reason?: string | null
+          attempt: number
+          error_code?: string | null
+          correlation_id?: string | null
+        }
+        Update: Partial<{
+          run_id: string
+          previous_status: string | null
+          next_status: string
+          timestamp: string
+          reason: string | null
+          attempt: number
+          error_code: string | null
+          correlation_id: string | null
+        }>
+      }
+      ingestion_audit_events: {
+        Row: {
+          id: string
+          run_id: string
+          provider: ProviderName
+          provider_player_id: string
+          canonical_player_id: string
+          correlation_id: string | null
+          event_type: string
+          attempt_domain: string
+          attempt_number: number
+          error_code: string | null
+          terminal_reason: string | null
+          duration_ms: number | null
+          adapter_called: boolean | null
+          raw_payload_stored: boolean | null
+          observations_written: number | null
+          reused_observation_ids: Json | null
+          metadata: Json | null
+          created_at: string
+        }
+        Insert: {
+          run_id: string
+          provider: ProviderName
+          provider_player_id: string
+          canonical_player_id: string
+          correlation_id?: string | null
+          event_type: string
+          attempt_domain: string
+          attempt_number?: number
+          error_code?: string | null
+          terminal_reason?: string | null
+          duration_ms?: number | null
+          adapter_called?: boolean | null
+          raw_payload_stored?: boolean | null
+          observations_written?: number | null
+          reused_observation_ids?: Json | null
+          metadata?: Json | null
+        }
+        Update: Partial<{
+          run_id: string
+          provider: ProviderName
+          provider_player_id: string
+          canonical_player_id: string
+          correlation_id: string | null
+          event_type: string
+          attempt_domain: string
+          attempt_number: number
+          error_code: string | null
+          terminal_reason: string | null
+          duration_ms: number | null
+          adapter_called: boolean | null
+          raw_payload_stored: boolean | null
+          observations_written: number | null
+          reused_observation_ids: Json | null
+          metadata: Json | null
+        }>
+      }
     }
     Views: {
       v_report_full: {
