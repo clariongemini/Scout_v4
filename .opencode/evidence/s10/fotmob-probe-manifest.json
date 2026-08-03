@@ -1,0 +1,35 @@
+{
+  "phase": "S10.2_FOTMOB_LIVE_PROBE",
+  "head_commit": "6100634858999dc42cec949ac50798e3a6e22d67",
+  "mode": "READ_ONLY_NETWORK_DISCOVERY",
+  "probe_generated_at": "2026-08-03",
+  "upstream_independence": {
+    "publisher": "FOTMOB",
+    "upstreamProvider": "enet",
+    "upstreamProviderConfidence": "DOCUMENTED_VALUE",
+    "evidence_source": "fallback.player:618878.dataProvider field in the SSR __NEXT_DATA__ payload literally reports 'enet'",
+    "independenceGroup": "UNKNOWN",
+    "note": "The payload's documented dataProvider label is 'enet'. Its exact supplier relationship to Opta/StatsPerform/Sofascore is not established by this probe and is NOT inferred from metric similarity. Independence from Sofascore at publisher level is plausible (separate brand) but upstream data lineage remains UNKNOWN and must be established before relying on FotMob for cross-source verification of fields whose upstream may overlap.",
+    "verification_path": "Compare a FotMob match-stat value against an Opta/Wyscout-derived value for the same event; agreement does not prove independence, disagreement is weak evidence only."
+  },
+  "evidence_files": {
+    "fotmob-live-probe.json": {
+      "sha256": "0d0e0674844550db49e9160868eb64d459bb526ec33b7ef6806be4d5cd24fefa",
+      "sizeBytes": 794
+    },
+    "fotmob-data-shape.json": {
+      "sha256": "dfe459d55a9c45a23c8b3803c08c4711bad4cef02b9f813226ec583d5b41b4d4",
+      "sizeBytes": 6258
+    },
+    "fotmob-canonical-overlap.json": {
+      "sha256": "dd095df6b97fc2c011ea2ef5ddd672870f46d1290aa71427aa33c7c5e9aa4b90",
+      "sizeBytes": 7432
+    },
+    "fotmob-access-assessment.json": {
+      "sha256": "75e373319931ee4cbf425f11a5bf001fcf5ed651c49a5989907596df3ebdbf7b",
+      "sizeBytes": 4053
+    }
+  },
+  "hash_algorithm": "sha256",
+  "manifest_self": "excluded from its own hash set (manifest not self-referential)"
+}

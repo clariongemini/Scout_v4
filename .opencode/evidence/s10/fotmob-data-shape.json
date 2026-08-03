@@ -1,0 +1,87 @@
+{
+  "phase": "S10.2_FOTMOB_LIVE_PROBE",
+  "subject": {
+    "playerName": "Gianluigi Donnarumma",
+    "fotmobPlayerId": 618878,
+    "sofascorePlayerId": 824509,
+    "position": "Keeper",
+    "dob": "1999-02-25"
+  },
+  "public_page_url": "https://www.fotmob.com/players/618878/g.-donnarumma",
+  "route": "/players/[id]/[[...slug]]",
+  "data_delivery": {
+    "mechanism": "SSR HTML with embedded __NEXT_DATA__ JSON",
+    "additional_fetch_required": false,
+    "note": "The entire player profile, season aggregates, deep-stat groups, shotmap/heatmap and market values are present in the initial HTML payload. A rendered value is not treated as a stable API guarantee."
+  },
+  "identity": {
+    "playerId": { "observed": "fallback.player:618878.id", "classification": "PRESENT", "type": "int" },
+    "displayName": { "observed": "fallback.player:618878.name", "classification": "PRESENT", "type": "string" },
+    "dateOfBirth": { "observed": "fallback.player:618878.birthDate.utcTime", "classification": "PRESENT", "type": "string ISO datetime", "value": "1999-02-25" },
+    "age": { "observed": "playerInformation[] Age", "classification": "DERIVED", "note": "computed from birthDate; options.unit='year'" },
+    "nationality": { "observed": "playerInformation[] Country.fallback", "classification": "PRESENT", "value": "Italy" },
+    "height": { "observed": "playerInformation[] Height.numberValue", "classification": "PRESENT", "type": "number", "unit": "cm", "value": 196 },
+    "preferredFoot": { "observed": "playerInformation[] Preferred foot.value.key", "classification": "PRESENT", "type": "string", "value": "right" },
+    "primaryPosition": { "observed": "positionDescription.primaryPosition.label", "classification": "PRESENT", "value": "Keeper", "positionCode": "11", "short": "GK" },
+    "currentTeam": { "observed": "fallback.player:618878.primaryTeam", "classification": "PRESENT", "teamId": 8456, "teamName": "Manchester City" },
+    "shirtNumber": { "observed": "playerInformation[] Shirt.numberValue", "classification": "PRESENT", "type": "number", "value": 25 },
+    "marketValue": { "observed": "playerInformation[] Market value.numberValue", "classification": "PRESENT", "type": "number (EUR)", "value": 38241849, "display": "€38.2m" },
+    "contractEnd": { "observed": "playerInformation[] Contract end.dateValue", "classification": "PRESENT", "type": "date", "value": "2030-06-30" }
+  },
+  "season_stats": {
+    "scope": "mainLeague: season 2025/2026, league Premier League (leagueId 47)",
+    "rows": [
+      { "title": "Clean sheets", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 15, "canonicalTarget": null },
+      { "title": "Goals conceded", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 29, "canonicalTarget": null },
+      { "title": "Saved penalties", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": "1/1", "canonicalTarget": null },
+      { "title": "Rating", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 7.24, "canonicalTarget": "rating" },
+      { "title": "Matches", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 34, "canonicalTarget": "matchAppearances" },
+      { "title": "Minutes played", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 3060, "canonicalTarget": "minutesPlayed" },
+      { "title": "Yellow cards", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 8, "canonicalTarget": "yellowCards" },
+      { "title": "Red cards", "observed": "mainLeague.stats[]", "classification": "PRESENT", "value": 0, "canonicalTarget": "redCards" }
+    ]
+  },
+  "deep_stats": {
+    "mechanism": "firstSeasonStats.statsSection.items[] grouped by type (Goalkeeping, Distribution, Discipline)",
+    "per90_flag": "each stat row carries per90 value; aggregate value also present (statValue)",
+    "groups": {
+      "Goalkeeping": ["saves", "save_percentage", "goals_conceded", "goals_prevented", "clean_sheet_team_title", "penalty_saves", "penalty_goals_conceded", "penalty_save_percent", "error_led_to_goal", "keeper_sweeper", "keeper_high_claim"],
+      "Distribution": ["successful_passes", "successful_passes_accuracy", "long_balls_accurate", "long_ball_succeeeded_accuracy", "chances_created", "expected_assists"],
+      "Discipline": ["yellow_cards", "red_cards"]
+    },
+    "observations": {
+      "goalkeeperMetrics": { "classification": "PRESENT", "example": ["Saves 78", "Save percentage 72.9%", "Goals prevented 5.81", "Penalty saves 1"] },
+      "passesCompleted": { "observed": "successful_passes", "classification": "PRESENT", "value": 706 },
+      "passAccuracy": { "observed": "successful_passes_accuracy", "classification": "DERIVED", "value": 80.3 },
+      "assists": { "observed": "chances_created / expected_assists (xA)", "classification": "CONDITIONAL", "note": "chances_created=1, xA=0.15 present; direct 'assists' not observed for keeper row" },
+      "shots": { "observed": "shotmap / keeperShotmap", "classification": "CONDITIONAL", "note": "shotmap group present but null for keeper this season; keeperShotmap present" }
+    }
+  },
+  "context": {
+    "team": "Manchester City (teamId 8456)",
+    "league": "Premier League (leagueId 47)",
+    "season": "2025/2026",
+    "competitionDimensions": "statSeasons[] 11 seasons, each seasonName + tournaments[] (tournamentId, entryId, hasDeepStats)",
+    "scope": "season aggregate, per90-normalized alongside aggregate; not per-match in this payload",
+    "per90": "PRESENT",
+    "perMatch": "ABSENT in this payload",
+    "normalized": "DERIVED (per90 computed server-side)"
+  },
+  "transfer_career": {
+    "careerHistory": "PRESENT (fallback.player:618878.careerHistory)",
+    "marketValues": "PRESENT (fallback.player:618878.marketValues)",
+    "transferHistory": "PRESENT via marketValues/careerHistory trend",
+    "trophies": "PRESENT (fallback.player:618878.trophies)"
+  },
+  "misc": {
+    "isCoach": "PRESENT (false)",
+    "isCaptain": "PRESENT (false)",
+    "gender": "PRESENT (male)",
+    "injuryInformation": "ABSENT (null)",
+    "internationalDuty": "ABSENT (null)",
+    "traits": "PRESENT",
+    "relatedLinksData": "PRESENT",
+    "dataProvider": "enet",
+    "ssr": true
+  }
+}

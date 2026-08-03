@@ -1,0 +1,30 @@
+{
+  "phase": "S10.2_FOTMOB_LIVE_PROBE",
+  "subject": "Gianluigi Donnarumma (fotmob 618878)",
+  "accessMode": "PUBLIC_WEB",
+  "classification_note": "Data is delivered inside a publicly accessible, server-side-rendered HTML page (__NEXT_DATA__). This is NOT an officially documented/approved API. Publicly observable frontend response != approved or stable production API.",
+  "assessment": {
+    "authentication_required": false,
+    "auth_evidence": "HTTP 200 without any auth headers/cookies on public player URL",
+    "bot_challenge": "none observed (no CAPTCHA, no Cloudflare challenge, no 'Just a moment' interstitial)",
+    "rate_limit_evidence": "none observed at 7-request scale; homepage had aggressive Cache-Control max-age=3600",
+    "cacheability": "high — cache-control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=1200, stale-if-error=86400 on both homepage and player page",
+    "payload_stability": "moderate — SSR __NEXT_DATA__ shape, versionless; schema can change on any deploy",
+    "identifier_stability": "high for the numeric player id (618878) within a page; not verified as a stable documented API id",
+    "server_side_rendering": "available (payload fully present in initial HTML; no client fetch required for snapshot)",
+    "browser_requirement": "none for data capture; plain HTTP GET suffices (no JS execution needed to read __NEXT_DATA__)",
+    "search_requirement": "player page URL requires the numeric id; locating id needs a public search path (search suggest endpoint 404'd in this probe), team squad page, or an existing mapping",
+    "adapter_complexity_estimate": "LOW-MEDIUM — fetch HTML, extract __NEXT_DATA__, parse nested structures; no auth, no stealth, no browser engine required",
+    "compliance_uncertainty": "MEDIUM-HIGH — FotMob terms state: 'The use of automatic services (robots, crawler, indexing etc.) as well as other methods for systematic or regular use is not permitted.' Direct tos.txt observation from homepage footer. No documented public API; undocumented data endpoint usage requires a compliance profile.",
+    "production_suitability": "CONDITIONAL — usable as a low-frequency, cached, read-only, change-tolerant secondary source under an explicit compliance profile; NOT an approved stable API. Rate limits and ToS posture for systematic use are unverified at scale."
+  },
+  "request_log_sanitized": [
+    { "req": 1, "purpose": "homepage", "method": "GET", "urlPattern": "https://www.fotmob.com/", "status": 200, "contentType": "text/html", "sizeBytes": 448506, "authRequired": false },
+    { "req": 2, "purpose": "search suggest (legacy undocumented endpoint)", "method": "GET", "urlPattern": "https://www.fotmob.com/api/search/suggest?term=...", "status": 404, "contentType": "text/html", "sizeBytes": 207424, "authRequired": false, "note": "endpoint moved/removed" },
+    { "req": 3, "purpose": "build manifest (page asset)", "method": "GET", "urlPattern": "https://www.fotmob.com/_next/static/.../_buildManifest.js", "status": 200, "contentType": "text/javascript", "sizeBytes": 23469, "authRequired": false },
+    { "req": 4, "purpose": "shared chunk (page asset)", "method": "GET", "urlPattern": "https://www.fotmob.com/_next/static/chunks/1107-*.js", "status": 200, "contentType": "text/javascript", "sizeBytes": 21340, "authRequired": false },
+    { "req": 5, "purpose": "index page chunk (page asset)", "method": "GET", "urlPattern": "https://www.fotmob.com/_next/static/chunks/pages/index-*.js", "status": 200, "contentType": "text/javascript", "sizeBytes": 458, "authRequired": false },
+    { "req": 6, "purpose": "scaffold chunk (page asset)", "method": "GET", "urlPattern": "https://www.fotmob.com/_next/static/chunks/5436-*.js", "status": 200, "contentType": "text/javascript", "sizeBytes": 36617, "authRequired": false },
+    { "req": 7, "purpose": "player page", "method": "GET", "urlPattern": "https://www.fotmob.com/players/618878/g.-donnarumma", "status": 200, "contentType": "text/html", "sizeBytes": 1130378, "authRequired": false }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "phase": "S10.2_FOTMOB_LIVE_PROBE",
+  "mode": "READ_ONLY_NETWORK_DISCOVERY",
+  "head_commit": "6100634858999dc42cec949ac50798e3a6e22d67",
+  "probe_generated_at": "2026-08-03",
+  "probe_budget": {
+    "max_http_requests": 10,
+    "concurrency": 1,
+    "player_limit": 1,
+    "retry_on_403_429": false
+  },
+  "requests_used": 7,
+  "requests_remaining": 3,
+  "location_method": "public_search",
+  "detail": "Player page for Gianluigi Donnarumma located through FotMob's normal public indexed player page (fotmob.com/players/{id}/{slug}); FotMob player id 618878. Not inferred from Sofascore id 824509; no ID enumeration performed. Identity cross-checked against in-page __NEXT_DATA__ payload (name, birthDate 1999-02-25, position Keeper) matching the repository's known Donnarumma snapshot."
+}
