@@ -1,0 +1,49 @@
+{
+  "phase": "S10_DISCOVERY",
+  "mode": "READ_ONLY",
+  "completed_at": "2026-07-31",
+  "head_commit": "6100634858999dc42cec949ac50798e3a6e22d67",
+  "working_tree_clean": true,
+  "objective": "Determine the safest and highest-value second provider vertical slice for the Player Identification, Verification & Scouting System.",
+  "candidates": ["fotmob", "transfermarkt", "capology", "fbref"],
+  "summary_findings": {
+    "only_implemented_adapter": "sofascore (S8)",
+    "identity_resolution": "S9 seeds 4 sofascore mappings; PlayerMappingStore.getByProviderExternal(provider, externalId) is the fast path; resolver needs ProviderPlayerIdentitySource (min name) + PlayerIndex",
+    "conflict_engine": "ConflictDetector.detect(canonicalPlayerId, observations) needs >=2 providers per (canonicalPlayerId, canonicalField); winner = fetchedAt > confidence > DEFAULT_PROVIDER_PRIORITY",
+    "field_coverage_gap": "Sofascore emits height, weight, foot, position, club, citizenship (profile); matchAppearances/goals are built but unwired in fetch; 28 of 38 canonical fields have NO provider today",
+    "repo_readiness": {
+      "fbref": "HIGHEST — scripts/inspect-fbref.ts, scripts/test-fbref.ts, scripts/sandbox/test-fbref-stealth.ts (371-line stealth PoC), hardcoded 4-player fbref->internal ID map (08f5afaa, da7b447d, 43b78598, 414b2ce4), ProviderName enum, DB enum, DEFAULT_PROVIDER_PRIORITY present; but .sandbox-scraped/ empty, no adapter/field map",
+      "fotmob": "enum + DB + priority present; zero code/fixtures/field maps",
+      "transfermarkt": "enum + DB + priority present; zero code; players.source_id comment mentions TM",
+      "capology": "NOT in ProviderName union; zero references in src/scripts/tests/sql/docs",
+      "optas/wyscout": "enum + footer display only; Stats Perform upstream (independence conflict with fbref advanced data)",
+      "whoscored_understat": "zero references anywhere"
+    },
+    "access_metadata": "NO structured per-provider access/compliance/rate-limit/legal registry exists; only ProviderName/capability enums, DEFAULT_PROVIDER_PRIORITY, DB provider_name enum, and prose in AGENTS.md/scripts"
+  },
+  "independence_groups": {
+    "note": "Two publishers sharing the same upstream must not be treated as independent verification sources.",
+    "groups": {
+      "stats_perform": ["opta", "wyscout", "fbref_advanced_xg_only"],
+      "independent": ["sofascore", "fotmob", "transfermarkt", "capology", "fbref_primary_tables"]
+    }
+  },
+  "candidate_matrix_ref": ".opencode/evidence/s10/provider-candidate-matrix.json",
+  "recommended_second_provider": "fotmob",
+  "recommendation_rationale": "FotMob is the only candidate that is an independent publisher, offers near-identical match-statistics field coverage to Sofascore (genuinely exercising the S9 cross-source conflict engine), exposes a public JSON API with no auth and low anti-bot friction, and is already a valid ProviderName enum member. FBref scores nearly as high on verification value and has the most repo scaffolding, but its Cloudflare/Incapsula anti-bot gate (hence the existing stealth PoC) makes access/compliance risk materially higher for a first vertical slice. Transfermarkt/Capology serve unique field families (market value/transfers; wages) but have limited overlap with Sofascore, so they would not stress the conflict engine as the first cross-source slice.",
+  "blocking_unknowns": [
+    "FotMob current public API shape and auth-free reachability need a live, read-only probe for one real player (824509/Donnarumma) before committing to S10.2",
+    "FotMob canonical field values need verification that normalized values (height cm, weight kg, foot, position, citizenship) match Sofascore's emission shape for conflict comparison",
+    "No structured access/compliance metadata exists — S10.1 must define the provider registry schema from scratch",
+    "Rate-limit / ToS posture of the chosen provider must be confirmed before adapter implementation"
+  ],
+  "next_steps_pending_approval": [
+    "Prove the top candidate with three concrete evidence pieces: (1) accessible sample data shape for a real player, (2) canonical field overlap list vs Sofascore, (3) a sample conflict-report the S9 engine can produce from two-provider observations",
+    "S10.1 provider registry + access/compliance metadata schema"
+  ],
+  "files_created": [
+    ".opencode/state/s10-discovery.json",
+    ".opencode/evidence/s10/provider-candidate-matrix.json"
+  ],
+  "implementation_started": false
+}

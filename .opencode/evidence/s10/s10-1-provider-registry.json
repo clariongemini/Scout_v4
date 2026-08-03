@@ -1,0 +1,59 @@
+{
+  "phase": "S10.1_PROVIDER_REGISTRY_COMPLIANCE_GATE",
+  "head_commit": "6100634858999dc42cec949ac50798e3a6e22d67",
+  "generated_at": "2026-08-03",
+  "principle": "Provider technically reachable is NOT equivalent to Provider authorized for automated ingestion.",
+  "implementation": {
+    "module_path": "src/lib/providers/registry/",
+    "registry_class": "src/lib/providers/registry/provider-registry.ts",
+    "compliance_gate": "src/lib/providers/registry/compliance-gate.ts",
+    "seed": "src/lib/providers/registry/seed-registry.ts",
+    "types": "src/lib/providers/registry/registry-types.ts",
+    "exports": "src/lib/providers/index.ts"
+  },
+  "types": {
+    "ProviderOperationalStatus": ["ACTIVE", "MANUAL_REVIEW_ONLY", "PROBE_ONLY", "REQUIRES_PERMISSION", "DISABLED"],
+    "AutomationPermission": ["ALLOWED", "CONDITIONAL", "PROHIBITED", "UNKNOWN"]
+  },
+  "registrations": {
+    "sofascore": { "operationalStatus": "ACTIVE", "automationPermission": "ALLOWED", "technicalProbeStatus": "PASS", "adapterImplementationAllowed": true, "independenceGroup": "independent", "independenceWeight": 1, "independentSourceEligibility": "unconditional" },
+    "fotmob": { "operationalStatus": "MANUAL_REVIEW_ONLY", "automationPermission": "PROHIBITED", "technicalProbeStatus": "PASS", "adapterImplementationAllowed": false, "independenceGroup": "unknown", "independenceWeight": 0, "independentSourceEligibility": "not_eligible", "reason": "Public terms prohibit automated and systematic use", "upstreamProviderLabel": "enet" },
+    "fbref": { "operationalStatus": "PROBE_ONLY", "automationPermission": "UNKNOWN", "technicalProbeStatus": "PARTIAL", "adapterImplementationAllowed": false, "independenceGroup": "unknown", "independenceWeight": 0, "independentSourceEligibility": "not_eligible" },
+    "transfermarkt": { "operationalStatus": "PROBE_ONLY", "automationPermission": "PROHIBITED", "technicalProbeStatus": "NOT_PROBED", "adapterImplementationAllowed": false, "independenceGroup": "unknown", "independenceWeight": 0, "independentSourceEligibility": "not_eligible" },
+    "opta": { "operationalStatus": "REQUIRES_PERMISSION", "automationPermission": "UNKNOWN", "technicalProbeStatus": "NOT_PROBED", "adapterImplementationAllowed": false, "independenceGroup": "stats_perform", "independenceWeight": 0, "independentSourceEligibility": "not_eligible", "upstreamProviderLabel": "Stats Perform" },
+    "wyscout": { "operationalStatus": "REQUIRES_PERMISSION", "automationPermission": "UNKNOWN", "technicalProbeStatus": "NOT_PROBED", "adapterImplementationAllowed": false, "independenceGroup": "stats_perform", "independenceWeight": 0, "independentSourceEligibility": "not_eligible", "upstreamProviderLabel": "Stats Perform" },
+    "manual": { "operationalStatus": "ACTIVE", "automationPermission": "ALLOWED", "technicalProbeStatus": "NOT_PROBED", "adapterImplementationAllowed": true, "independenceGroup": "unknown", "independenceWeight": 0, "independentSourceEligibility": "conditional" }
+  },
+  "manual_independence_model": {
+    "rule": "MANUAL is an observation channel, not an upstream data source. Its independence is conditional and must be derived from an attached source citation (citedPublisher / citedUpstreamProvider).",
+    "unsourced": "MANUAL_UNSOURCED -> verification vote weight 0, manual review evidence only",
+    "sourced": { "provider": "MANUAL", "citedPublisher": "OFFICIAL_CLUB", "citedSourceUrl": "...", "citedUpstreamProvider": "OFFICIAL_CLUB", "independenceGroup": "OFFICIAL_CLUB" },
+    "note": "Without a citation, a manual observation must NOT be counted as a second independent provider; doing so would artificially inflate the S9 confidence score."
+  },
+  "pairwise_independence": {
+    "rule": "Independence is evaluated pairwise, not globally. Two providers are independent only when their independence groups differ and neither group is UNKNOWN (or for MANUAL, the cited upstream group is used).",
+    "example_sofascore_vs_fotmob": "NOT independent (fotmob group UNKNOWN)",
+    "example_sofascore_vs_manual": "NOT independent unsourced; independent only when manual cites a distinct upstream",
+    "example_sofascore_vs_opta": "independent (independent vs stats_perform)",
+    "example_opta_vs_wyscout": "NOT independent (identical stats_perform group)"
+  },
+  "gate_verdicts": {
+    "sofascore": "ALLOWED",
+    "fotmob": "DENIED (PROHIBITED + MANUAL_REVIEW_ONLY + adapter not allowed)",
+    "fbref": "DENIED (PROBE_ONLY + UNKNOWN)",
+    "transfermarkt": "DENIED (PROBE_ONLY + PROHIBITED)",
+    "opta": "DENIED (REQUIRES_PERMISSION + UNKNOWN)",
+    "wyscout": "DENIED (REQUIRES_PERMISSION + UNKNOWN)",
+    "manual": "ALLOWED for entry; NOT independent without citation"
+  },
+  "fotmob_independence": {
+    "publisher": "FOTMOB",
+    "declaredPayloadProvider": "ENET",
+    "upstreamProvider": "UNKNOWN",
+    "independenceGroup": "UNKNOWN",
+    "independenceWeight": 0,
+    "rule": "Until upstream lineage is resolved, FotMob observations must NOT count as an independent second vote against Sofascore in the S9 conflict engine."
+  },
+  "evidence_runtime": ".opencode/runtime-evidence/s10.1/registry-snapshot.json, compliance-gate.json",
+  "tests": "tests/providers/conformance/s10-1-provider-registry.spec.ts (13 tests)"
+}
