@@ -1,0 +1,18 @@
+{
+  "suite": "S10",
+  "chainStage": "S10.6-understat-player-shape",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "executed": false,
+  "reasonNotExecuted": "Probe halted at policy gate: robots.txt explicitly prohibits automated crawling site-wide. Per probe rules, embedded player-shape fields were not inspected.",
+  "player": {
+    "canonicalPlayerId": 31828,
+    "sofascoreId": "233114",
+    "name": "Mauro Icardi",
+    "position": "FW"
+  },
+  "understatEstimatedPlayerId": null,
+  "playerShape": null,
+  "note": "No Understat player data captured. No Understat player ID inferred from other provider IDs, per S10 rule."
+}

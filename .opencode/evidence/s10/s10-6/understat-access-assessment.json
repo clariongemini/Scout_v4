@@ -1,0 +1,33 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-understat-access-assessment",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "registryClassification": {
+    "automationPermission": "PROHIBITED",
+    "operationalStatus": "MANUAL_REVIEW_ONLY",
+    "adapterImplementationAllowed": false,
+    "source": "understat.com/robots.txt: User-agent: * / Disallow: /"
+  },
+  "capabilityScoring": {
+    "ATTACKING_STATISTICS": "UNASSESSED",
+    "SHOT_EVENTS": "UNASSESSED",
+    "EXPECTED_METRICS": "UNASSESSED",
+    "PROFILE": "UNASSESSED",
+    "GOALKEEPER_STATISTICS": "UNASSESSED",
+    "note": "Field-level capability assessment requires live probe data, which was not fetched due to robots.txt prohibition."
+  },
+  "recommendation": "MANUAL_REVIEW_ONLY",
+  "recommendationReason": [
+    "Understat explicitly prohibits automated crawling via robots.txt site-wide disallow",
+    "an automated S10 adapter is not permitted under the compliance policy",
+    "the data surface remains useful for manual/reviewed enrichment, mirroring the FotMob classification"
+  ],
+  "gates": {
+    "automationPolicyGate": "NOT_PASSED",
+    "termsGate": "NOT_PASSED",
+    "networkProbeGate": "NOT_RUN",
+    "identityResolutionGate": "NOT_RUN"
+  }
+}

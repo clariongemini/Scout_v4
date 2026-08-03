@@ -1,0 +1,49 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-understat-live-probe",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "probePlayer": {
+    "canonicalPlayerId": "31828",
+    "sofascoreId": "233114",
+    "name": "Mauro Icardi",
+    "position": "FW",
+    "selectionRationale": [
+      "existing canonical player with Sofascore mapping",
+      "outfield player (not a goalkeeper)",
+      "attacking metrics (xG/xA/shots) meaningful for FW",
+      "history in Understat-covered leagues (Serie A/Ligue 1)",
+      "identity resolvable, >=2 attributes"
+    ]
+  },
+  "probePlan": {
+    "mode": "READ_ONLY_FEASIBILITY",
+    "requestBudget": 8,
+    "concurrency": 1,
+    "retry": false,
+    "stopConditions": [
+      "HTTP 401",
+      "HTTP 403",
+      "HTTP 429",
+      "CAPTCHA",
+      "terms/robots explicitly prohibit automated access"
+    ]
+  },
+  "stopTriggered": true,
+  "stopAt": "policy review stage",
+  "stopReason": "robots.txt disallows all crawlers site-wide (User-agent: * / Disallow: /). Explicit prohibition of the intended automated access found before any player data endpoint was inspected.",
+  "requestsMade": [
+    {
+      "method": "GET",
+      "url": "https://understat.com/robots.txt",
+      "status": 200,
+      "stage": "policy review",
+      "result": "disallowed site-wide"
+    }
+  ],
+  "networkRequestsMade": 1,
+  "dataEndpointsInspected": 0,
+  "raud": false,
+  "summary": "Probe halted at compliance gate. No player page, no embedded JSON endpoint, and no Understat player ID was fetched or inferred."
+}

@@ -1,0 +1,40 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-manifest",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "files": [
+    {
+      "path": "understat-policy-assessment.json",
+      "sha256": "9d5fe9a5704ee7e60054980c64488437bac0d5cadb21df5173bafc8cd0168cbc",
+      "status": "COMPLETE"
+    },
+    {
+      "path": "understat-live-probe.json",
+      "sha256": "b684d61dc5d9dcff27543e75e012468dd900ccd09ec9b344166f48f280f2bd4b",
+      "status": "COMPLETE"
+    },
+    {
+      "path": "understat-player-shape.json",
+      "sha256": "3be7ae0cc14f27bf67b4a979680f3f97f1b4763d6561b718ad48cffb4fbea4eb",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "path": "understat-canonical-overlap.json",
+      "sha256": "a83219ce3638eb0acdad55cfc05bb91e890b280cfbb457299b84d8df96351a3b",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "path": "understat-sofascore-comparison.json",
+      "sha256": "3075b04213c6c22ff79ef3e377b706e1812c0618bfb3320331bb1a57b9c85a01",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "path": "understat-access-assessment.json",
+      "sha256": "1d89aede17858ffd71ebe09c7a753ccd408c282eba033967ea723b983edbccf0",
+      "status": "COMPLETE"
+    }
+  ],
+  "note": "Probe halted at the compliance gate: understat.com/robots.txt (User-agent: * / Disallow: /) explicitly prohibits automated crawling site-wide. Files marked NOT_EXECUTED were not run because they require live Understat data which was not fetched."
+}

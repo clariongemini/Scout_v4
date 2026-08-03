@@ -1,0 +1,18 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-understat-canonical-overlap",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "executed": false,
+  "reasonNotExecuted": "Probe halted at policy gate; canonical overlap resolution requires live Understat player data, which was not fetched.",
+  "canonicalPlayer": {
+    "canonicalPlayerId": 31828,
+    "sofascoreId": "233114",
+    "name": "Mauro Icardi",
+    "position": "FW",
+    "source": "seed mapping (S9)"
+  },
+  "overlapEvaluation": null,
+  "note": "Understat identity mapping cannot be resolved without live probe data. Manual (reviewed) access would be required to complete this evaluation."
+}

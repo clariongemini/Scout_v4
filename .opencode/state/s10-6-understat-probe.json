@@ -1,0 +1,18 @@
+{
+  "suite": "S10",
+  "phase": "s10-6-understat-read-only-feasibility-probe",
+  "probePlayer": {
+    "canonicalPlayerId": 31828,
+    "sofascoreId": 233114,
+    "name": "Mauro Icardi",
+    "position": "FW"
+  },
+  "status": "HALTED_AT_POLICY_GATE",
+  "statusDetail": "understat.com/robots.txt disallows all crawlers site-wide (User-agent: * / Disallow: /); explicit prohibition of the intended automated access.",
+  "networkRequestsMade": 1,
+  "networkRequestsDetail": "GET https://understat.com/robots.txt -> 200 (policy review); no data endpoints inspected.",
+  "recommendation": "MANUAL_REVIEW_ONLY",
+  "reason": "Understat explicitly prohibits automated crawling via robots.txt; data usable only via manual/reviewed access, consistent with the FotMob classification.",
+  "evidenceRef": ".opencode/evidence/s10/s10-6/",
+  "manifestRef": ".opencode/evidence/s10/s10-6/manifest.json"
+}

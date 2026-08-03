@@ -1,0 +1,17 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-understat-sofascore-comparison",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "executed": false,
+  "reasonNotExecuted": "Probe halted at policy gate; comparison requires live Understat metrics, which were not fetched.",
+  "comparison": null,
+  "sofascoreBaselineAvailable": {
+    "canonicalPlayerId": 31828,
+    "sofascoreId": "233114",
+    "name": "Mauro Icardi",
+    "note": "Sofascore snapshot exists in local .scraped evidence; comparison with Understat metrics was not performed because Understat access was not permitted."
+  },
+  "note": "Even if compared, xG models differ between providers; numeric equality is not expected."
+}

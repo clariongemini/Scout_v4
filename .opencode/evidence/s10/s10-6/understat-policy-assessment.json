@@ -1,0 +1,33 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-understat-policy-assessment",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "provider": "understat",
+  "probePhase": "S10.6",
+  "policySourcesReviewed": [
+    {
+      "source": "robots.txt",
+      "url": "https://understat.com/robots.txt",
+      "fetched": true,
+      "content": "User-agent: *\nDisallow: /",
+      "interpretation": "The entire site is disallowed for all crawler user agents."
+    },
+    {
+      "source": "site-terms-or-usage-policy",
+      "url": "https://understat.com",
+      "fetched": false,
+      "note": "Not inspected per probe rule: explicit crawler prohibition found in robots.txt stops the probe before inspecting embedded data endpoints or further site content."
+    }
+  ],
+  "automationStatus": "PROHIBITED_BY_ROBOTS",
+  "policyAssessment": {
+    "robotsAllowAutomatedAccess": false,
+    "siteWideDisallow": true,
+    "note": "Robots.txt explicitly disallows all crawlers site-wide. HTTP accessibility of pages does not constitute permission (per S10 policy: do not infer automation permission from a 200 response)."
+  },
+  "conclusion": {
+    "classification": "MANUAL_REVIEW_ONLY",
+    "reason": "Understat robots.txt explicitly prohibits automated crawling site-wide (User-agent: * / Disallow: /). Under the S10 compliance policy this blocks an automated adapter; data remains usable only through manual/reviewed access.",
+    "stopNetworkProbe": true
+  }
+}
