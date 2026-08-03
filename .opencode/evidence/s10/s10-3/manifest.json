@@ -1,0 +1,30 @@
+{
+  "phase": "S10.3",
+  "mode": "READ_ONLY_DISCOVERY",
+  "manifest_generated_at": "2026-08-03",
+  "head_commit": "f180b45",
+  "hash_algorithm": "sha256",
+  "evidence_files": {
+    ".opencode/state/s10-3-discovery.json": {
+      "sha256": "4dd4763794b8e8ad234809ddd3a2a49b3c1390a075aa35b4e7e525232ff026ae",
+      "sizeBytes": 5329,
+      "note": "decision state: S10.3 RESULT PASS, APPROVE_API_FOOTBALL_WITH_CONDITIONS, NOT_YET_APPROVED, evidence commit approved"
+    },
+    ".opencode/evidence/s10/s10-3/provider-access-matrix.json": {
+      "sha256": "c08852d6cd063f2e1d615e6edbb2ec25f1c5f9b2b463a959d6f6c5e345d54f3b",
+      "sizeBytes": 3879,
+      "note": "access/compliance/data-use matrix for API-Football and StatsBomb, corrected StatsBomb license verdict"
+    },
+    ".opencode/evidence/s10/s10-3/canonical-coverage-matrix.json": {
+      "sha256": "c4135030ea5a7faaadc3cb84678ce8b2f9dd586dc41e48f7f8f27c12129a6a70",
+      "sizeBytes": 3216,
+      "note": "canonical-field coverage and Sofascore overlap per candidate"
+    },
+    ".opencode/evidence/s10/s10-3/recommendation.json": {
+      "sha256": "02b76d5f0c77016cd603a751659f8bbfcbc95d674a557abeeb4bab044e139968",
+      "sizeBytes": 4957,
+      "note": "conditional recommendation APPROVE_API_FOOTBALL_WITH_CONDITIONS with 8 required conditions"
+    }
+  },
+  "manifest_self": "excluded from its own hash set (manifest not self-referential)"
+}

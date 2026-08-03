@@ -1,0 +1,79 @@
+{
+  "phase": "S10.3",
+  "mode": "READ_ONLY_DISCOVERY",
+  "matrix_generated_at": "2026-08-03",
+  "head_commit": "f180b45",
+  "purpose": "Per-provider access, compliance and data-use matrix for second-provider candidates. Read-only research; no code, keys, accounts or probes created.",
+  "providers": [
+    {
+      "provider": "API_FOOTBALL",
+      "brand": "api-football.com (API-Sports)",
+      "accessMode": "OFFICIAL_API",
+      "authentication": "X-RapidAPI-Key (free plan, registration auto-activates, no credit card)",
+      "rateLimits": {
+        "free": "100 requests/day, ~10 requests/minute",
+        "source": "official pricing + rate-limit documentation",
+        "empiricallyVerified": false
+      },
+      "freePlan": {
+        "endpointCategories": "all endpoint categories accessible",
+        "seasonCoverage": "limited season history; recent seasons covered",
+        "currentSeasonEligibility": "HIGH for the S9 current season slice"
+      },
+      "automationPermission": "ALLOWED",
+      "operationalStatus": "PROBE_ONLY",
+      "adapterImplementationAllowed": false,
+      "dataUse": {
+        "internalAnalysisAllowed": true,
+        "derivedInsightsAllowed": "conditional",
+        "directDataResaleAllowed": false,
+        "publicRedistributionAllowed": "unknown",
+        "commercialPublicationAllowed": "requires_rights_review",
+        "logosAndImagesAllowed": "requires_separate_rights_review"
+      },
+      "terms_summary": {
+        "app_website_fantasy_use": "API can be used within an app, website and fantasy product",
+        "directResale": "prohibited",
+        "league_federation_organizer_rights": "API provider does NOT grant the user the right to publish league/federation/organizer data; user must separately acquire required commercial/broadcast rights",
+        "logos_player_images_brands": "may require additional permissions",
+        "upstream_disclosure": "data sourced from 'partners' and various feeds; suppliers not disclosed"
+      },
+      "upstreamProviderLabel": null,
+      "independenceGroup": "unknown",
+      "independenceWeight": 0,
+      "consensus_weight_rule": "no independent second-source weight in S9 confidence until a distinct independence group is established by probe",
+      "probe_required": true
+    },
+    {
+      "provider": "STATSBOMB",
+      "brand": "StatsBomb Open Data (hudl/open-data repository)",
+      "accessMode": "OPEN_DATASET",
+      "delivery": "public GitHub repository; JSON exports from StatsBomb Data API; no live REST",
+      "license": {
+        "verificationSource": "official LICENSE.pdf + GitHub API license metadata",
+        "officialLicenseFile": "StatsBomb Public Data User Agreement (LICENSE.pdf)",
+        "spdx": "NOASSERTION (no CC / SPDX license)",
+        "classification": {
+          "LICENSE": "OFFICIAL_LICENSE_FILE_PRESENT",
+          "COMMERCIAL_USE": "REQUIRES_LICENSE_REVIEW"
+        },
+        "doesNotSupport": "CC-BY-NC-SA (earlier claim not supported by license file)",
+        "agreementProhibits": [
+          "commercial exploitation of the data or any analysis derived from it",
+          "editing/distributing/reproducing/selling or providing the data to any third party",
+          "use without registration (name + email) and without attribution"
+        ],
+        "requires": "registration; attribution + StatsBomb brand logo on any published analysis"
+      },
+      "automationPermission": "ALLOWED",
+      "operationalStatus": "PROBE_ONLY",
+      "adapterImplementationAllowed": false,
+      "commercialReuseAllowed": "requires_rights_review",
+      "identity": {
+        "stablePlayerId": false,
+        "identityModel": "composite team + player_name within a competition/season dataset"
+      },
+      "role": "optional advanced event-data / xG verification reference, not the primary automatic slice source (per S10.3 conclusion)"
+    }
+  ]
+}

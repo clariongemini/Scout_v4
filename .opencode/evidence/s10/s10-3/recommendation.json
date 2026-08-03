@@ -1,0 +1,91 @@
+{
+  "phase": "S10.3",
+  "mode": "READ_ONLY_DISCOVERY",
+  "recommendation_generated_at": "2026-08-03",
+  "head_commit": "f180b45",
+  "s10_3_result": "PASS",
+  "recommendation_class": "APPROVE_API_FOOTBALL_WITH_CONDITIONS",
+  "implementation_status": "NOT_YET_APPROVED",
+  "recommended_provider": "api_football",
+  "summary": "API-Football is the strongest conditional second-provider candidate for the S9 cross-source verification slice. It is the only candidate with identity fields AND season statistics overlapping Sofascore (>=15 of 38 canonical fields), a documented REST API, stable numeric player IDs, and automation permission. Approval is CONDITIONAL: it is NOT an unconditional production approval, and adapter implementation is NOT approved yet.",
+  "required_conditions": [
+    "1. Automation access is permitted through the documented API.",
+    "2. Direct data resale is prohibited.",
+    "3. Public/commercial publication rights remain subject to competition and rights-holder review.",
+    "4. Logo/image usage requires separate rights review.",
+    "5. Upstream provider remains UNKNOWN.",
+    "6. Independence weight remains 0 until evidence establishes a distinct independence group.",
+    "7. Adapter implementation requires a separate live-probe approval.",
+    "8. Free-plan season and field availability must be verified empirically."
+  ],
+  "condition_met_so_far": {
+    "condition_1_automation": "MET (ALLOWED via documented API)",
+    "condition_2_resale": "RECORDED (prohibited by terms)",
+    "condition_3_publication": "RECORDED (requires_rights_review)",
+    "condition_4_logo_images": "RECORDED (requires_separate_rights_review)",
+    "condition_5_upstream": "RECORDED (UNKNOWN)",
+    "condition_6_independence_weight": "RECORDED (0)",
+    "condition_7_adapter_approval": "PENDING (separate live-probe approval required)",
+    "condition_8_empirical_verification": "PENDING (requires authenticated live probe)"
+  },
+  "api_football_registry_semantics": {
+    "provider": "API_FOOTBALL",
+    "automationPermission": "ALLOWED",
+    "operationalStatus": "PROBE_ONLY",
+    "adapterImplementationAllowed": false,
+    "dataUse": {
+      "internalAnalysisAllowed": true,
+      "derivedInsightsAllowed": "conditional",
+      "directDataResaleAllowed": false,
+      "publicRedistributionAllowed": "unknown",
+      "commercialPublicationAllowed": "requires_rights_review",
+      "logosAndImagesAllowed": "requires_separate_rights_review"
+    },
+    "upstreamProvider": "UNKNOWN",
+    "independenceGroup": "unknown",
+    "independenceWeight": 0
+  },
+  "upstream_independence_rule": "API-Football data comes from 'partners' and various feeds without disclosed suppliers. Independence from Sofascore is NOT established. If no upstream evidence is found after the live probe, API-Football may be used for field coverage, gap-filling, fallback, conflict production, or manual review triggers, but must NOT contribute independent second-source weight to the S9 confidence score.",
+  "statsbomb_license_verdict": {
+    "cc_by_nc_sa_claim": "NOT_SUPPORTED",
+    "verified_from_official_license_file": false,
+    "classification": {
+      "LICENSE": "OFFICIAL_LICENSE_FILE_PRESENT",
+      "COMMERCIAL_USE": "REQUIRES_LICENSE_REVIEW"
+    },
+    "note": "Official LICENSE.pdf is the 'StatsBomb Public Data User Agreement' (custom, SPDX NOASSERTION). It prohibits commercial exploitation and third-party redistribution. Prior CC-BY-NC-SA characterization was NOT confirmed by the license file and must not be restated."
+  },
+  "deferred_candidates": {
+    "statsbomb": "retained as an OPTIONAL advanced event-data / xG verification reference, not the primary source.",
+    "football_data_org": "dropped for the slice (free tier lacks per-player season stats; paid deep-squad plans only); retained as a league/competition normalization reference."
+  },
+  "no_go_constraints": {
+    "noCodeWritten": true,
+    "noSchemaChanged": true,
+    "noNewDependencies": true,
+    "noApiKeysCreated": true,
+    "noNetworkProbes": true,
+    "noAccountsCreated": true,
+    "noRegistryModified": true,
+    "noTestsModified": true
+  },
+  "next_phase": "S10.4 AUTHENTICATED MINIMAL LIVE PROBE",
+  "next_phase_targets": [
+    "player search/ID resolution path",
+    "actual free-plan season and field availability",
+    "player profile shape",
+    "season-statistics shape",
+    "pagination",
+    "null/missing behavior",
+    "rate-limit headers",
+    "response error contract",
+    ">=5 canonical-field overlap",
+    "mapping against an existing canonical player (e.g. Donnarumma, Sofascore 824509)",
+    "a real Sofascore agreement/conflict example"
+  ],
+  "next_phase_constraints": {
+    "scope": "1 player, 1 season, 1 league, max 10-12 requests",
+    "keyHandling": "API key only in local .env.local or a secret manager; never in the repository, evidence files, or logs",
+    "account": "free plan auto-activates after registration, no credit card required"
+  }
+}

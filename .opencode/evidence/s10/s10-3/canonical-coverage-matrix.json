@@ -1,0 +1,58 @@
+{
+  "phase": "S10.3",
+  "mode": "READ_ONLY_DISCOVERY",
+  "matrix_generated_at": "2026-08-03",
+  "head_commit": "f180b45",
+  "purpose": "Qualitative canonical-field coverage of candidate second-providers against the repository canonical schema (38 fields) and overlap with the implemented Sofascore adapter. Read-only; no probe performed.",
+  "canonical_field_set": {
+    "reference": "src/types/provider.ts CanonicalPlayerField",
+    "count": 38
+  },
+  "sofascore_current_coverage": [
+    "dateOfBirth", "height", "weight", "position", "citizenship", "club",
+    "matchAppearances", "goals", "assists", "minutesPlayed", "rating",
+    "yellowCards", "redCards", "shotsOnTarget", "shotsTotal",
+    "passesCompleted", "passAttempts", "tacklesWon", "interceptions"
+  ],
+  "providers": [
+    {
+      "provider": "API_FOOTBALL",
+      "expectedCanonicalFieldCoverage": [
+        "dateOfBirth", "height", "weight", "position", "citizenship", "club", "shirtNumber",
+        "matchAppearances", "minutesPlayed", "goals", "assists", "yellowCards", "redCards",
+        "passesCompleted", "passAttempts", "tackles", "interceptions", "shotsOnTarget", "shotsTotal",
+        "dribbles", "marketValue", "contractExpiry", "injuryHistory", "transferHistory"
+      ],
+      "overlapWithSofascore": [
+        "dateOfBirth", "height", "weight", "position", "citizenship", "club",
+        "matchAppearances", "minutesPlayed", "goals", "assists", "yellowCards", "redCards",
+        "passesCompleted", "passAttempts", "tackles", "interceptions", "shotsOnTarget", "shotsTotal"
+      ],
+      "overlapCountEstimate": ">=15 of 38",
+      "uniqueWrtSofascore": ["shirtNumber", "dribbles", "marketValue", "contractExpiry", "injuryHistory", "transferHistory"],
+      "nomenclatureNote": "e.g. API-Football 'tackles' vs Sofascore 'tacklesWon' require normalization via the existing field-map normalizer.",
+      "thermsHoldStatus": "MEETS/Minimum-8-10-overlap",
+      "seasonCoverage": "current season in free tier; recent seasons",
+      "empiricallyVerified": false
+    },
+    {
+      "provider": "STATSBOMB",
+      "expectedCanonicalFieldCoverage": [
+        "goals", "assists", "minutes", "position", "positionUsage",
+        "passesCompleted", "passAttempts", "tackles", "interceptions",
+        "shotsOnTarget", "shotsTotal", "rating"
+      ],
+      "eventFieldsOnly": true,
+      "identityBioFields": "NONE: no dateOfBirth, height, weight, foot, citizenship, marketValue",
+      "overlapWithSofascore": [
+        "goals", "assists", "minutes", "position", "positionUsage",
+        "passesCompleted", "passAttempts", "tackles", "interceptions",
+        "shotsOnTarget", "shotsTotal"
+      ],
+      "voidFields": ["no_identity_bio_fields", "no_stable_player_id", "no_guaranteed_per_player_current_season_coverage"],
+      "role": "optional advanced event/xG reference",
+      "empiricallyVerified": false
+    }
+  ],
+  "note": "API-Football is the only candidate with both identity fields and season statistics overlapping Sofascore, satisfying the >=8-10 field threshold with margin. StatsBomb offers rich event fields but no identity/bio coverage, so it cannot serve as a drop-in second source for the identity-bearing verification slice."
+}
