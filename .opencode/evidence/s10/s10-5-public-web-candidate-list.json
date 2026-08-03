@@ -1,0 +1,118 @@
+{
+  "phase": "S10.5_PUBLIC_WEB_CANDIDATE_LIST",
+  "mode": "READ_ONLY_DISCOVERY",
+  "generated_at": "2026-08-03",
+  "head_commit": "26b2ebd",
+  "predecessor": "S10.4 CANCELLED (PRODUCT_CONSTRAINT_NO_API_KEYS); API-Football adapter DEFERRED",
+  "product_constraint": "No paid or credentialed football-data APIs at this stage. Intended ingestion model is public-web data collection through provider adapters, subject to each provider's automation/compliance policy.",
+  "candidate_criteria": [
+    "expose player/team statistics without authentication",
+    "do not explicitly prohibit the intended automated access",
+    "can be queried at low frequency with caching",
+    "provide stable public player identity/navigation",
+    "offer at least 5 canonical fields overlapping Sofascore",
+    "do not require CAPTCHA, session-cookie extraction, private tokens, fingerprint bypass, proxy rotation, or undocumented credential use"
+  ],
+  "candidates": [
+    {
+      "provider": "understat",
+      "status": "SHORTLIST_LEAD",
+      "accessMode": "PUBLIC_WEB",
+      "authentication": "none",
+      "verifiedAccessibility": "PASS (fetched public player page without auth; no CAPTCHA observed)",
+      "dataSurface": "xG/xA/xGChain/xGBuildup, goals, assists, shots, per-90 and season aggregates, shot maps, player pages keyed by numeric player ID, CSV/JSON export from page",
+      "coverage": "Big-5 European leagues + RFPL (Russian Premier League); NOT a global coverage source",
+      "playerIdentity": "stable numeric player IDs in URLs (understat.com/player/{id}); navigation by league/team/player",
+      "canonicalOverlapCandidates": ["goals", "assists", "shotsTotal", "shotsOnTarget", "minutesPlayed", "position", "rating(derived)"],
+      "overlapEstimate": ">=5 (goals, assists, shots, shots on target, minutes; plus position)",
+      "automationCompliance": "public page rendering with inline JSON; community packages (worldfootballR, kaggle notebooks) historically scrape it; no ToS text explicitly permitting automated access found in this review - requires a terms probe before adapter approval",
+      "antiBot": "none observed in this review; low risk (static SSR pages)",
+      "independence": "independent publisher (own xG model); upstream lineage not Opta-derived per public material; treat as UNKNOWN until probed",
+      "implementationComplexity": "low-medium (HTML + embedded JSON extraction, existing normalizers apply)",
+      "blockingUnknowns": [
+        "explicit terms text on automated access",
+        "whether per-match breakdown is exposed (aggregate vs per-90 granularity)",
+        "rating normalization parity vs Sofascore",
+        "coverage sufficiency for all enrolled S9 players (Big-5 only)"
+      ]
+    },
+    {
+      "provider": "worldfootball_net",
+      "status": "BOT_GATE_BLOCKED",
+      "accessMode": "PUBLIC_WEB",
+      "authentication": "none",
+      "verifiedAccessibility": "FAIL (plain client returned HTTP 403 on player_summary page during this review)",
+      "dataSurface": "player profiles (bio: DOB, height, position, nationality), career statistics (appearances, goals, assists, cards), match reports",
+      "playerIdentity": "slug-based player URLs",
+      "canonicalOverlapCandidates": ["dateOfBirth", "height", "position", "citizenship", "goals", "assists", "matchAppearances"],
+      "overlapEstimate": ">=5, but inaccessible",
+      "automationCompliance": "unknown (did not reach content)",
+      "antiBot": "HTTP 403 to plain GET = bot-gate/rate-limit posture; may require browser or fingerprint evasion -> fails 'no CAPTCHA/fingerprint bypass' criterion as verified",
+      "verdict": "NOT SHORTLISTED pending re-test with a normal browser UA; if 403 persists with browser UA, DROP for automation.",
+      "blockingUnknowns": ["whether 403 is UA-based or IP/region-based", "ToS automation posture"]
+    },
+    {
+      "provider": "fbref",
+      "status": "CHANGED_LANDSCAPE",
+      "accessMode": "PUBLIC_WEB (HTML tables)",
+      "verification_note": "FBref's Opta-sourced advanced statistics were shut down in January 2026 (confirmed via multiple 2026 industry guides). Only basic tables remain; advanced/xG/defensive/passing depth is gone.",
+      "antiBot": "high (Cloudflare/Incapsula challenge; existing stealth PoC in repo)",
+      "verdict": "NOT SHORTLISTED for automation: anti-bot requires fingerprint/stealth bypass, which violates the stated criteria; also its advanced fields no longer exist.",
+      "blockingUnknowns": ["residual basic-table anti-bot posture"]
+    },
+    {
+      "provider": "the_analyst_opta",
+      "status": "NOT_INDEPENDENT",
+      "accessMode": "PUBLIC_WEB",
+      "note": "The Analyst (Opta's public analytics web surface) is free web browsing of Opta data. As Opta/Stats Perform lineage, it is NOT independent from the Opta/Wyscout/Sofascore-Opta relationship and cannot serve as an independent cross-source verifier.",
+      "verdict": "NOT SHORTLISTED (independence conflict; also browsing surface, not a stable player-URL API)",
+      "blockingUnknowns": ["stable per-player URL contract"]
+    },
+    {
+      "provider": "statsbomb_open_data",
+      "status": "ALREADY_ASSESSED_S10.3",
+      "verdict": "RETAINED as optional advanced event/xG reference only (custom user agreement; no stable per-player numeric ID; no identity/bio fields; per-player current-season coverage not guaranteed).",
+      "note": "License verification: official LICENSE.pdf is 'StatsBomb Public Data User Agreement' (SPDX NOASSERTION); earlier CC-BY-NC-SA claim was NOT supported and was corrected in S10.3 evidence."
+    },
+    {
+      "provider": "football_data_co_uk",
+      "status": "RESULTS_ONLY",
+      "verdict": "NOT SHORTLISTED as a player-stats source: free CSV covers historical match results and betting odds, not per-player canonical statistics.",
+      "note": "Useful only as a match/odds reference, not for the S9 player-stat verification slice."
+    },
+    {
+      "provider": "openfootball_players_db",
+      "status": "IDENTITY_ONLY",
+      "verdict": "NOT SHORTLISTED as a stats source: public-domain (CC0) player bio database (name, position, height, DOB, birthplace) but NO match statistics.",
+      "note": "Could complement identity resolution, not cross-source stat verification."
+    },
+    {
+      "provider": "fotmob",
+      "status": "EXCLUDED_FOR_AUTOMATION (unchanged)",
+      "verdict": "MANUAL_REVIEW_ONLY / PROHIBITED for automation per S10.2 (ToS forbids systematic/crawler access; corroborated by worldfootballR dropping fotmob data in v0.6.4 citing its ToS change).",
+      "note": "Its __NEXT_DATA__ SSR data remains useful for manual review/public-page references, not for an automated adapter."
+    }
+  ],
+  "shortlist_ranking": [
+    {
+      "rank": 1,
+      "provider": "understat",
+      "rationale": "Only verified-accessible, no-auth, no-CAPTCHA source in this review with >=5 canonical stat overlap and stable numeric player IDs. Independence plausible (own xG model) but UNKNOWN until probed. Big-5+RFPL coverage limits scope to top leagues only."
+    }
+  ],
+  "no_shortlist_guarantee": "No candidate was approved for implementation. All entries require a subsequent read-only probe (terms review + live page shape) before adapter approval.",
+  "next_steps_pending_approval": [
+    "Read-only Understat probe: terms text, player page shape for an enrolled canonical player (e.g. Donnarumma), per-match vs aggregate granularity, exact canonical overlap, agreement/conflict example vs Sofascore",
+    "Re-test worldfootball.net with a standard browser UA to determine whether 403 is UA-gated or absolute",
+    "Record independence probe outcome for Understat before any S9 independent-vote weighting"
+  ],
+  "no_go_constraints": {
+    "noCodeWritten": true,
+    "noAdapter": true,
+    "noApiKeys": true,
+    "noAccounts": true,
+    "noCredentialsUsed": true,
+    "noImplementation": true,
+    "noCommit": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "phase": "S10.4",
+  "status": "CANCELLED",
+  "cancellation_reason": "PRODUCT_CONSTRAINT_NO_API_KEYS",
+  "recorded_at": "2026-08-03",
+  "head_commit": "26b2ebd",
+  "constraint": "This project will not use paid or credentialed football-data APIs at this stage. The intended ingestion model is public-web data collection through provider adapters, subject to each provider's automation/compliance policy.",
+  "api_football": {
+    "adapter": "DEFERRED",
+    "key_requested": false,
+    "key_created": false,
+    "key_stored": false,
+    "key_used": false
+  },
+  "network_requests_made": 0,
+  "source_code_changed": false,
+  "evidence_commit": "NOT_MADE",
+  "cleanup_performed": "Removed the placeholder API_FOOTBALL_KEY line from .env.local. No other local environment values existed or were modified. .env.local remains gitignored and untracked; not committed.",
+  "next_step": "Return to read-only provider discovery and identify public-web, no-authentication, low-frequency, cache-friendly sources with stable public player identity and >=5 canonical fields overlapping Sofascore. Candidate list only; no implementation.",
+  "record_author": "opencode S10.4 cancellation per product constraint"
+}
