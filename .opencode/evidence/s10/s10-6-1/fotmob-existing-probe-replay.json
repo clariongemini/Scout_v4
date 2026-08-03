@@ -1,0 +1,419 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-fotmob-probe-replay",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "mode": "EXISTING_PROBE_REPLAY",
+  "subject": {
+    "playerName": "Gianluigi Donnarumma",
+    "fotmobPlayerId": 618878,
+    "sofascorePlayerId": 824509,
+    "position": "Keeper",
+    "dob": "1999-02-25"
+  },
+  "dataObserved": true,
+  "automatedIngestionAllowed": false,
+  "automationReason": "MEDIUM-HIGH — FotMob terms state: 'The use of automatic services (robots, crawler, indexing etc.) as well as other methods for systematic or regular use is not permitted.' Direct tos.txt observation from homepage footer. No documented public API; undocumented data endpoint usage requires a compliance profile.",
+  "automationStatus": "PROHIBITED",
+  "operationalStatus": "MANUAL_REVIEW_ONLY",
+  "fieldTable": [
+    {
+      "field": "playerId",
+      "observed": "fallback.player:618878.id",
+      "sanitizedValue": null,
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.playerId"
+    },
+    {
+      "field": "displayName",
+      "observed": "fallback.player:618878.name",
+      "sanitizedValue": null,
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.displayName"
+    },
+    {
+      "field": "dateOfBirth",
+      "observed": "fallback.player:618878.birthDate.utcTime",
+      "sanitizedValue": "1999-02-25",
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.dateOfBirth"
+    },
+    {
+      "field": "age",
+      "observed": "playerInformation[] Age",
+      "sanitizedValue": null,
+      "classification": "DERIVED",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.age"
+    },
+    {
+      "field": "nationality",
+      "observed": "playerInformation[] Country.fallback",
+      "sanitizedValue": "Italy",
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.nationality"
+    },
+    {
+      "field": "height",
+      "observed": "playerInformation[] Height.numberValue",
+      "sanitizedValue": 196,
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.height"
+    },
+    {
+      "field": "preferredFoot",
+      "observed": "playerInformation[] Preferred foot.value.key",
+      "sanitizedValue": "right",
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.preferredFoot"
+    },
+    {
+      "field": "primaryPosition",
+      "observed": "positionDescription.primaryPosition.label",
+      "sanitizedValue": "Keeper",
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.primaryPosition"
+    },
+    {
+      "field": "currentTeam",
+      "observed": "fallback.player:618878.primaryTeam",
+      "sanitizedValue": null,
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.currentTeam"
+    },
+    {
+      "field": "shirtNumber",
+      "observed": "playerInformation[] Shirt.numberValue",
+      "sanitizedValue": 25,
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.shirtNumber"
+    },
+    {
+      "field": "marketValue",
+      "observed": "playerInformation[] Market value.numberValue",
+      "sanitizedValue": 38241849,
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.marketValue"
+    },
+    {
+      "field": "contractEnd",
+      "observed": "playerInformation[] Contract end.dateValue",
+      "sanitizedValue": "2030-06-30",
+      "classification": "PRESENT",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "identity.contractEnd"
+    },
+    {
+      "field": "Clean sheets",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 15,
+      "classification": "PRESENT",
+      "canonicalTarget": null,
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Goals conceded",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 29,
+      "classification": "PRESENT",
+      "canonicalTarget": null,
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Saved penalties",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": "1/1",
+      "classification": "PRESENT",
+      "canonicalTarget": null,
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Rating",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 7.24,
+      "classification": "PRESENT",
+      "canonicalTarget": "rating",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Matches",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 34,
+      "classification": "PRESENT",
+      "canonicalTarget": "matchAppearances",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Minutes played",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 3060,
+      "classification": "PRESENT",
+      "canonicalTarget": "minutesPlayed",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Yellow cards",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 8,
+      "classification": "PRESENT",
+      "canonicalTarget": "yellowCards",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "Red cards",
+      "observed": "mainLeague.stats[]",
+      "sanitizedValue": 0,
+      "classification": "PRESENT",
+      "canonicalTarget": "redCards",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "season_stats.rows[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.saves",
+      "observed": "saves",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.save_percentage",
+      "observed": "save_percentage",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.goals_conceded",
+      "observed": "goals_conceded",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.goals_prevented",
+      "observed": "goals_prevented",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.clean_sheet_team_title",
+      "observed": "clean_sheet_team_title",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.penalty_saves",
+      "observed": "penalty_saves",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.penalty_goals_conceded",
+      "observed": "penalty_goals_conceded",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.penalty_save_percent",
+      "observed": "penalty_save_percent",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.error_led_to_goal",
+      "observed": "error_led_to_goal",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.keeper_sweeper",
+      "observed": "keeper_sweeper",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Goalkeeping.keeper_high_claim",
+      "observed": "keeper_high_claim",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Goalkeeping[]"
+    },
+    {
+      "field": "deep_stats.Distribution.successful_passes",
+      "observed": "successful_passes",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Distribution[]"
+    },
+    {
+      "field": "deep_stats.Distribution.successful_passes_accuracy",
+      "observed": "successful_passes_accuracy",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Distribution[]"
+    },
+    {
+      "field": "deep_stats.Distribution.long_balls_accurate",
+      "observed": "long_balls_accurate",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Distribution[]"
+    },
+    {
+      "field": "deep_stats.Distribution.long_ball_succeeeded_accuracy",
+      "observed": "long_ball_succeeeded_accuracy",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Distribution[]"
+    },
+    {
+      "field": "deep_stats.Distribution.chances_created",
+      "observed": "chances_created",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Distribution[]"
+    },
+    {
+      "field": "deep_stats.Distribution.expected_assists",
+      "observed": "expected_assists",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Distribution[]"
+    },
+    {
+      "field": "deep_stats.Discipline.yellow_cards",
+      "observed": "yellow_cards",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Discipline[]"
+    },
+    {
+      "field": "deep_stats.Discipline.red_cards",
+      "observed": "red_cards",
+      "sanitizedValue": null,
+      "classification": "PRESENT (group member)",
+      "evidenceFile": ".opencode/evidence/s10/fotmob-data-shape.json",
+      "jsonPath": "deep_stats.groups.Discipline[]"
+    }
+  ],
+  "requestLog": [
+    {
+      "req": 1,
+      "purpose": "homepage",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/",
+      "status": 200,
+      "contentType": "text/html",
+      "sizeBytes": 448506,
+      "authRequired": false
+    },
+    {
+      "req": 2,
+      "purpose": "search suggest (legacy undocumented endpoint)",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/api/search/suggest?term=...",
+      "status": 404,
+      "contentType": "text/html",
+      "sizeBytes": 207424,
+      "authRequired": false,
+      "note": "endpoint moved/removed"
+    },
+    {
+      "req": 3,
+      "purpose": "build manifest (page asset)",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/_next/static/.../_buildManifest.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sizeBytes": 23469,
+      "authRequired": false
+    },
+    {
+      "req": 4,
+      "purpose": "shared chunk (page asset)",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/_next/static/chunks/1107-*.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sizeBytes": 21340,
+      "authRequired": false
+    },
+    {
+      "req": 5,
+      "purpose": "index page chunk (page asset)",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/_next/static/chunks/pages/index-*.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sizeBytes": 458,
+      "authRequired": false
+    },
+    {
+      "req": 6,
+      "purpose": "scaffold chunk (page asset)",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/_next/static/chunks/5436-*.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sizeBytes": 36617,
+      "authRequired": false
+    },
+    {
+      "req": 7,
+      "purpose": "player page",
+      "method": "GET",
+      "urlPattern": "https://www.fotmob.com/players/618878/g.-donnarumma",
+      "status": 200,
+      "contentType": "text/html",
+      "sizeBytes": 1130378,
+      "authRequired": false
+    }
+  ],
+  "classification": "data may support manual review evidence only; NOT production-ingestion fields",
+  "evidenceFiles": [
+    ".opencode/evidence/s10/fotmob-data-shape.json",
+    ".opencode/evidence/s10/fotmob-live-probe.json",
+    ".opencode/evidence/s10/fotmob-access-assessment.json"
+  ]
+}

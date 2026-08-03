@@ -1,0 +1,108 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-s9-verification-eligibility",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "registryBase": ".opencode/evidence/s10/s10-1-provider-registry.json",
+  "providers": [
+    {
+      "provider": "SOFASCORE",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": true,
+      "canIncreaseConfidence": true,
+      "indGroup": "independent",
+      "weight": 1,
+      "manualReview": false,
+      "role": "current primary automated source; does not by itself constitute multi-source verification"
+    },
+    {
+      "provider": "STATSBOMB_OPEN_DATA",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": true,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": false,
+      "scope": "event-derived fields actually covered; independence evidence-backed else weight 0"
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": true,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": false,
+      "scope": "identity/team/history fields actually covered"
+    },
+    {
+      "provider": "FOTMOB",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": false,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": true,
+      "role": "observed fields manual-review evidence only; no automated observation ingestion"
+    },
+    {
+      "provider": "UNDERSTAT",
+      "canEmitObservation": false,
+      "canParticipateInConflictDetection": false,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": true,
+      "role": "no verified player data; manual review only"
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "canEmitObservation": false,
+      "canParticipateInConflictDetection": false,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": false,
+      "role": "documented only; currently inactive"
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": true,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": true,
+      "role": "true only from replayable evidence or cited manual obs; conflict visibility only; no auto confidence increase unless compliance+independence approved"
+    },
+    {
+      "provider": "CAPOLOGY",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": true,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": true,
+      "role": "salary/contract discrepancy visibility only; estimated values never override verified official disclosures"
+    },
+    {
+      "provider": "MANUAL",
+      "canEmitObservation": true,
+      "canParticipateInConflictDetection": true,
+      "canIncreaseConfidence": false,
+      "independenceWeight": 0,
+      "manualReview": true,
+      "role": "unsourced manual weight 0; cited manual may qualify only when citation establishes distinct upstream group"
+    }
+  ],
+  "authorityOrders": {
+    "financial": [
+      "OFFICIAL_CLUB_OR_REGULATORY_DISCLOSURE",
+      "VERIFIED_CONTRACT_SOURCE",
+      "CAPOLOGY_VERIFIED",
+      "CAPOLOGY_ESTIMATED",
+      "TRANSFERMARKT_REFERENCE",
+      "UNSOURCED_MANUAL"
+    ],
+    "transfer": [
+      "OFFICIAL_CLUB_OR_LEAGUE",
+      "REGULATORY_DISCLOSURE",
+      "TRANSFERMARKT_REPLAYED_REFERENCE",
+      "RELIABLE_NEWS_REFERENCE",
+      "UNSOURCED_MANUAL"
+    ],
+    "reportNote": "Authority order is REPORTED ONLY in S10.6.1; the S9 scoring engine is NOT modified."
+  }
+}

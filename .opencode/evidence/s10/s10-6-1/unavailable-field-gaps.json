@@ -1,0 +1,170 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-unavailable-field-gaps",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "gaps": [
+    {
+      "canonicalField": "currentMarketValue",
+      "globalStatus": "PARTIALLY_COVERED",
+      "providerStatuses": {
+        "SOFASCORE": "VERIFIED_CONDITIONAL",
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "API_FOOTBALL": "DOCUMENTED_ONLY",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "Only Sofascore *proposed* value observed; single primary source not independent",
+      "requiredEvidence": "replayable TM/Capology or cited official disclosure"
+    },
+    {
+      "canonicalField": "marketValueHistory",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "SOFASCORE": "NOT_AVAILABLE",
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "API_FOOTBALL": "DOCUMENTED_ONLY",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no series in any snapshot",
+      "requiredEvidence": "dated market-value series from replayed source"
+    },
+    {
+      "canonicalField": "transferFee",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "SOFASCORE": "NOT_AVAILABLE",
+        "CAPOLOGY": "NOT_AVAILABLE",
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "API_FOOTBALL": "DOCUMENTED_ONLY",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no transfer fee in repo data",
+      "requiredEvidence": "Transfermarkt replay or cited club/news source"
+    },
+    {
+      "canonicalField": "transferType",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "SOFASCORE": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "API_FOOTBALL": "DOCUMENTED_ONLY",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "requires transfer record distinguishing permanent vs loan",
+      "requiredEvidence": "Transfermarkt replay or cited source"
+    },
+    {
+      "canonicalField": "contractExpiry",
+      "globalStatus": "PARTIALLY_COVERED",
+      "providerStatuses": {
+        "SOFASCORE": "NOT_AVAILABLE",
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "API_FOOTBALL": "DOCUMENTED_ONLY",
+        "FOTMOB": "VERIFIED_MANUAL_ONLY",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "FotMob observed contractEnd 2030-06-30 but manual-only; no automated verified source",
+      "requiredEvidence": "verified contract source or replayed TM/CAPOL"
+    },
+    {
+      "canonicalField": "contractOption",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "SOFASCORE": "NOT_AVAILABLE",
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "API_FOOTBALL": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no source exposes option year",
+      "requiredEvidence": "Capology/contract replay"
+    },
+    {
+      "canonicalField": "weeklyGrossSalary",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_AVAILABLE",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no Capology data; must never fabricate",
+      "requiredEvidence": "Capology replay or cited verified/official disclosure"
+    },
+    {
+      "canonicalField": "annualGrossSalary",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_AVAILABLE",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no Capology data; weekly/annual never confused",
+      "requiredEvidence": "Capology replay or cited verified source"
+    },
+    {
+      "canonicalField": "annualNetSalary",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_AVAILABLE",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "net only when explicitly provided; never derived from gross",
+      "requiredEvidence": "Capology replay or official disclosure"
+    },
+    {
+      "canonicalField": "guaranteedCompensation",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_AVAILABLE",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no source provides it",
+      "requiredEvidence": "official/verified contract"
+    },
+    {
+      "canonicalField": "bonuses",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "CAPOLOGY": "NOT_VERIFIED",
+        "TRANSFERMARKT": "NOT_AVAILABLE",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "bonuses only where explicitly provided",
+      "requiredEvidence": "Capology replay/official"
+    },
+    {
+      "canonicalField": "agentName",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "CAPOLOGY": "NOT_AVAILABLE",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "not in any snapshot",
+      "requiredEvidence": "Transfermarkt replay or cited source"
+    },
+    {
+      "canonicalField": "injuryHistory",
+      "globalStatus": "NOT_VERIFIED",
+      "providerStatuses": {
+        "TRANSFERMARKT": "NOT_VERIFIED",
+        "SOFASCORE": "NOT_AVAILABLE",
+        "API_FOOTBALL": "DOCUMENTED_ONLY",
+        "MANUAL_OFFICIAL": "VERIFIED_CONDITIONAL"
+      },
+      "blockingReason": "no injury data in snapshots",
+      "requiredEvidence": "Transfermarkt replay or cited source"
+    }
+  ],
+  "reportOnlyNote": "Financial/transfer authority order reported in s9-verification-eligibility.json; S9 engine unchanged."
+}

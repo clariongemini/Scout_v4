@@ -1,0 +1,146 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-openfootball-extraction",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "mode": "OFFICIAL_OPENFOOTBALL_DATASET_REPLAY",
+  "datasetSource": "https://github.com/openfootball/players and https://github.com/openfootball/football.json (official)",
+  "licenseNote": "openfootball datasets are public-domain (CC0) per repository LICENSE.md",
+  "scope": "identity / team / competition / history only; no match-performance statistics claimed",
+  "playerIdentityEvidence": [
+    {
+      "player": "Gianluigi Donnarumma",
+      "sourceFile": "raw/openfootball/italy.players.txt",
+      "matchedRows": [
+        {
+          "name": "Gianluigi Donnarumma",
+          "position": "G",
+          "height": 1.96,
+          "dob": "25 Feb 1999",
+          "birthplace": "Castellammare di Stabia"
+        }
+      ],
+      "matchCount": 1,
+      "matchMethod": "exact normalized full-name equality"
+    },
+    {
+      "player": "Mauro Icardi",
+      "sourceFile": "raw/openfootball/argentina.players.txt",
+      "matchedRows": [
+        {
+          "name": "Mauro Icardi",
+          "position": "F",
+          "height": 1.81,
+          "dob": "19 Feb 1993",
+          "birthplace": "Rosario"
+        }
+      ],
+      "matchCount": 1,
+      "matchMethod": "exact normalized full-name equality"
+    }
+  ],
+  "seasonMatchEvidence": {
+    "competition": "English Premier League 2023/24",
+    "matchesCount": 380,
+    "sampleMatches": [
+      {
+        "competition": "English Premier League 2023/24",
+        "round": "Matchday 1",
+        "date": "2023-08-11",
+        "team1": "Burnley FC",
+        "team2": "Manchester City FC",
+        "score_ht": [
+          0,
+          2
+        ],
+        "score_ft": [
+          0,
+          3
+        ]
+      },
+      {
+        "competition": "English Premier League 2023/24",
+        "round": "Matchday 1",
+        "date": "2023-08-12",
+        "team1": "Arsenal FC",
+        "team2": "Nottingham Forest FC",
+        "score_ht": [
+          2,
+          0
+        ],
+        "score_ft": [
+          2,
+          1
+        ]
+      },
+      {
+        "competition": "English Premier League 2023/24",
+        "round": "Matchday 1",
+        "date": "2023-08-12",
+        "team1": "AFC Bournemouth",
+        "team2": "West Ham United FC",
+        "score_ht": [
+          0,
+          0
+        ],
+        "score_ft": [
+          1,
+          1
+        ]
+      },
+      {
+        "competition": "English Premier League 2023/24",
+        "round": "Matchday 1",
+        "date": "2023-08-12",
+        "team1": "Brighton & Hove Albion FC",
+        "team2": "Luton Town FC",
+        "score_ht": [
+          1,
+          0
+        ],
+        "score_ft": [
+          4,
+          1
+        ]
+      },
+      {
+        "competition": "English Premier League 2023/24",
+        "round": "Matchday 1",
+        "date": "2023-08-12",
+        "team1": "Everton FC",
+        "team2": "Fulham FC",
+        "score_ht": [
+          0,
+          0
+        ],
+        "score_ft": [
+          0,
+          1
+        ]
+      }
+    ],
+    "lineupsOrSquads": "NOT_AVAILABLE in football.json en.1.json (match result files contain teams + score only)"
+  },
+  "fieldClassification": {
+    "player_name": "VERIFIED_AVAILABLE",
+    "player_position": "VERIFIED_AVAILABLE",
+    "player_height": "VERIFIED_AVAILABLE",
+    "player_dob": "VERIFIED_AVAILABLE",
+    "player_birthplace": "VERIFIED_CONDITIONAL",
+    "player_nationality": "VERIFIED_CONDITIONAL (implied by file location, not an explicit field)",
+    "team_identity": "VERIFIED_AVAILABLE",
+    "competition": "VERIFIED_AVAILABLE",
+    "match_date": "VERIFIED_AVAILABLE",
+    "match_score": "VERIFIED_AVAILABLE",
+    "lineup_or_squad": "NOT_AVAILABLE (in this file)",
+    "nationality_explicit": "NOT_AVAILABLE as explicit field",
+    "historical_team_membership": "NOT_AVAILABLE (files are snapshots without membership dates)",
+    "advanced_performance_statistics": "NOT_AVAILABLE"
+  },
+  "rawFiles": {
+    "italy": "raw/openfootball/italy.players.txt",
+    "argentina": "raw/openfootball/argentina.players.txt",
+    "france": "raw/openfootball/france.players.txt",
+    "england": "raw/openfootball/england.players.txt",
+    "englandSeason": "raw/openfootball/en.1.json"
+  }
+}

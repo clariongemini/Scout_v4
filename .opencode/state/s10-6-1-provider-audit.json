@@ -1,0 +1,15 @@
+{
+  "suite": "S10",
+  "phase": "s10-6-1-provider-field-coverage-evidence-audit",
+  "mode": "CONTROLLED_DATA-COVERAGE_VERIFICATION",
+  "status": "EVIDENCE_AUDIT_COMPLETE",
+  "statusDetail": "Real-data field coverage proven from committed snapshots and official open datasets; honest 0-row reporting for Transfermarkt/Capology; no production code changed.",
+  "sourceCodeChanged": false,
+  "networkRequestsMade": 9,
+  "networkRequestsDetail": "9 official open-dataset downloads cached in raw/: raw/statsbomb (events, lineups, matches, three-sixty=404/Not found) + raw/openfootball (argentina/england/france/italy.players.txt, en.1.json). No live provider endpoints were hit.",
+  "implementationStarted": false,
+  "recommendation": "PROCEED_TO_PROVIDER_PORTFOLIO_FINALIZATION",
+  "reason": "Real coverage verified for the only automated primary (Sofascore, ~18 fields); StatsBomb/OpenFootball give supplementary event/identity coverage (independence weight 0 until proven); FotMob + Understat remain MANUAL_REVIEW_ONLY; API-Football + football-data.org remain DOCUMENTED_ONLY (no key/free-tier limits). Transfermarkt/Capology report an honest 0 real rows (no repo data, nothing inferred) - the currently absent transfer/contract/money coverage is a documented gap that does not block finalization because financial/transfer authority is REPORT-ONLY in S9 and the gap is flagged to be handled at portfolio stage.",
+  "evidenceRef": ".opencode/evidence/s10/s10-6-1/",
+  "manifestRef": ".opencode/evidence/s10/s10-6-1/manifest.json"
+}

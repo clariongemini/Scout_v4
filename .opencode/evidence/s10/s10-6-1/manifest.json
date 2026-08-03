@@ -1,0 +1,130 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-manifest",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "files": [
+    {
+      "path": "provider-field-coverage-matrix.json",
+      "sha256": "4652f7b0b008e996101bbab7e1b37c33d7ab39e16d8198711bd8c6045c66ac4a",
+      "sizeBytes": 14100,
+      "evidenceOrigin": "derived",
+      "generationMethod": "composite_extract.py reading real extraction evidence + S10.1/S10.3/S10.6 committed evidence",
+      "runtimeOrReplay": "derived"
+    },
+    {
+      "path": "real-sample-values.json",
+      "sha256": "61fb3912520dd8f5e770064ba474d0770c43fd39da7772ca9f233fa72d5e5840",
+      "sizeBytes": 20140,
+      "evidenceOrigin": "derived",
+      "generationMethod": "composite_extract.py reading sofascore/statsbomb/openfootball/fotmob evidence",
+      "runtimeOrReplay": "derived"
+    },
+    {
+      "path": "sofascore-extraction-evidence.json",
+      "sha256": "9e76bd25402315d62ac1415ada03ef7e01da3856cf4831eefd92ee3a938cd0c7",
+      "sizeBytes": 26761,
+      "evidenceOrigin": "replay",
+      "generationMethod": "sofascore_extract.py replaying .scraped/ real snapshots",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "statsbomb-open-data-evidence.json",
+      "sha256": "65a0fd6265916550833fcbe369b606510ddea25b7af18df8907cf3bcfcb741c5",
+      "sizeBytes": 420443,
+      "evidenceOrigin": "replay",
+      "generationMethod": "statsbomb_extract.py replaying official StatsBomb open-data files in raw/statsbomb/",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "openfootball-evidence.json",
+      "sha256": "2c1488ec4b4fd1087475a443e6f21a96d2dbf11cfb894aaaccefe96f22cb5c28",
+      "sizeBytes": 4267,
+      "evidenceOrigin": "replay",
+      "generationMethod": "openfootball_extract.py replaying official openfootball files in raw/openfootball/",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "fotmob-existing-probe-replay.json",
+      "sha256": "d1974adf5e48eec94862bfa6fa15f297abe1e04f7e3953f017a09b1a749bdb04",
+      "sizeBytes": 14821,
+      "evidenceOrigin": "replay",
+      "generationMethod": "replay_extract.py reading committed S10.2 fotmob evidence",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "understat-policy-stop-evidence.json",
+      "sha256": "19e0a3027ba978e3a501ff0ac47ffe9524169dd413d6479c35972146a87aa7e1",
+      "sizeBytes": 1233,
+      "evidenceOrigin": "replay",
+      "generationMethod": "replay_extract.py reading committed S10.6 understat evidence",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "documented-only-sources.json",
+      "sha256": "d8c7530f4fd052a2e1fcfa2764c3b9c347953e2ac25143c8ea4a32de572c9420",
+      "sizeBytes": 9151,
+      "evidenceOrigin": "replay",
+      "generationMethod": "replay_extract.py reading committed S10.3 evidence",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "s9-verification-eligibility.json",
+      "sha256": "22815c35d5b045203beb54ff4754a4e101860960dd050117186b10bb9ba63173",
+      "sizeBytes": 3702,
+      "evidenceOrigin": "derived",
+      "generationMethod": "composite_extract.py reading S10.1 registry + S10.3",
+      "runtimeOrReplay": "derived"
+    },
+    {
+      "path": "unavailable-field-gaps.json",
+      "sha256": "5cdb0865d3847822f65347f603098bcc124ce038ac9c5a680f7ead69d6343a15",
+      "sizeBytes": 6180,
+      "evidenceOrigin": "derived",
+      "generationMethod": "composite_extract.py reading real extraction + registry",
+      "runtimeOrReplay": "derived"
+    },
+    {
+      "path": "transfermarkt-evidence.json",
+      "sha256": "2301f4facecb8c9f451b058c630590a5e8fd421dc5069c0be73ec672a2d5be5a",
+      "sizeBytes": 975,
+      "evidenceOrigin": "replay",
+      "generationMethod": "replay_extract.py scanning repository for Transfermarkt data",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "capology-evidence.json",
+      "sha256": "f578f709df0bd78dd0abd1522b95b42c6e4e02d09722581de3d76d25638ab273",
+      "sizeBytes": 1060,
+      "evidenceOrigin": "replay",
+      "generationMethod": "replay_extract.py scanning repository for Capology data",
+      "runtimeOrReplay": "replay"
+    },
+    {
+      "path": "provider-data-coverage-report.md",
+      "sha256": "c52c51b43b47d0c788df9f2806ec0d279f289c299b122d12aadb0e638d16ef6a",
+      "sizeBytes": 9358,
+      "evidenceOrigin": "derived",
+      "generationMethod": "report generation from all evidence files",
+      "runtimeOrReplay": "derived"
+    }
+  ],
+  "validation": {
+    "jsonParseValid": true,
+    "jsonParseDetails": {
+      "provider-field-coverage-matrix.json": true,
+      "real-sample-values.json": true,
+      "sofascore-extraction-evidence.json": true,
+      "statsbomb-open-data-evidence.json": true,
+      "openfootball-evidence.json": true,
+      "fotmob-existing-probe-replay.json": true,
+      "understat-policy-stop-evidence.json": true,
+      "documented-only-sources.json": true,
+      "s9-verification-eligibility.json": true,
+      "unavailable-field-gaps.json": true,
+      "transfermarkt-evidence.json": true,
+      "capology-evidence.json": true
+    },
+    "secretsDetected": false,
+    "secretHits": []
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-documented-only-sources",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "mode": "DOCUMENTATION_ONLY (no live verification)",
+  "sources": [
+    {
+      "provider": "API_FOOTBALL",
+      "classification": "DOCUMENTED_ONLY",
+      "usableNow": false,
+      "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS; adapter deferred (S10.4 CANCELLED)",
+      "rows": [
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "dateOfBirth",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "height",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "weight",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "position",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "citizenship",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "club",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "shirtNumber",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "matchAppearances",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "minutesPlayed",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "goals",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "assists",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "yellowCards",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "redCards",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "passesCompleted",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "passAttempts",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "tackles",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "interceptions",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "shotsOnTarget",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "shotsTotal",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "dribbles",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "marketValue",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "contractExpiry",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "injuryHistory",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        },
+        {
+          "provider": "API_FOOTBALL",
+          "canonicalField": "transferHistory",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "PRODUCT_CONSTRAINT_NO_API_KEYS"
+        }
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "classification": "DOCUMENTED_ONLY",
+      "usableNow": false,
+      "reason": "free tier lacks per-player season stats; paid deep-squad plans only",
+      "rows": [
+        {
+          "provider": "FOOTBALL_DATA_ORG",
+          "canonicalField": "league/competition",
+          "documentationStatus": "DOCUMENTED",
+          "liveVerification": "NOT_RUN",
+          "evidenceStatus": "DOCUMENTED_ONLY",
+          "usableNow": false,
+          "reason": "free tier lacks per-player season stats; retained as league/competition normalization reference only"
+        }
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "classification": "open-dataset event reference only",
+      "note": "identity/bio fields NONE; no stable per-player numeric ID; custom StatsBomb Public Data User Agreement (SPDX NOASSERTION), commercial use REQUIRES_LICENSE_REVIEW (S10.3)"
+    }
+  ],
+  "evidenceFiles": [
+    ".opencode/evidence/s10/s10-3/recommendation.json",
+    ".opencode/evidence/s10/s10-3/canonical-coverage-matrix.json"
+  ]
+}

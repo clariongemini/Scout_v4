@@ -1,0 +1,38 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-understat-policy-stop-proof",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "mode": "EXISTING_POLICY_STOP_REPLAY",
+  "dataRequestCount": 0,
+  "robotsRequestCount": 1,
+  "playerFieldsVerified": 0,
+  "automationStatus": "PROHIBITED",
+  "operationalStatus": "MANUAL_REVIEW_ONLY",
+  "robotsEvidence": {
+    "userAgent": "*",
+    "disallow": "/",
+    "siteWideDisallow": true,
+    "sourceFile": ".opencode/evidence/s10/s10-6/understat-policy-assessment.json"
+  },
+  "playerFields": [],
+  "speculativeFields": {
+    "declaration": "The following are POTENTIAL_FIELD_FROM_PUBLIC_REPUTATION with status NOT_EVIDENCE; they are NOT verified player data and are listed only to record their non-evidence status.",
+    "fields": [
+      {
+        "field": "xG",
+        "status": "NOT_EVIDENCE",
+        "reason": "no player data fetched"
+      },
+      {
+        "field": "xA",
+        "status": "NOT_EVIDENCE",
+        "reason": "no player data fetched"
+      }
+    ]
+  },
+  "evidenceFiles": [
+    ".opencode/evidence/s10/s10-6/understat-policy-assessment.json",
+    ".opencode/evidence/s10/s10-6/understat-live-probe.json",
+    ".opencode/evidence/s10/s10-6/understat-access-assessment.json"
+  ]
+}

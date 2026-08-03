@@ -1,0 +1,33 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-6-1-transfermarkt-evidence",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "repositoryEvidenceFound": false,
+  "evidenceMethod": "NOT_VERIFIED",
+  "players": [],
+  "verifiedFields": [],
+  "manualOnlyFields": [],
+  "notVerifiedFields": [
+    "currentClub",
+    "contractExpiry",
+    "marketValue",
+    "marketValueDate",
+    "transferFrom",
+    "transferTo",
+    "transferDate",
+    "transferType",
+    "transferFee",
+    "injuryType",
+    "injuryStart",
+    "injuryEnd",
+    "agentName",
+    "trophies",
+    "careerHistory",
+    "preferredFoot"
+  ],
+  "automationEligibility": "NOT_ELIGIBLE",
+  "confidenceEligibility": "NO_AUTOMATED_CONFIDENCE (weight 0 until compliance+independence approved)",
+  "sourceFiles": [],
+  "realRows": 0,
+  "realRowsReason": "no existing Transfermarkt repository data/snapshot/script/row found in this repo; no new automated scraping performed; no fabricated snapshot; values not inferred from memory"
+}
