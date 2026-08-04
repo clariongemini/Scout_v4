@@ -50,7 +50,7 @@ Sistem üzerindeki 2 sayfalık A4 rapor görünümü (`/reports/[id]`), bu geli�
 | **Cache / Rate Limit**| **Upstash Redis** | Render isteklerini limitleme ve replay atağı engelleme |
 | **Render Engine** | **Playwright / Chromium** | Sunucu tarafında A4 PDF/PNG oluşturma (Lokal render için; scraping bypass kesinlikle uygulanmaz) |
 | **Validasyon** | **Zod v4** | API istek ve çevre değişkenleri validasyonu |
-| **Test Runner** | **Playwright Test** | Unit, Provider ve Render testleri (Baseline: 399, S11.6C: 402, S11.7/S11.8 Güncel: 407/407 PASS; Jest kullanılmaz) |
+| **Test Runner** | **Playwright Test** | Unit, Provider ve Render testleri (Baseline: 399, S11.6C: 402, S11.7/S11.8 Güncel: 409/409 PASS; Jest kullanılmaz) |
 | **Deploy** | **Vercel & Docker** | Konteyner veya serverless ortam desteği |
 
 ---
@@ -212,7 +212,7 @@ Scout/
 │       ├── dossier.ts             # S11.1 CanonicalPlayerDossier & CanonicalFieldValue<T> (Alan seviyesinde provenance)
 │       ├── provider.ts            # Provider mimarisi tipleri
 │       └── report.ts              # PlayerDataJson (Tek Sözleşme / Contract DTO)
-├── tests/                         # Otomatik Testler (Playwright Test Runner - 407 Test Pass)
+├── tests/                         # Otomatik Testler (Playwright Test Runner - 409 Test Pass)
 │   ├── e2e/                       # Playwright End-to-End testleri (tests/e2e/playwright.config.ts)
 │   ├── providers/                 # Provider mimarisi birim & uyumluluk testleri
 │   ├── render/                    # Render API testleri

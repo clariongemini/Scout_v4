@@ -250,7 +250,7 @@ Canonical Projection         Legacy PlayerDataJson
 - [x] **S11.6 — Legacy Fallback Isolation** ✅ — `src/lib/report-data/report-source.ts` modül seviyesinde `@module LEGACY_FALLBACK_ISOLATED` olarak izole edildi; kanonik pipeline bu modülü import etmez (statik izolasyon doğrulandı).
 - [x] **S11.6C — Pre-Cutover Contract Consistency Audit** ✅ — `tests/providers/conformance/s11-consistency.spec.ts` ile yayınlama projeksiyonu, depolama, statik izolasyon ve `UNAVAILABLE` semantik dönüşüm doğrulandı (**402/402 TEST PASS**).
 - [x] **S11.7 — Cutover (Geçiş)** ✅ — `CANONICAL_REPORT_PIPELINE_ENABLED=true` ile `runCanonicalCutover()` aktif; allowlist filtresi ve safe legacy fallback doğrulandı. Kanıt: `.opencode/evidence/s11/s11-7-cutover/manifest.json`.
-- [x] **S11.8 — Real Player Evidence & Parity Audit** ✅ — Donnarumma (`824509`) ve Icardi (`233114`) için gerçek snapshot verileri ile parite ve doğruluk manifesti doğrulandı. Kanıt: `.opencode/evidence/s11/s11-8a-parity/manifest.json` (**407/407 TEST PASS**).
+- [x] **S11.8 — Real Player Evidence & Parity Audit** ✅ — Donnarumma (`824509`) ve Icardi (`233114`) için gerçek snapshot verileri ile parite ve doğruluk manifesti doğrulandı. Kanıt: `.opencode/evidence/s11/s11-8a-parity/manifest.json` (**409/409 TEST PASS**).
 
 ---
 
