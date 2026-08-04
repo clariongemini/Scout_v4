@@ -23,7 +23,8 @@ export interface ContractDetail {
   weeklyWage?: string
   releaseClause?: string
   extensionOption?: boolean
-  agent?: string
+  /** null = not observed / unavailable; never 'N/A' in domain layer */
+  agent?: string | null
   agentCommission?: string
   signingDate?: string
   contractLength?: string
@@ -62,8 +63,10 @@ export interface ClubHistoryItem {
   fromYear: string
   toYear?: string
   appearances: number
-  goals: number
-  assists: number
+  /** null = not observed / unavailable; 0 = verified zero */
+  goals: number | null
+  /** null = not observed / unavailable; 0 = verified zero */
+  assists: number | null
   feeRaw?: string
   feeNum?: number
   logoUrl?: string
@@ -79,11 +82,16 @@ export interface NationalTeamItem {
 export interface FinancialAnalysis {
   marketValue: string
   maxMarketValue: string
-  estimatedFee: string
-  minFee: string
-  ceiling: string
-  floor: string
-  mv12months: string
+  /** null = no evidence-backed transfer fee data; never formula-derived */
+  estimatedFee: string | null
+  /** null = no evidence-backed transfer fee data */
+  minFee: string | null
+  /** null = no evidence-backed valuation model */
+  ceiling: string | null
+  /** null = no evidence-backed valuation model */
+  floor: string | null
+  /** null = no evidence-backed 12-month projection */
+  mv12months: string | null
   wagePA: string
   releaseClause: string
   mvHistory: MvHistoryItem[]
@@ -248,7 +256,8 @@ export interface PlayerDataJson {
   citizenship: string[]
   position: string
   positions: string[]
-  shirtNumber: number
+  /** null = not observed / unavailable; 0 is a valid shirt number only if evidence-backed */
+  shirtNumber: number | null
   team: string
   league: string
   agent?: string
@@ -273,7 +282,8 @@ export interface PlayerDataJson {
   shotmap: ShotmapPoint[]
   actions: ActionPoint[]
   mvHistory: MvHistoryItem[]
-  trophies: Trophy[]
+  /** null = not observed; [] = verified empty from evidence source */
+  trophies: Trophy[] | null
   strengths: string[]
   weaknesses: string[]
   transferRecommendation: string
@@ -284,10 +294,10 @@ export interface PlayerDataJson {
   nextMatch?: NextMatch
   sourceUrls?: Record<string, string>
   rawDataHashes?: string[]
-  positionsPlayed?: PositionPlayed[]
-  roleFit?: RoleFitItem[]
-  transferHistory?: TransferItem[]
-  nationalTeamLevels?: NationalTeamLevel[]
+  positionsPlayed?: PositionPlayed[] | null
+  roleFit?: RoleFitItem[] | null
+  transferHistory?: TransferItem[] | null
+  nationalTeamLevels?: NationalTeamLevel[] | null
   contractDetail?: ContractDetail
   qaStatus?: { label: string; status: 'pass' | 'warn' | 'fail' }[]
 }

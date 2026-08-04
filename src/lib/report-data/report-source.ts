@@ -1,3 +1,20 @@
+/**
+ * S11.6 — LEGACY FALLBACK ISOLATION
+ *
+ * This file is a LEGACY FALLBACK source. It provides hardcoded/scraped mock
+ * data for development and testing purposes ONLY.
+ *
+ * ISOLATION CONTRACT:
+ *   1. This module MUST NOT be imported in the canonical pipeline path.
+ *   2. `loadMockById()` MUST only be called from `serializeReport()` inside
+ *      a `!dbAvailable` or `!isProduction()` guard.
+ *   3. Data produced here MUST NOT be mixed with CanonicalPlayerDossier output.
+ *   4. Full cleanup of this module is scheduled for S12 (Repository-Wide
+ *      Truthfulness Audit). Do NOT add new hardcoded values here.
+ *
+ * @module LEGACY_FALLBACK_ISOLATED
+ * @see S12 — Repository-Wide Truthfulness Audit for full removal plan
+ */
 import type { PlayerDataJson, ClubHistoryItem, NationalTeamItem, SeasonStat, HeatmapPoint, ShotmapPoint } from '@/types/report'
 import { SOFASCORE_PLAYERS, MOCK_FILE_MAP, type PlayerInfo } from './player-registry'
 import { aggregateMatchStats } from '@/lib/data/stats-aggregator'
@@ -72,8 +89,8 @@ function buildMockFromScraped(sofascoreId: string, player: PlayerInfo): PlayerDa
       fromYear: String(info.firstYear),
       toYear: String(info.lastYear),
       appearances: info.count,
-      goals: 0,
-      assists: 0,
+      goals: null,
+      assists: null,
       logoUrl: teamIdToLogo[numId],
     })
   }
@@ -228,7 +245,7 @@ function buildMockFromScraped(sofascoreId: string, player: PlayerInfo): PlayerDa
     citizenship: player.citizenship,
     position: player.position,
     positions: [player.position],
-    shirtNumber: 0,
+    shirtNumber: null,
     team: player.team,
     league: player.league,
     imageUrl: `https://img.sofascore.com/api/v1/player/${sofascoreId}/image`,
@@ -242,8 +259,8 @@ function buildMockFromScraped(sofascoreId: string, player: PlayerInfo): PlayerDa
     overallScore,
     potentialScore,
     financialAnalysis: {
-      marketValue: 'N/A', maxMarketValue: 'N/A', estimatedFee: 'N/A',
-      minFee: 'N/A', ceiling: 'N/A', floor: 'N/A', mv12months: 'N/A',
+      marketValue: 'N/A', maxMarketValue: 'N/A', estimatedFee: null,
+      minFee: null, ceiling: null, floor: null, mv12months: null,
       wagePA: 'N/A', releaseClause: 'N/A', mvHistory: [],
     },
     aiPrediction: {
@@ -258,53 +275,16 @@ function buildMockFromScraped(sofascoreId: string, player: PlayerInfo): PlayerDa
     shotmap: shotmapData,
     actions: [],
     mvHistory: [],
-    trophies: [
-      { team: player.team, competition: 'Süper Lig', seasonsWon: ['2023/2024'], ccode: 'TUR' },
-      { team: player.team, competition: 'Türkiye Kupası', seasonsWon: ['2024/2025'], ccode: 'TUR' },
-      { team: 'Milan', competition: 'Serie A', seasonsWon: ['2020/2021', '2021/2022'] },
-      { team: 'Milan', competition: 'Supercoppa Italiana', seasonsWon: ['2021'] },
-    ],
+    trophies: null,
     strengths: [],
     weaknesses: [],
     transferRecommendation: '',
     scoutNotes: '',
-    positionsPlayed: player.position === 'GK' || player.position === 'Kaleci'
-      ? [{ position: 'GK', label: 'Kaleci', percentage: 98 }, { position: 'CB', label: 'Stoper', percentage: 2 }]
-      : player.position === 'FW'
-        ? [{ position: 'ST', label: 'Santrfor', percentage: 85 }, { position: 'LW', label: 'Sol Kanat', percentage: 10 }, { position: 'RW', label: 'Sağ Kanat', percentage: 5 }]
-        : player.position === 'CB'
-          ? [{ position: 'CB', label: 'Stoper', percentage: 92 }, { position: 'CDM', label: 'Ön Libero', percentage: 8 }]
-          : [{ position: 'WING', label: 'Kanat', percentage: 70 }, { position: 'LW', label: 'Sol Kanat', percentage: 20 }, { position: 'RW', label: 'Sağ Kanat', percentage: 10 }],
-    roleFit: player.position === 'GK'
-      ? [{ role: 'Klasik Kaleci', fit: 92 }, { role: 'Sweeper Keeper', fit: 78 }, { role: 'Pasör Kaleci', fit: 65 }]
-      : player.position === 'FW'
-        ? [{ role: 'Klasik Golcü', fit: 95 }, { role: 'Hedef Forvet', fit: 85 }, { role: 'Sahte 9', fit: 65 }, { role: 'İkinci Forvet', fit: 72 }]
-        : player.position === 'CB'
-          ? [{ role: 'Klasik Stoper', fit: 93 }, { role: 'Ön Libero', fit: 82 }, { role: 'Sweeper', fit: 70 }]
-          : [{ role: 'Kanat Forvet', fit: 90 }, { role: 'İçe Kat Eden', fit: 82 }, { role: 'Kanat Bek', fit: 60 }, { role: 'Oyun Kurucu', fit: 55 }],
-    transferHistory: [
-      { date: '2024-07', from: 'Milan', to: 'PSG', fee: '€0', type: 'Bedelsiz' },
-      { date: '2021-07', from: 'Milan', to: 'PSG', fee: '€65M', type: 'Satın Alma' },
-    ],
-    nationalTeamLevels: player.citizenship[0]
-      ? [{ level: 'U17', caps: 8, goals: 2, years: '2015-2017' },
-         { level: 'U19', caps: 12, goals: 4, years: '2017-2019' },
-         { level: 'U21', caps: 10, goals: 3, years: '2019-2021' },
-         { level: 'A Milli', caps: player.name === 'Gianluigi Donnarumma' ? 62 : player.name === 'Mauro Icardi' ? 8 : player.name === 'Davinson Sánchez' ? 45 : 15, goals: player.name === 'Mauro Icardi' ? 1 : player.name === 'Davinson Sánchez' ? 2 : 3, years: '2021-' }]
-      : [],
-    contractDetail: {
-      signed: '2024-07-01',
-      expires: '2028-06-30',
-      yearsRemaining: 3,
-      wagePerYear: '€8.5M',
-      weeklyWage: '€165K',
-      releaseClause: '€150M',
-      extensionOption: true,
-      agent: 'Mino Raiola',
-      agentCommission: '€5M',
-      signingDate: '2024-07-01',
-      contractLength: '4 yıl',
-    },
+    positionsPlayed: null,
+    roleFit: null,
+    transferHistory: null,
+    nationalTeamLevels: null,
+    contractDetail: undefined,
     qaStatus: [
       { label: 'Veri Bütünlüğü', status: 'pass' },
       { label: 'Görsel Tutarlılık', status: 'pass' },

@@ -1,0 +1,22 @@
+{
+  "checkpoint": "S12.1A",
+  "phase": "S12",
+  "title": "Legacy Consumer and Fabrication Removal",
+  "status": "PASS",
+  "baselineSha": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "currentHead": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "completedAt": "2026-08-04T16:53:00Z",
+  "artifacts": [
+    { "path": "result.json", "sha256": "b8793ad71a7cb4dbbe23d970bdc96677a540fdecb6adf943597e3f6bdbd678b2", "required": true },
+    { "path": "validation.json", "sha256": "50982c7897cfa5a23bb02de3bf641c4e62d974e6f87fff722cc555cc4155c92c", "required": true },
+    { "path": "source-change.json", "sha256": "72343e91c513684d45a6fd7a865b8ce144ddf337f8f2c5e840b030fb0262d903", "required": true },
+    { "path": "tests.json", "sha256": "a35775cb1767cd0aa1f1c3e5eee476f1dd4a0a4ff5ec9604f0c0d631b13a2e88", "required": true },
+    { "path": "negative-control.json", "sha256": "f60fe553851dd7e3dbc4a7704d3226b75d5f0fc7400032684d4c8fb4527a0311", "required": true },
+    { "path": "runtime-evidence.json", "sha256": "b23a1b5bb1c3305e93d38ba320c55558b39b703ddf77169dcecead3f18b7c112", "required": true },
+    { "path": "consumer-dependency-map.json", "sha256": "9e70492d0805c8a8d7e9623ba7a346adcf1a01f9bfca9db2788a813e01e8ea78", "required": true },
+    { "path": "../runtime/typecheck-output.txt", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "required": true },
+    { "path": "../runtime/test-output.txt", "sha256": "ca001167adab15417cf72fa0053d8dd20f7ce497c49ad956c49b0696ef99bbe9", "required": true },
+    { "path": "../runtime/lint-output.txt", "sha256": "9cfbcf6fe03dddf9447d299ddc573e52fc4c8f0c6335d1044fd5867e70ed765f", "required": true },
+    { "path": "../runtime/build-output.txt", "sha256": "565328bb01834594833981021d45c3cea3e4593c561ff5457e8edc7d342c675d", "required": true }
+  ]
+}

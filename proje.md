@@ -50,7 +50,7 @@ Sistem üzerindeki 2 sayfalık A4 rapor görünümü (`/reports/[id]`), bu geli�
 | **Cache / Rate Limit**| **Upstash Redis** | Render isteklerini limitleme ve replay atağı engelleme |
 | **Render Engine** | **Playwright / Chromium** | Sunucu tarafında A4 PDF/PNG oluşturma (Lokal render için; scraping bypass kesinlikle uygulanmaz) |
 | **Validasyon** | **Zod v4** | API istek ve çevre değişkenleri validasyonu |
-| **Test Runner** | **Playwright Test** | Unit, Provider ve Render testleri (Baseline: 399, S11.6C: 402, S11.7/S11.8 Güncel: 409/409 PASS; Jest kullanılmaz) |
+| **Test Runner** | **Playwright Test** | Unit, Provider ve Render testleri (Baseline: 399, S11.6C: 402, S11.7/S11.8: 409, S12.1 Güncel: 414/414 PASS; Jest kullanılmaz) |
 | **Deploy** | **Vercel & Docker** | Konteyner veya serverless ortam desteği |
 
 ---
@@ -212,7 +212,7 @@ Scout/
 │       ├── dossier.ts             # S11.1 CanonicalPlayerDossier & CanonicalFieldValue<T> (Alan seviyesinde provenance)
 │       ├── provider.ts            # Provider mimarisi tipleri
 │       └── report.ts              # PlayerDataJson (Tek Sözleşme / Contract DTO)
-├── tests/                         # Otomatik Testler (Playwright Test Runner - 409 Test Pass)
+├── tests/                         # Otomatik Testler (Playwright Test Runner - 414 Test Pass)
 │   ├── e2e/                       # Playwright End-to-End testleri (tests/e2e/playwright.config.ts)
 │   ├── providers/                 # Provider mimarisi birim & uyumluluk testleri
 │   ├── render/                    # Render API testleri
@@ -349,93 +349,37 @@ UPSTASH_REDIS_REST_TOKEN=your-redis-token
 ### 10.2. Kurulum ve Yerel Geliştirme Komutları
 
 ```bash
-# 1. Bağımlılıkları yükleyin
-npm install
-
-# 2. Geliştirme sunucusunu başlatın (http://localhost:3000)
-npm run dev
-
-# 3. TypeScript tip kontrolü yapın
-npx tsc --noEmit
-
-# 4. ESLint ile kod kalitesini denetleyin
-npm run lint
-
-# 5. Production build oluşturun ve derleme testini doğrulayın
-npm run build
-```
-
-### 10.3. Testleri Çalıştırma (Playwright Test Runner)
-
-Projede test runner olarak kanonik `@playwright/test` kullanılır (Jest kullanılmaz):
-
-```bash
-# 1. Kök seviyesindeki unit, provider ve render testlerini çalıştırın (399/399 PASS)
-npm test
-
-# 2. E2E tarayıcı ve UI testlerini çalıştırın
-npm run test:e2e
-
-# 3. Tüm test paketini (Unit + E2E) sırayla çalıştırın
-npm run test:all
-
-# 4. Statik tip denetimini çalıştırın
-npx tsc --noEmit
-
-# 5. ESLint denetimi yapın
-npm run lint
-```
-
-### 10.4. Vercel veya Docker Üzerinde Dağıtım (Deployment)
-
-#### Vercel Deployment:
-Proje Vercel üzerinde tek tıkla canlıya alınabilir. `vercel.json` yapılandırması mevcuttur:
-```bash
-npx vercel --prod
-```
-
-#### Docker Dağıtımı:
-Proje kök dizinindeki `Dockerfile` ve `docker-compose.yml` kullanılarak konteynerize edilebilir:
-```bash
-# Docker imajını oluşturun me başlatın
-docker-compose up --build -d
-```
-
----
-
-## 11. Projedeki Tespit Edilen Eksiklikler ve Geliştirme Alanları
-
-Projenin kod tabanı, veritabanı şeması ve bileşenleri detaylı incelendiğinde öne çıkan teknik borçlar ve eksiklikler aşağıda özetlenmiştir:
-
-### 11.1. Veri Kaynağı ve Canlı Veri Çekme Eksiklikleri
+#### 11.1. Veri Kaynağı ve Canlı Veri Çekme Durumu
 - **Sabitlenmiş Oyuncu Listesi (Hardcoded Registry)**: `src/lib/report-data/player-registry.ts` dosyasında sadece 4 oyuncu (*233114, 566102, 824509, 904096*) eşlenmiştir. Veritabanında ve yerelde bulunmayan yeni bir oyuncu çağrıldığında runtime anında Sofascore'a gidip canlı veri çekme mekanizması bulunmamaktadır.
-- **Statik ve Hardcoded Fallback Verileri**: Sakatlık geçmişi, detaylı kontrat maddeleri, temsilci bilgisi ve kupa geçmişi Sofascore JSON verisinde bulunmadığında `report-source.ts` içerisinde hardcoded (örneğin Donnarumma ve Milan verileri) dönmektedir.
-- **Multi-Provider Mimarisi Entegrasyonu**: `src/lib/providers/` dizininde yazılmış olan ileri seviye adapter, normalizer, identity resolver ve conflict resolution katmanları `serializeReport()` ana akışına tam bağlanmamıştır.
+- **S12.1 Doğruluk Temizliği (Cleaned Legacy Fallback)**: S12.1 öncesinde `report-source.ts` içerisinde bulunan uydurma kupa geçmişi (`trophies: null`), Mino Raiola kontrat detayları (`contractDetail: undefined`), Donnarumma transfer geçmişi sızıntısı (`transferHistory: null`), sentetik milli takım caps'leri (`nationalTeamLevels: null`), uydurma pozisyon/rol skorları (`positionsPlayed: null`, `roleFit: null`), bilinmeyen forma numarası (`shirtNumber: null`), uydurma kulüp gol/asistleri (`goals/assists: null`) ve katsayıya dayalı finansal projeksiyonlar (`estimatedFee: null` vb.) tamamen temizlenmiş ve kanıtsız uydurma veriler `null` (UNAVAILABLE) semantiğine taşınmıştır.
+- **Multi-Provider Mimarisi Entegrasyonu**: `src/lib/providers/` dizininde yazılmış olan adapter, normalizer, identity resolver ve conflict resolution katmanları S11.7 ile controlled cutover modunda aktif hale getirilmiştir. Kalan entegrasyon açıkları kalıcı ilişkisel veritabanı saklaması (S16) ve dağıtık worker orkestrasyonudur (S17).
 
 ### 11.2. Güvenlik ve Kimlik Doğrulama (Auth) Eksiklikleri
-- **Web Rapor Sayfasında Oturum Kontrolü Yok**: `/api/render` API uç noktası HMAC ve API Key ile korunurken, `/reports/[id]` web rotasında yetkilendirme (Auth/Session) yoktur. `middleware.ts` sadece `/api/render` yolunu denetler; URL'yi bilen herkes rapora erişebilmektedir.
+- **Web Rapor Sayfasında Oturum Kontrolü Yok**: `/api/render` API uç noktası HMAC ve API Key ile korunurken, `/reports/[id]` web rotasında yetkilendirme (Auth/Session) yoktur. `middleware.ts` sadece `/api/render` yolunu denetler; URL'yi bilen herkes rapora erişebilmektedir (S18A kapsamında korunacaktır).
 
 ### 11.3. Otomasyon ve Otomatik Güncelleme Eksiklikleri
-- **Arka Plan İşçisi (Worker / Cron Job) Yok**: Sofascore veya diğer kaynaklardan periyodik veri çekip Supabase'e güncelleyen bir kuyruk (BullMQ/Redis) veya Cron görevi yoktur. Kazıma işlemleri `scripts/` altındaki betikler ile manuel yürütülmektedir.
+- **Arka Plan İşçisi (Worker / Cron Job) Yok**: Sofascore veya diğer kaynaklardan periyodik veri çekip Supabase'e güncelleyen bir kuyruk (BullMQ/Redis) veya Cron görevi yoktur. Kazıma işlemleri `scripts/` altındaki betikler ile manuel yürütülmektedir (S17 kapsamında eklenecektir).
 
 ### 11.4. Kullanıcı Deneyimi ve Arayüz (UI/UX) Eksiklikleri
-- **Çoklu Dil (i18n) Desteği Yok**: Rapor arayüzü ve etiketleri tamamen Türkçe kodlanmıştır. Uluslararası scouting kullanımı için İngilizce/İspanyolca dil seçeneği yoktur.
+- **Çoklu Dil (i18n) Desteği Yok**: Rapor arayüzü ve etiketleri tamamen Türkçe kodlanmıştır. Uluslararası scouting kullanımı için İngilizce/İspanyolca dil seçeneği yoktur (S21 kapsamında eklenecektir).
 - **Yüzen PDF İndir / Yazdır Butonu Yok**: Web görünümünde ekranın üstünde/yanında hızlı çıktı almayı sağlayan bir "PDF İndir" butonu yer almamaktadır.
 - **Next.js Error Boundary (`error.tsx`) Eksikliği**: `/reports/[id]/` altında bileşen render hatalarını yakalayan bir `error.tsx` sınır bileşeni eksiktir.
 
-### 11.5. DevOps, Test ve JSON API Eksiklikleri
-- **`package.json` Test Betiği**: S22A aşamasında `package.json` içerisine kanonik `"test"`, `"test:e2e"` ve `"test:all"` script'leri eklendi. Test runner olarak Playwright kullanılarak 399 adet unit, provider ve render testi sıfır hata ile geçmektedir.
-- **Public JSON API Uç Noktası Yok**: Ham `PlayerDataJson` verisini dış istemcilere dönen korumalı bir `GET /api/reports/[id]` JSON uç noktası bulunmamaktadır.
+### 11.5. DevOps, Test ve JSON API Durumu
+- **Otomatik Test Paketi (Playwright Test)**: S22A aşamasında 399 test ile oluşturulan tarihsel baz çizgi (baseline), S11.6C (402), S11.7/S11.8 (409) ve S12.1 doğrulaması sonrası **414/414 PASS** olarak yeşillenmiştir.
+- **Public JSON API Uç Noktası Yok**: Ham `PlayerDataJson` verisini dış istemcilere dönen korumalı bir `GET /api/reports/[id]` JSON uç noktası bulunmamaktadır (S18B kapsamında eklenecektir).
 
-### 11.6. Son Tamamlanan İcra Aşamaları (S10.8, S22A ve S11.0–S11.6)
+### 11.6. Son Tamamlanan İcra Aşamaları (S10.8, S22A, S11 ve S12.1)
 - **S10.8 — Soyut Depo Sınırları (Generic Persistence Ports)**: Domain bağımsız `AppendOnlyStore` ve `SnapshotStore` portları `src/lib/infrastructure/persistence/` altında eklendi.
-- **S22A — CI / Test Baz Çizgisi**: Kök `playwright.config.ts` ve `package.json` test komutları sabitlendi, macOS AppleDouble (`._*`) metadata dosyaları testlerden izole edildi. 399 test yeşillendi.
-- **S11.0 – S11.6 — Canonical Pipeline Shadow Mode Integration**:
+- **S22A — CI / Test Baz Çizgisi**: Kök `playwright.config.ts` ve `package.json` test komutları sabitlendi, macOS AppleDouble (`._*`) metadata dosyaları testlerden izole edildi. 399 testlik tarihsel baz çizgi doğrulandı.
+- **S11.0 – S11.8 — Canonical Pipeline & Controlled Cutover Integration**:
   - `src/types/dossier.ts`: Field-level provenance taşıyan `CanonicalFieldValue<T>` ve `CanonicalPlayerDossier` modelleri tanımlandı.
-  - `src/lib/providers/pipeline/observation-to-dossier.ts`: Gözlem verilerini canonical dossier'a çeviren saf projeksiyon motoru eklendi.
+  - `src/lib/providers/pipeline/observation-to-dossier.ts`: Gözlem verilerini canonical dossier'a çeviren projeksiyon motoru eklendi.
   - `src/lib/providers/pipeline/compatibility-projection.ts`: Canonical dossier'ı deterministik biçimde legacy `PlayerDataJson` DTO'suna çeviren uyumluluk projeksiyonu eklendi.
-  - `src/lib/serialize-report.ts`: `CANONICAL_REPORT_SHADOW_MODE=true` ile paralel gölge çalışma modu entegre edildi.
-  - `src/lib/report-data/report-source.ts`: Hardcoded mock fallback'ler `@module LEGACY_FALLBACK_ISOLATED` sözleşmesi ile kanonik akıştan izole edildi.
+  - `src/lib/serialize-report.ts`: Controlled cutover ve allowlist filtresi ile kanonik akış aktif hale getirildi (409 test pass).
+- **S12.0 & S12.1 — Truthfulness Inventory, Legacy Cleanup & Projection Enforcement**:
+  - S12.0 kapsamında 21 doğruluk bulgusu inventarize edildi.
+  - S12.1A & S12.1B ile kanıtsız uydurma veriler, katsayıya dayalı finansal iddialar ve semantik olarak hatalı placeholder'lar `null` (UNAVAILABLE) semantiği ile değiştirildi. Repository-wide tüketici bağımlılık haritası (`consumer-dependency-map.json`) ve runtime execution çıktılı evidence paketleri bağlandı (414 test pass).
 
 ---
 
@@ -498,4 +442,4 @@ export interface CitedManualObservation {
 2. **Veri Değiştirmek / Yeni Oyuncu Eklemek İçin**: `src/lib/report-data/player-registry.ts` dosyasına yeni Sofascore oyuncusunu ekleyin veya Supabase `v_report_full` view'ına yeni satır girin.
 3. **Grafik / Arayüz Düzenlemek İçin**: Sayfa 1 için `src/components/report/Page1.tsx`, Sayfa 2 için `src/components/report/Page2.tsx` ve ilgili `src/components/report/viz/` bileşenlerini düzenleyin.
 4. **PDF Çıktı Motorunu Test Etmek İçin**: `/api/render` adresine POST isteği gönderin veya tarayıcıda sayfa üzerindeki `Yazdır / PDF İndir` butonunu kullanın.
-5. **Testleri Çalıştırmak İçin**: `npm test` komutuyla 402 testi tek seferde çalıştırın.
+5. **Testleri Çalıştırmak İçin**: `npm test` komutuyla 414 testi tek seferde çalıştırın.

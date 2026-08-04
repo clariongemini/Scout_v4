@@ -1,0 +1,18 @@
+{
+  "checkpoint": "S12.1B",
+  "baselineSha": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "currentHead": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "productionSourceChanges": [
+    { "path": "src/lib/serialize-report.ts", "sha256": "fe2da8820c76a3bc5a0e72689e4c57f4cc90a93e0412357b9c434b2595d46289" },
+    { "path": "src/lib/providers/pipeline/compatibility-projection.ts", "sha256": "ba8cfafc44912f423730261ed428c3d3c0934737f460ac1da139f3a3e79ad5aa" }
+  ],
+  "testSourceChanges": [
+    { "path": "tests/unit/s12-negative-controls.spec.ts", "sha256": "1aa1cccd2827719c2977259db34b1aa46f205e48e3e9d4ae148e428b2cb3def1" }
+  ],
+  "documentationChanges": [
+    { "path": "proje.md", "sha256": "67ce789b4d4c33272b6d64f22ce1c7ade5a36aadde29ad386257acce7cb411c8" },
+    { "path": "yapılacaklar.md", "sha256": "77af882ae668fcf6c5559127fa70f66fc5bd41d6f9c01e6fcab13d117b95c332" }
+  ],
+  "configChanges": [],
+  "evidenceArtifactsCreated": []
+}

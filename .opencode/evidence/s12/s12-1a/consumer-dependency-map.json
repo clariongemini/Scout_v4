@@ -1,0 +1,274 @@
+{
+  "checkpoint": "S12.1A-1",
+  "auditTimestamp": "2026-08-04T16:43:00Z",
+  "auditScope": "Repository-wide search across src/ (components, lib, providers, render, types, supabase, scraping) and tests/ (unit, providers, render, e2e, conformance)",
+  "auditMethod": "grep -rn across src/ and tests/; manual AST & access-pattern null-safety inspection",
+  "fields": [
+    {
+      "field": "trophies",
+      "typeAfter": "Trophy[] | null",
+      "consumers": [
+        {
+          "path": "src/components/report/viz/TrophiesList.tsx",
+          "accessPattern": "length check then .slice().map()",
+          "nullSafe": true,
+          "note": "!trophies?.length guard at line 18 handles null safely"
+        },
+        {
+          "path": "src/components/report/Page1.tsx",
+          "accessPattern": "data.trophies ?? []",
+          "nullSafe": true,
+          "note": "?? [] coalesces null before passing to TrophiesList"
+        },
+        {
+          "path": "src/lib/serialize-report.ts",
+          "accessPattern": "safeJsonArray<Trophy>(row.trophies)",
+          "nullSafe": true,
+          "note": "safeJsonArray returns [] on null input — Sofascore enrichment path"
+        },
+        {
+          "path": "src/lib/report-data/report-source.ts",
+          "accessPattern": "trophies: null",
+          "nullSafe": true,
+          "note": "Legacy fallback returns null when unobserved"
+        },
+        {
+          "path": "src/lib/providers/pipeline/compatibility-projection.ts",
+          "accessPattern": "trophies: null",
+          "nullSafe": true,
+          "note": "Canonical compatibility projection returns null when unobserved"
+        },
+        {
+          "path": "tests/unit/s12-negative-controls.spec.ts",
+          "accessPattern": "expect(mock!.trophies).toBeNull()",
+          "nullSafe": true,
+          "note": "Negative control verifies null semantics"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Changed from [] to null in report-source.ts, compatibility-projection.ts, serialize-report.ts"
+    },
+    {
+      "field": "contractDetail.agent",
+      "typeAfter": "string | null",
+      "consumers": [
+        {
+          "path": "src/components/report/viz/ContractCard.tsx",
+          "accessPattern": "row('Menajer', contract.agent) → val ?? '—'",
+          "nullSafe": true,
+          "note": "row() helper uses val ?? '—' at line 12 — null renders as '—' in UI (presentation layer only)"
+        },
+        {
+          "path": "src/lib/serialize-report.ts",
+          "accessPattern": "agent: null",
+          "nullSafe": true,
+          "note": "DB path sets agent to null instead of 'N/A' or player_name"
+        },
+        {
+          "path": "src/lib/providers/pipeline/compatibility-projection.ts",
+          "accessPattern": "agent: dossier.financial.agentName?.value ?? null",
+          "nullSafe": true,
+          "note": "Canonical compatibility projection emits null when agentName is missing"
+        },
+        {
+          "path": "tests/unit/s12-negative-controls.spec.ts",
+          "accessPattern": "expect(result.contractDetail.agent).toBeNull()",
+          "nullSafe": true,
+          "note": "Negative control verifies agent is null, not 'N/A' or player_name"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "agent set to null in serialize-report.ts and compatibility-projection.ts; 'N/A' string removed from domain layer"
+    },
+    {
+      "field": "transferHistory",
+      "typeAfter": "TransferItem[] | null",
+      "consumers": [
+        {
+          "path": "src/components/report/Page2.tsx",
+          "accessPattern": "data.transferHistory ?? []",
+          "nullSafe": true,
+          "note": "?? [] coalesces null before passing to TransferHistoryTable"
+        },
+        {
+          "path": "src/components/report/viz/TransferHistoryTable.tsx",
+          "accessPattern": "!transfers?.length guard",
+          "nullSafe": true,
+          "note": "early return guard handles null/empty safely"
+        },
+        {
+          "path": "src/lib/providers/registry/seed-registry.ts",
+          "accessPattern": "seed registry field key definition",
+          "nullSafe": true,
+          "note": "Registered canonical field key"
+        },
+        {
+          "path": "tests/providers/conformance/harness.ts",
+          "accessPattern": "conformance harness field registry key",
+          "nullSafe": true,
+          "note": "Registered field key in conformance suite"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Set to null in report-source.ts, serialize-report.ts, compatibility-projection.ts"
+    },
+    {
+      "field": "nationalTeamLevels",
+      "typeAfter": "NationalTeamLevel[] | null",
+      "consumers": [
+        {
+          "path": "src/components/report/Page1.tsx",
+          "accessPattern": "data.nationalTeamLevels ?? []",
+          "nullSafe": true,
+          "note": "?? [] coalesces null before passing to HorizontalNationalTeam"
+        },
+        {
+          "path": "src/components/report/viz/HorizontalNationalTeam.tsx",
+          "accessPattern": "!levels?.length guard at line 29",
+          "nullSafe": true,
+          "note": "early return guard handles null/empty"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Set to null in all three projection paths"
+    },
+    {
+      "field": "positionsPlayed",
+      "typeAfter": "PositionPlayed[] | null",
+      "consumers": [
+        {
+          "path": "src/components/report/Page1.tsx",
+          "accessPattern": "data.positionsPlayed ?? []",
+          "nullSafe": true,
+          "note": "?? [] coalesces null"
+        },
+        {
+          "path": "src/components/report/viz/PositionMap.tsx",
+          "accessPattern": "!positions?.length guard at line 26",
+          "nullSafe": true,
+          "note": "returns null on empty/null — safe"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Set to null in report-source.ts, serialize-report.ts, compatibility-projection.ts"
+    },
+    {
+      "field": "roleFit",
+      "typeAfter": "RoleFitItem[] | null",
+      "consumers": [
+        {
+          "path": "src/components/report/Page1.tsx",
+          "accessPattern": "data.roleFit ?? []",
+          "nullSafe": true,
+          "note": "?? [] coalesces null"
+        },
+        {
+          "path": "src/components/report/viz/RoleFit.tsx",
+          "accessPattern": "!roles?.length guard at line 8",
+          "nullSafe": true,
+          "note": "returns null on empty/null — safe"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Set to null in all three projection paths"
+    },
+    {
+      "field": "clubHistory.goals",
+      "typeAfter": "number | null",
+      "consumers": [
+        {
+          "path": "src/components/report/viz/CareerTimeline.tsx",
+          "accessPattern": "{c.goals ?? '—'}",
+          "nullSafe": true,
+          "note": "UPDATED: changed to {c.goals ?? '—'} — null renders as '—' in UI"
+        },
+        {
+          "path": "src/components/report/viz/BlackDataBar.tsx",
+          "accessPattern": "case 'goals': return s.goals",
+          "nullSafe": true,
+          "note": "BlackDataBar returns s.goals — Recharts handles null gracefully"
+        },
+        {
+          "path": "src/components/report/viz/SeasonStatsTable.tsx",
+          "accessPattern": "{s.goals ?? '—'}",
+          "nullSafe": true,
+          "note": "already null-safe with ?? '—'"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "CareerTimeline.tsx updated: c.goals ?? '—' and c.assists ?? '—'"
+    },
+    {
+      "field": "clubHistory.assists",
+      "typeAfter": "number | null",
+      "consumers": [
+        {
+          "path": "src/components/report/viz/CareerTimeline.tsx",
+          "accessPattern": "{c.assists ?? '—'}",
+          "nullSafe": true,
+          "note": "UPDATED: changed to {c.assists ?? '—'}"
+        },
+        {
+          "path": "src/components/report/viz/SeasonStatsTable.tsx",
+          "accessPattern": "{s.assists ?? '—'}",
+          "nullSafe": true,
+          "note": "already null-safe"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "CareerTimeline.tsx updated"
+    },
+    {
+      "field": "financialAnalysis.estimatedFee / minFee / ceiling / floor / mv12months",
+      "typeAfter": "string | null",
+      "consumers": [
+        {
+          "path": "src/types/report.ts",
+          "accessPattern": "FinancialAnalysis interface definition",
+          "nullSafe": true,
+          "note": "Fields typed as string | null"
+        },
+        {
+          "path": "tests/unit/s12-negative-controls.spec.ts",
+          "accessPattern": "expect(financialAnalysis.estimatedFee).toBeNull()",
+          "nullSafe": true,
+          "note": "Negative controls verify null for all formula-derived financial fields"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Set to null in serialize-report.ts and compatibility-projection.ts"
+    },
+    {
+      "field": "shirtNumber",
+      "typeAfter": "number | null",
+      "consumers": [
+        {
+          "path": "src/components/report/Page1.tsx",
+          "accessPattern": "#{data.shirtNumber || '?'}",
+          "nullSafe": true,
+          "note": "|| '?' treats null, undefined, 0 as '?' — null renders as '#?'"
+        },
+        {
+          "path": "src/lib/providers/pipeline/observation-to-dossier.ts",
+          "accessPattern": "buildFieldValue<number>('shirtNumber', observations, ...)",
+          "nullSafe": true,
+          "note": "Canonical dossier builder maps shirtNumber observations"
+        },
+        {
+          "path": "src/lib/providers/pipeline/compatibility-projection.ts",
+          "accessPattern": "shirtNumber: dossier.profile.shirtNumber.value ?? null",
+          "nullSafe": true,
+          "note": "Canonical compatibility projection maps shirtNumber"
+        },
+        {
+          "path": "tests/providers/conformance/harness.ts",
+          "accessPattern": "shirtNumber: (v) => typeof v === 'number'",
+          "nullSafe": true,
+          "note": "Conformance harness validator"
+        }
+      ],
+      "runtimeRisk": "NONE",
+      "correctionMade": "Set to null in report-source.ts, serialize-report.ts, compatibility-projection.ts"
+    }
+  ]
+}

@@ -47,7 +47,7 @@ export default function CareerTimeline({ items, totalStats }: Props) {
                   <span className="text-[7px] text-[#6C757D] whitespace-nowrap">{start}{end !== start ? `-${end}` : ''}</span>
                 </div>
                 <div className="text-[8px] text-[#6C757D]">
-                  {c.appearances} maç · {c.goals} gol · {c.assists} asist
+                  {c.appearances} maç · {c.goals ?? '—'} gol · {c.assists ?? '—'} asist
                 </div>
               </div>
             </div>

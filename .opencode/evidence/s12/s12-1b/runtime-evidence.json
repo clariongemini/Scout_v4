@@ -1,0 +1,5 @@
+{
+  "checkpoint": "S12.1B",
+  "timestamp": "2026-08-04T16:28:10Z",
+  "verification": "serializeReport() emits null for unobserved financial projections, shirtNumber, contractDetail.agent, and trophies in DB and compatibility projection paths"
+}

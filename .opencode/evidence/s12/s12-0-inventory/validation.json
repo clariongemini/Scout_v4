@@ -1,0 +1,31 @@
+{
+  "checkpoint": "S12.0",
+  "searchesPerformed": [
+    {
+      "command": "grep -n 'estimatedFee|minFee|ceiling|floor|mv12months|mvValue \\* 1|shirtNumber.*0|positionsPlayed|roleFit|transferHistory|nationalTeamLevels|contractDetail|contractLength|signingDate|agent.*row' src/lib/serialize-report.ts",
+      "purpose": "Locate fabricated financial projections and placeholder fields in DB/production path",
+      "findings": "F01-F07, F09-F12"
+    },
+    {
+      "command": "grep -n 'trophies|transferHistory|nationalTeamLevels|positionsPlayed|roleFit|Mino Raiola|agentCommission|2024-07-01|€165K|€5M|€150M|€8.5M|Serie A.*2020|Türkiye Kupası' src/lib/report-data/report-source.ts",
+      "purpose": "Locate hardcoded fabricated data in legacy fallback path",
+      "findings": "F13-F21"
+    },
+    {
+      "command": "grep -rn 'mock-fetcher|loadLatestMatches|loadMockById' src/ --include='*.ts'",
+      "purpose": "Verify mock-fetcher is not imported outside of guarded paths",
+      "findings": "mock-fetcher imported only via report-source.ts; loadMockById only called behind isProduction()/dbAvailable guards in serialize-report.ts"
+    },
+    {
+      "command": "grep -n 'isProduction|loadMockById|dbAvailable' src/lib/serialize-report.ts",
+      "purpose": "Confirm mock gateway guards are in place",
+      "findings": "loadMockById() called at lines 366 and 395, both inside !dbAvailable or DB-error branches, each preceded by isProduction() throw guard — mock data CANNOT reach production HTTP response"
+    }
+  ],
+  "productionPathVerification": {
+    "mockFetcherReachableFromProduction": false,
+    "loadMockByIdReachableFromProduction": false,
+    "legacyFallbackGuard": "isProduction() throws SourceUnavailableError or ReportNotFoundError before loadMockById() is reached",
+    "canonicalPathFabricationFree": true
+  }
+}

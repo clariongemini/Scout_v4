@@ -1,0 +1,21 @@
+{
+  "checkpoint": "S12.1B",
+  "phase": "S12",
+  "title": "Production DB Projection Truthfulness",
+  "status": "PASS",
+  "baselineSha": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "currentHead": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "completedAt": "2026-08-04T16:53:00Z",
+  "artifacts": [
+    { "path": "result.json", "sha256": "10da619340399b7e57ef52f30bb69da04eef9682ad5bf1e5450fd5199d976a86", "required": true },
+    { "path": "validation.json", "sha256": "953993366daad9cb6d097ffd37c9008be6d31f8f985a1ddb1da7de5968a4d515", "required": true },
+    { "path": "source-change.json", "sha256": "0c86b030722964f7341ddf90748c4f4c1219c586a26345908f39e537f4f77ad7", "required": true },
+    { "path": "tests.json", "sha256": "0da929188df87c76bd196175debb131e3509d39fb27cab80d085f395ad07f206", "required": true },
+    { "path": "negative-control.json", "sha256": "6569ace6115af019b3a05dd7012392f3322b580a6bd80f86812cf240214656b8", "required": true },
+    { "path": "runtime-evidence.json", "sha256": "27775e0f1105bcb3ce3ec6b9af1751a18e3fa750b471315b940c2865322b8065", "required": true },
+    { "path": "../runtime/typecheck-output.txt", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "required": true },
+    { "path": "../runtime/test-output.txt", "sha256": "ca001167adab15417cf72fa0053d8dd20f7ce497c49ad956c49b0696ef99bbe9", "required": true },
+    { "path": "../runtime/lint-output.txt", "sha256": "9cfbcf6fe03dddf9447d299ddc573e52fc4c8f0c6335d1044fd5867e70ed765f", "required": true },
+    { "path": "../runtime/build-output.txt", "sha256": "565328bb01834594833981021d45c3cea3e4593c561ff5457e8edc7d342c675d", "required": true }
+  ]
+}

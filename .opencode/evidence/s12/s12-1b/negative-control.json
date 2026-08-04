@@ -1,0 +1,10 @@
+{
+  "checkpoint": "S12.1B",
+  "controlsVerified": [
+    "no market-value multiplier financial claims (null)",
+    "no player-name-as-agent mapping and no 'N/A' domain string (null)",
+    "no unknown shirtNumber as 0 (null)",
+    "no unavailable collection presented as verified empty [] (null)"
+  ],
+  "verdict": "PASS"
+}

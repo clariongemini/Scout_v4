@@ -1,0 +1,36 @@
+
+> scout@0.1.0 lint
+> eslint
+
+
+/Volumes/SSD/Scout/playwright.config.ts
+  13:8  warning  'path' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Volumes/SSD/Scout/scripts/load-sofascore-to-db.ts
+  13:16  warning  'resolve' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Volumes/SSD/Scout/scripts/sandbox/test-fbref-stealth.ts
+  13:36  warning  'existsSync' is defined but never used  @typescript-eslint/no-unused-vars
+  15:10  warning  'randomUUID' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Volumes/SSD/Scout/scripts/scrape-sofascore-matches.ts
+  73:3  warning  'label' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Volumes/SSD/Scout/src/components/report/viz/ClubLogo.tsx
+  23:5  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/Volumes/SSD/Scout/src/components/report/viz/TransferHistoryTable.tsx
+  30:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  40:31  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/Volumes/SSD/Scout/src/lib/providers/pipeline/publication-projection.ts
+  16:37  warning  'FieldFamily' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Volumes/SSD/Scout/tests/providers/ingestion.spec.ts
+   9:10  warning  'MemoryObservationStore' is defined but never used   @typescript-eslint/no-unused-vars
+  10:10  warning  'MemoryIngestionRunStore' is defined but never used  @typescript-eslint/no-unused-vars
+  11:10  warning  'MemoryRawPayloadStore' is defined but never used    @typescript-eslint/no-unused-vars
+  16:49  warning  'CanonicalPlayerField' is defined but never used     @typescript-eslint/no-unused-vars
+
+✖ 13 problems (0 errors, 13 warnings)
+

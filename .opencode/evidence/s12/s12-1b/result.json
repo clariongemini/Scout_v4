@@ -1,0 +1,14 @@
+{
+  "checkpoint": "S12.1B",
+  "status": "PASS",
+  "db_projection_corrections": [
+    "financialAnalysis multipliers (estimatedFee, minFee, ceiling, floor, mv12months) set to null",
+    "shirtNumber set to null when unobserved instead of 0",
+    "contractDetail.agent set to null instead of 'N/A' string or player_name",
+    "trophies set to null when unobserved instead of []",
+    "positionsPlayed, roleFit, transferHistory, nationalTeamLevels set to null when unobserved"
+  ],
+  "truthfulness_verified": true,
+  "trophies_semantics": "null (UNAVAILABLE)",
+  "agent_semantics": "null (UNAVAILABLE)"
+}

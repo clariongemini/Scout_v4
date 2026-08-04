@@ -1,0 +1,5 @@
+{
+  "checkpoint": "S12.1A",
+  "timestamp": "2026-08-04T16:28:10Z",
+  "verification": "loadMockById() returns null for unobserved trophies/collections without UI crash; CareerTimeline.tsx renders null goals/assists as '—'"
+}

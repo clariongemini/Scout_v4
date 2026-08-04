@@ -161,8 +161,8 @@ gantt
     S10.8 Generic Persistence Boundaries          :done, s10_8, 2026-08-04, 1d
     S22A Continuous CI / Test Baseline             :done, s22a, 2026-08-04, 1d
     section P0 — DOĞRULUK VE ENTEGRASYON
-    S11 Canonical Report Pipeline Integration      :active, s11, 2026-08-04, 7d
-    S12 Repository-Wide Truthfulness Audit         :s12, after s11, 4d
+    S11 Canonical Report Pipeline Integration      :done, s11, 2026-08-04, 7d
+    S12 Repository-Wide Truthfulness Audit         :active, s12, 2026-08-04, 4d
     S18A Minimum Route Protection (Auth Guard)    :s18a, after s12, 2d
     S14A Manual Evidence Domain Contracts          :s14a, after s18a, 3d
     S13 Multi-Format Report & 8 Position Engine    :s13, after s14a, 6d
@@ -254,11 +254,13 @@ Canonical Projection         Legacy PlayerDataJson
 
 ---
 
-## 8. S12 — Repository-Wide Truthfulness Audit & Isolation
+## 8. S12 — Repository-Wide Truthfulness Audit & Isolation (AKTİF FAZ)
 
-S11'de izole edilen legacy fallback'ler bu aşamada projeden tamamen temizlenir.
+S11'de izole edilen legacy fallback'ler ve veritabanı projeksiyonlarındaki kanıtsız uydurma veriler bu aşamada temizlenir ve doğruluk ilkesine oturtulur:
 
-- [ ] Tüm projede hardcoded oyuncu verilerini, statik sakatlık/kontrat satırlarını tara ve temizle.
+- [x] **S12.0 — Read-Only Repository Truthfulness Inventory** ✅ — Repository genelinde read-only doğruluk taraması yapıldı (8 P1, 8 P2, 3 P3 bulgu tespit edildi). `serializeReport()` üretken ortam filtresi ve mock izolasyonu doğrulandı. Kanıt: `.opencode/evidence/s12/s12-0-inventory/manifest.json`.
+- [x] **S12.1A — Legacy Consumer & Fabrication Removal** ✅ — `report-source.ts` içindeki uydurma kupa listeleri (`trophies: null`), Mino Raiola kontrat detayları (`contractDetail: undefined`), Donnarumma transfer geçmişi sızıntısı (`transferHistory: null`), sentetik milli takım caps'leri (`nationalTeamLevels: null`), uydurma pozisyon/rol skorları (`positionsPlayed: null`, `roleFit: null`) ve `goals/assists: null` (unknown-to-zero ayrımı) temizlendi. Tüketici bağımlılık haritası üretildi (`consumer-dependency-map.json`). Kanıt: `.opencode/evidence/s12/s12-1a/manifest.json`.
+- [x] **S12.1B — Production DB Projection Truthfulness** ✅ — `serialize-report.ts` ve `compatibility-projection.ts` içindeki katsayıya dayalı finansal projeksiyon iddiaları (`estimatedFee`, `minFee`, `ceiling`, `floor`, `mv12months`) `null` yapıldı. Bilinmeyen forma numarası `0` yerine `null`, `contractDetail.agent` alanındaki oyuncu adı ataması `null` (domain seviyesinde asla 'N/A' string placeholder tutulmaz, UI katmanında işlenir) yapıldı. Kanıt: `.opencode/evidence/s12/s12-1b/manifest.json` (**414/414 TEST PASS**).
 - [ ] Ortam Ayrımını Kesinleştir:
   - `production`: Sadece doğrulanmış kaynak kanıtı (stored evidence).
   - `development-demo`: Açıkça `DEMO_DATA` etiketli synthetic fixture.

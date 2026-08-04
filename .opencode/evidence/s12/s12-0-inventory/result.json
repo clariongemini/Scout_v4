@@ -1,0 +1,45 @@
+{
+  "checkpoint": "S12.0",
+  "status": "INVENTORY_COMPLETE",
+  "summary": {
+    "total_findings": 21,
+    "P0": 0,
+    "P1": 8,
+    "P2": 8,
+    "P3": 3,
+    "NO_ACTION": 2,
+    "DELETE": 4,
+    "REPLACE_WITH_UNAVAILABLE": 7,
+    "GATE": 0
+  },
+  "production_path_fabrications": {
+    "count": 7,
+    "risk": "P2",
+    "fields": [
+      "financialAnalysis.estimatedFee (F01) — formula derived, no evidence",
+      "financialAnalysis.minFee (F02) — formula derived",
+      "financialAnalysis.ceiling (F03) — formula derived",
+      "financialAnalysis.floor (F04) — formula derived",
+      "financialAnalysis.mv12months (F05) — formula derived",
+      "shirtNumber=0 (F06) — placeholder, DB has no source",
+      "contractDetail.agent = player_name (F07) — semantically wrong"
+    ],
+    "note": "All P2 items are in LEGACY supabase path only. loadMockById() is guarded by isProduction() — mock data DOES NOT reach production HTTP responses."
+  },
+  "canonical_path_status": "CLEAN — canonical pipeline emits only evidence-backed values or explicit UNAVAILABLE",
+  "legacy_fallback_path": {
+    "status": "ISOLATED — gated behind !dbAvailable or !isProduction() guards",
+    "fabrication_severity": "HIGH (P1) — trophies, contract, transferHistory, nationalTeamLevels, roleFit, positionsPlayed are entirely invented",
+    "factual_errors": [
+      "agent='Mino Raiola' (deceased 2022)",
+      "trophies applied to all players regardless of career",
+      "transferHistory is Donnarumma-specific, applied universally",
+      "nationalTeamLevels cap counts invented per player name"
+    ]
+  },
+  "mock_fetcher_in_production": false,
+  "p0_blockers": "NONE",
+  "next_checkpoint": "S12.1 — Fabrication Removal (requires separate human approval)",
+  "commit_created": false,
+  "push_executed": false
+}

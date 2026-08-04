@@ -1,0 +1,17 @@
+{
+  "checkpoint": "S12.1A",
+  "status": "PASS",
+  "fabrications_removed": [
+    "hardcoded trophies list (Süper Lig, Serie A, Supercoppa) -> set to null (UNAVAILABLE)",
+    "hardcoded contractDetail (Mino Raiola, €8.5M wage, €150M release clause) -> set to undefined",
+    "hardcoded transferHistory (Milan to PSG) -> set to null",
+    "hardcoded nationalTeamLevels (synthetic U17/U19/U21/A Milli caps) -> set to null",
+    "hardcoded positionsPlayed (GK=98%, CB=2%) -> set to null",
+    "hardcoded roleFit (Klasik Kaleci=92, Sweeper=78) -> set to null",
+    "unobserved clubHistory goals/assists (0 replaced with null)",
+    "unobserved shirtNumber (0 replaced with null)"
+  ],
+  "null_safety_verified": true,
+  "trophies_semantics": "null (UNAVAILABLE)",
+  "agent_semantics": "null (UNAVAILABLE)"
+}

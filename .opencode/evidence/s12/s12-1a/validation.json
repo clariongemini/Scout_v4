@@ -1,0 +1,7 @@
+{
+  "checkpoint": "S12.1A",
+  "typecheck": { "command": "npx tsc --noEmit", "exitCode": 0, "errors": 0 },
+  "testSuite": { "command": "npm test", "exitCode": 0, "total": 414, "passed": 414 },
+  "lint": { "command": "npm run lint", "exitCode": 0, "errors": 0, "warnings": 13 },
+  "build": { "command": "npm run build", "exitCode": 0, "status": "SUCCESS" }
+}

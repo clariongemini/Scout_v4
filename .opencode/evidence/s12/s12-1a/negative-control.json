@@ -1,0 +1,11 @@
+{
+  "checkpoint": "S12.1A",
+  "controlsVerified": [
+    "trophies is null (UNAVAILABLE) - not empty array []",
+    "no Donnarumma transfer history leakage (null)",
+    "no deceased/unsupported agent assignment (undefined)",
+    "no unknown-to-zero conversion for clubHistory goals/assists (null)",
+    "no synthetic role-fit or position percentages (null)"
+  ],
+  "verdict": "PASS"
+}

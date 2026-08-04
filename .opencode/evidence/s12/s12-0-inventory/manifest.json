@@ -1,0 +1,26 @@
+{
+  "checkpoint": "S12.0",
+  "phase": "S12",
+  "title": "Repository-Wide Truthfulness Inventory",
+  "type": "READ_ONLY_AUDIT",
+  "status": "PASS",
+  "baselineSha": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "completedAt": "2026-08-04T16:03:00Z",
+  "auditor": "OpenCode (same-context read-only scan)",
+  "scope": [
+    "src/lib/serialize-report.ts",
+    "src/lib/report-data/report-source.ts",
+    "src/lib/report-data/report-enricher.ts",
+    "src/lib/report-data/player-registry.ts",
+    "src/lib/data/mock-fetcher.ts",
+    "src/lib/data/stats-aggregator.ts"
+  ],
+  "sourceChanges": "NONE",
+  "artifacts": [
+    "manifest.json",
+    "inventory.json",
+    "result.json",
+    "source-change.json",
+    "validation.json"
+  ]
+}

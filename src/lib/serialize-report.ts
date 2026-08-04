@@ -481,17 +481,18 @@ export async function serializeReport(
   const financialAnalysis: FinancialAnalysis = {
     marketValue: mvValue ? `€${mvValue.toFixed(1)}m` : str(row.market_value_raw, 'N/A'),
     maxMarketValue: maxMv ? `€${maxMv.toFixed(1)}m` : 'N/A',
-    estimatedFee: mvValue ? `€${(mvValue * 1.2).toFixed(1)}m` : 'N/A',
-    minFee: mvValue ? `€${(mvValue * 0.85).toFixed(1)}m` : 'N/A',
-    ceiling: mvValue ? `€${(mvValue * 1.8).toFixed(1)}m` : 'N/A',
-    floor: mvValue ? `€${(mvValue * 0.6).toFixed(1)}m` : 'N/A',
-    mv12months: mvValue ? `€${(mvValue * 1.4).toFixed(1)}m` : 'N/A',
+    // No evidence-backed transfer fee model — emit null rather than formula-derived values
+    estimatedFee: null,
+    minFee: null,
+    ceiling: null,
+    floor: null,
+    mv12months: null,
     wagePA: str(contractObj.wage_per_year_raw, 'N/A'),
     releaseClause: str(contractObj.release_clause_raw, 'N/A'),
     mvHistory: mvHistoryArr.map((m) => ({
       date: str(m.recorded_at),
       value: num(m.value_num) * 1_000_000,
-      team: str(m.team_name),
+      team: str(m.team_name ?? undefined),
     })),
   }
 
@@ -554,7 +555,8 @@ export async function serializeReport(
     citizenship: (row.citizenship as string[]) || [],
     position: str(row.position, 'GK'),
     positions: [str(row.position, 'GK')],
-    shirtNumber: 0,
+    // null = not observed; never fabricate 0 as a shirt number
+    shirtNumber: null,
     team: str(row.team_name, 'N/A'),
     league: str(row.league_name, 'N/A'),
     imageUrl: str(row.image_url ?? ''),
@@ -593,8 +595,9 @@ export async function serializeReport(
       fromYear: str(c.from_year),
       toYear: str(c.to_year ?? undefined),
       appearances: num(c.appearances),
-      goals: num(c.goals),
-      assists: num(c.assists),
+      // null = not observed from DB; only set if DB provides non-null value
+      goals: c.goals != null ? num(c.goals) : null,
+      assists: c.assists != null ? num(c.assists) : null,
       feeRaw: str(c.fee_raw ?? undefined),
       feeNum: num(c.fee_num, undefined as unknown as number) || undefined,
     })),
@@ -644,10 +647,11 @@ export async function serializeReport(
     weaknesses,
     transferRecommendation: str(row.transfer_recommendation, ''),
     scoutNotes: str(row.scout_notes, ''),
-    positionsPlayed: [],
-    roleFit: [],
-    transferHistory: [],
-    nationalTeamLevels: [],
+    // null = unavailable (distinct from verified-empty [])
+    positionsPlayed: null,
+    roleFit: null,
+    transferHistory: null,
+    nationalTeamLevels: null,
     contractDetail: {
       signed: str(contractObj.signed_date ?? ''),
       expires: str(contractObj.expiry_date ?? ''),
@@ -656,7 +660,8 @@ export async function serializeReport(
       weeklyWage: 'N/A',
       releaseClause: str(contractObj.release_clause_raw, 'N/A'),
       extensionOption: Boolean(contractObj.extension_option),
-      agent: str(row.player_name ?? ''),
+      // agent must never be populated from player_name — unavailable
+      agent: null,
       agentCommission: 'N/A',
     },
     qaStatus: [

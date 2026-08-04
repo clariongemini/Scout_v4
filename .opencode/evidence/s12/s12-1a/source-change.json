@@ -1,0 +1,21 @@
+{
+  "checkpoint": "S12.1A",
+  "baselineSha": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "currentHead": "de98d38ab66aedcadb91484e79a664cb2c1bc3a4",
+  "productionSourceChanges": [
+    { "path": "src/lib/report-data/report-source.ts", "sha256": "e209c093e1093516d2b2bc52c2aaa41e640b3d5029fcd18b00443266ca98cfb7" },
+    { "path": "src/types/report.ts", "sha256": "02c217d98db477bf6ce455cc7af90e073716086a594a3bb6bbbdb46d022e89c7" },
+    { "path": "src/components/report/viz/CareerTimeline.tsx", "sha256": "44f72aad233557f4576abc8b951abad8f594c514f9dbff65c70781ff48e93fdc" }
+  ],
+  "testSourceChanges": [
+    { "path": "tests/unit/s12-negative-controls.spec.ts", "sha256": "1aa1cccd2827719c2977259db34b1aa46f205e48e3e9d4ae148e428b2cb3def1" }
+  ],
+  "documentationChanges": [
+    { "path": "proje.md", "sha256": "67ce789b4d4c33272b6d64f22ce1c7ade5a36aadde29ad386257acce7cb411c8" },
+    { "path": "yapılacaklar.md", "sha256": "77af882ae668fcf6c5559127fa70f66fc5bd41d6f9c01e6fcab13d117b95c332" }
+  ],
+  "configChanges": [],
+  "evidenceArtifactsCreated": [
+    { "path": ".opencode/evidence/s12/s12-1a/consumer-dependency-map.json" }
+  ]
+}
