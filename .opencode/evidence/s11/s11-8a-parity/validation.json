@@ -1,0 +1,23 @@
+{
+  "checkpoint": "S11.8A",
+  "status": "PASS",
+  "validations": [
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "status": "PASS",
+      "errors": 0
+    },
+    {
+      "name": "parity_spec",
+      "command": "npx playwright test tests/providers/conformance/s11-8a-real-player-parity.spec.ts",
+      "status": "PASS",
+      "specsPassed": 2
+    },
+    {
+      "name": "scraped_data_integrity",
+      "command": "fs.existsSync(.scraped/824509) && fs.existsSync(.scraped/233114)",
+      "status": "PASS"
+    }
+  ]
+}

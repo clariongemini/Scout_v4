@@ -1,0 +1,19 @@
+{
+  "checkpoint": "S11.8A",
+  "pipelineChainVerified": true,
+  "executionChain": [
+    ".scraped/*.json raw snapshot payloads",
+    "SofascoreAdapter.fetch() -> ProviderObservation[]",
+    "projectObservationsToDossier() -> CanonicalPlayerDossier",
+    "projectPublicationDecisions() -> PublicationDecisionRecord[]",
+    "MemoryDossierStore & MemoryPublicationDecisionStore persistence",
+    "projectDossierToPlayerDataJson() -> PlayerDataJson",
+    "Parity comparison vs legacy serializeReport output"
+  ],
+  "runtimeMetrics": {
+    "donnarummaObservationsEmitted": 6,
+    "donnarummaPublicationStatus": "READY",
+    "icardiObservationsEmitted": 6,
+    "icardiPublicationStatus": "READY"
+  }
+}

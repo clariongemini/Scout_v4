@@ -1,0 +1,32 @@
+{
+  "checkpoint": "S11.7",
+  "phase": "S11",
+  "title": "Canonical Report Pipeline Controlled Cutover & Rollback",
+  "status": "PASS",
+  "baselineSha": "fbfed624cea640725c4dd52cb568f80950204754",
+  "completedAt": "2026-08-04T15:33:50Z",
+  "featureFlags": {
+    "CANONICAL_REPORT_PIPELINE_ENABLED": true,
+    "CANONICAL_CUTOVER_PLAYER_ALLOWLIST": "824509,233114"
+  },
+  "verifications": {
+    "canonicalExecution": "PASS",
+    "allowlistFiltering": "PASS",
+    "publicationDecisionPersistence": "PASS",
+    "publicationEnforcement": "PASS (REPORT, SECTION, CLAIM)",
+    "reversibleRollback": "PASS",
+    "independentAudit": "PASS",
+    "testSuite": "407/407 PASS"
+  },
+  "artifacts": [
+    { "artifact": "result", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/result.json" },
+    { "artifact": "validation", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/validation.json" },
+    { "artifact": "source-change", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/source-change.json" },
+    { "artifact": "tests", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/tests.json" },
+    { "artifact": "runtime-evidence", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/runtime-evidence.json" },
+    { "artifact": "rollback", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/rollback.json" },
+    { "artifact": "negative-control", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/negative-control.json" },
+    { "artifact": "independent-audit", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/independent-audit.json" },
+    { "artifact": "manifest", "applicable": true, "file": ".opencode/evidence/s11/s11-7-cutover/manifest.json" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "checkpoint": "S11.8A",
+  "status": "PARITY_OK",
+  "paritySummary": {
+    "donnarumma": {
+      "sofascoreId": "824509",
+      "name": "Gianluigi Donnarumma",
+      "position": "GK",
+      "observationsCount": 6,
+      "canonicalFieldsEmitted": 27,
+      "unavailableFieldsCount": 17,
+      "diffsCount": 0,
+      "diffs": ["PARITY_OK"]
+    },
+    "icardi": {
+      "sofascoreId": "233114",
+      "name": "Mauro Icardi",
+      "position": "FW",
+      "observationsCount": 6,
+      "canonicalFieldsEmitted": 27,
+      "unavailableFieldsCount": 17,
+      "diffsCount": 0,
+      "diffs": ["PARITY_OK"]
+    }
+  }
+}

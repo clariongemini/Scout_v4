@@ -1,0 +1,19 @@
+{
+  "checkpoint": "S11.8A",
+  "negativeControls": [
+    {
+      "scenario": "Scraped snapshot missing",
+      "input": "Non-existent Sofascore ID 999999",
+      "expected": "SofascoreAdapter throws SOFASCORE_SNAPSHOT_MISSING error",
+      "actual": "SOFASCORE_SNAPSHOT_MISSING thrown cleanly without fallback fabrication",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Unverified financial data",
+      "input": "Scraped snapshot without market value payload",
+      "expected": "Coerced to 'N/A' and logged in projectionLoss",
+      "actual": "financialAnalysis.marketValue: UNAVAILABLE_COERCED_TO_NA logged in projectionLoss",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "checkpoint": "S11.7",
+  "rollbackCapability": "REVERSIBLE",
+  "rollbackMechanism": "Setting CANONICAL_REPORT_PIPELINE_ENABLED=false immediately disables canonical pipeline execution in serializeReport and serves legacy pipeline",
+  "allowlistRollback": "Setting CANONICAL_CUTOVER_PLAYER_ALLOWLIST=none or excluding a player ID immediately reverts that specific player to legacy pipeline",
+  "verification": {
+    "disabledFlagReturnsLegacy": true,
+    "nonAllowlistedPlayerReturnsLegacy": true,
+    "productionSafety": "Production mode blocks BLOCKED publication status reports instead of serving fabricated content"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "S11.8A",
+  "baselineSha": "fbfed624cea640725c4dd52cb568f80950204754",
+  "allowedPaths": [
+    "tests/providers/conformance/s11-8a-real-player-parity.spec.ts",
+    "src/lib/providers/adapters/sofascore/sofascore-extractor.ts",
+    ".opencode/evidence/s11/s11-8a-parity/"
+  ],
+  "forbiddenPathsViolated": [],
+  "modifiedFiles": [
+    "src/lib/providers/adapters/sofascore/sofascore-extractor.ts",
+    "tests/providers/conformance/s11-8a-real-player-parity.spec.ts"
+  ],
+  "newFiles": [
+    ".opencode/evidence/s11/s11-8a-parity/824509/parity-report.json",
+    ".opencode/evidence/s11/s11-8a-parity/233114/parity-report.json"
+  ],
+  "scopeBudgetCompliant": true
+}

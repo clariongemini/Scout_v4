@@ -1,0 +1,47 @@
+{
+  "checkpoint": "S11.8A",
+  "phase": "S11",
+  "title": "Pre-Cutover Real Player Parity Audit",
+  "status": "PASS",
+  "baselineSha": "fbfed624cea640725c4dd52cb568f80950204754",
+  "completedAt": "2026-08-04T15:34:35Z",
+  "auditedPlayers": [
+    {
+      "sofascoreId": "824509",
+      "internalId": "player-824509",
+      "name": "Gianluigi Donnarumma",
+      "position": "GK",
+      "status": "PASS",
+      "parityStatus": "PARITY_OK"
+    },
+    {
+      "sofascoreId": "233114",
+      "internalId": "player-233114",
+      "name": "Mauro Icardi",
+      "position": "FW",
+      "status": "PASS",
+      "parityStatus": "PARITY_OK"
+    }
+  ],
+  "chainVerified": [
+    ".scraped JSON snapshot",
+    "SofascoreAdapter (fetch)",
+    "ProviderObservation[]",
+    "CanonicalPlayerDossier (projectObservationsToDossier)",
+    "Publication decisions (projectPublicationDecisions)",
+    "MemoryDossierStore & MemoryPublicationDecisionStore persistence",
+    "Compatibility Projection (projectDossierToPlayerDataJson)",
+    "Parity comparison vs legacy output"
+  ],
+  "artifacts": [
+    { "artifact": "result", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/result.json" },
+    { "artifact": "validation", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/validation.json" },
+    { "artifact": "source-change", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/source-change.json" },
+    { "artifact": "tests", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/tests.json" },
+    { "artifact": "parity", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/parity.json" },
+    { "artifact": "runtime-evidence", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/runtime-evidence.json" },
+    { "artifact": "negative-control", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/negative-control.json" },
+    { "artifact": "independent-audit", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/independent-audit.json" },
+    { "artifact": "manifest", "applicable": true, "file": ".opencode/evidence/s11/s11-8a-parity/manifest.json" }
+  ]
+}

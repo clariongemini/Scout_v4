@@ -78,3 +78,5 @@ export class MemoryObservationStore implements ObservationStore, StorageMaintena
     this.quarantined.clear()
   }
 }
+
+export const globalMemoryObservationStore = new MemoryObservationStore()

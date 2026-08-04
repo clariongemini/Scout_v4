@@ -1,0 +1,25 @@
+{
+  "checkpoint": "S11.7",
+  "status": "PASS",
+  "validations": [
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "status": "PASS",
+      "errors": 0
+    },
+    {
+      "name": "playwright_suite",
+      "command": "npx playwright test",
+      "status": "PASS",
+      "totalPassed": 407,
+      "totalFailed": 0
+    },
+    {
+      "name": "controlled_cutover_spec",
+      "command": "npx playwright test tests/providers/conformance/s11-7-cutover.spec.ts",
+      "status": "PASS",
+      "specsPassed": 5
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "checkpoint": "S11.0",
+  "phase": "S11",
+  "title": "Baseline & Dependency Map",
+  "status": "PASS",
+  "baselineSha": "fbfed624cea640725c4dd52cb568f80950204754",
+  "completedAt": "2026-08-04T15:05:00Z",
+  "knownDirtyState": {
+    "reason": "All pre-existing modified files are legacy work from S8-S10. They are NOT part of S11 scope.",
+    "opencodejsonc": "known-dirty, excluded from scope"
+  },
+  "criticalBottleneck": {
+    "description": "serializeReport() in src/lib/serialize-report.ts is the sole production report generation path. It reads from Supabase v_report_full view and outputs PlayerDataJson. It has NO connection to the new CanonicalPlayerDossier pipeline.",
+    "legacyFallback": "src/lib/report-data/report-source.ts provides hardcoded mock data. In development/offline mode, serializeReport() falls back to this.",
+    "enrichment": "src/lib/report-data/report-enricher.ts provides enrichWithSofascore() which merges hardcoded scraped JSON into the report DTO."
+  },
+  "dependencyMap": {
+    "reportProductionPath": [
+      "src/lib/serialize-report.ts (serializeReport)",
+      "  -> src/lib/supabase/server.ts (createClient)",
+      "  -> src/lib/report-data/report-source.ts (loadMockById - FALLBACK ONLY)",
+      "  -> src/lib/report-data/report-enricher.ts (enrichWithSofascore)",
+      "  -> src/lib/report-data/provenance.ts (createProvenance)",
+      "  -> src/types/report.ts (PlayerDataJson - output DTO)"
+    ],
+    "newProviderPath": [
+      "src/lib/providers/core/ (ProviderObservation, createObservation)",
+      "src/lib/providers/identity/ (IdentityService, IdentityProfile)",
+      "src/lib/providers/conflict/ (ConflictDetector, ResolutionPolicy)",
+      "src/lib/providers/normalization/ (FieldMapper, various normalizers)",
+      "src/lib/providers/storage/ (ObservationStore, RawPayloadStore, etc.)",
+      "src/lib/providers/portfolio/ (PublicationTransparency, VerificationCoverage)",
+      "src/lib/providers/registry/ (ProviderRegistry, ComplianceGate)",
+      "  -> NOT YET CONNECTED to serializeReport()"
+    ],
+    "shadowModeTarget": "src/lib/serialize-report.ts line 169 - serializeReport()",
+    "canonicalDossierGap": "src/types/dossier.ts DOES NOT EXIST YET -> to be created in S11.1"
+  },
+  "s11Plan": {
+    "S11.1": "Create src/types/dossier.ts with CanonicalFieldValue<T>, FreshnessState, FieldProvenance, VerificationCoverage, CanonicalPlayerDossier",
+    "S11.2": "Create src/lib/providers/pipeline/observation-to-dossier.ts - projection engine",
+    "S11.3": "Create src/lib/providers/pipeline/publication-projection.ts - publication gating",
+    "S11.3B": "Create src/lib/providers/storage/dossier-store.ts and publication-decision-store.ts ports",
+    "S11.4": "Create src/lib/providers/pipeline/compatibility-projection.ts - PlayerDataJson adapter",
+    "S11.5": "Modify src/lib/serialize-report.ts to add shadow mode (CANONICAL_REPORT_SHADOW_MODE)",
+    "S11.6": "Modify src/lib/report-data/report-source.ts to isolate legacy fallbacks",
+    "S11.7": "Add CANONICAL_REPORT_PIPELINE_ENABLED cutover flag to serializeReport",
+    "S11.8": "Real player parity audit for Donnarumma (824509) and Icardi (233114)"
+  }
+}

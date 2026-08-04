@@ -1,0 +1,82 @@
+{
+  "player": {
+    "sofascoreId": "233114",
+    "internalId": "player-233114",
+    "name": "Mauro Icardi",
+    "expectedPos": "FW"
+  },
+  "snapshotRefs": [
+    ".scraped/233114/characteristics-1785067303142.json",
+    ".scraped/233114/characteristics-1785067303223.json",
+    ".scraped/233114/events-1785067303141.json",
+    ".scraped/233114/events-1785067303221.json",
+    ".scraped/233114/events-1785067303886.json",
+    ".scraped/233114/season-1785067303887.json",
+    ".scraped/233114/statistics-1785067303143.json"
+  ],
+  "observationCount": 7,
+  "canonicalFieldsEmittedCount": 27,
+  "canonicalFieldsEmitted": [
+    "playerId",
+    "scoutId",
+    "generatedAt",
+    "name",
+    "age",
+    "height",
+    "weight",
+    "foot",
+    "citizenship",
+    "position",
+    "positions",
+    "shirtNumber",
+    "team",
+    "marketValueCurrency",
+    "provenance",
+    "contract",
+    "stats",
+    "radarScores",
+    "overallScore",
+    "potentialScore",
+    "financialAnalysis",
+    "aiPrediction",
+    "advancedMetrics",
+    "detailedStats",
+    "topStats",
+    "contractDetail",
+    "qaStatus"
+  ],
+  "unavailableFieldsCount": 17,
+  "unavailableFieldsSummary": [
+    "league",
+    "marketValue",
+    "injuries",
+    "seasonStats",
+    "clubHistory",
+    "nationalTeamHistory",
+    "heatmap",
+    "shotmap",
+    "actions",
+    "mvHistory",
+    "trophies",
+    "strengths",
+    "weaknesses",
+    "positionsPlayed",
+    "roleFit",
+    "transferHistory",
+    "nationalTeamLevels"
+  ],
+  "publicationStatus": "READY",
+  "overallPublicationDecision": "PERMITTED_WITH_LIMITATIONS",
+  "publicationDecisionsCount": 6,
+  "projectionLossCount": 2,
+  "projectionLossSummary": [
+    "provenance: FIELD_LEVEL_PROVENANCE_LOST_IN_PROJECTION",
+    "financialAnalysis.marketValue: UNAVAILABLE_COERCED_TO_NA"
+  ],
+  "legacyVsCanonicalDiffsCount": 0,
+  "legacyVsCanonicalDiffs": [
+    "PARITY_OK"
+  ],
+  "hardcodedValuesDetected": "NONE (scraped Sofascore observations used as canonical truth)",
+  "outputSelectedByCutover": "Canonical Compatibility Projection (PlayerDataJson)"
+}

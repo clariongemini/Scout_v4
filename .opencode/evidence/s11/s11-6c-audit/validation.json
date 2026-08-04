@@ -1,0 +1,24 @@
+{
+  "checkpoint": "S11.6C",
+  "validators": [
+    {
+      "name": "tsc",
+      "command": "npx tsc --noEmit",
+      "status": "PASS",
+      "errors": 0
+    },
+    {
+      "name": "playwright-unit-provider-render",
+      "command": "npm test",
+      "status": "PASS",
+      "passed": 402,
+      "failed": 0
+    },
+    {
+      "name": "static-isolation-check",
+      "spec": "tests/providers/conformance/s11-consistency.spec.ts",
+      "status": "PASS",
+      "legacyImportsInPipeline": 0
+    }
+  ]
+}

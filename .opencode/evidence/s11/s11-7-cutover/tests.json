@@ -1,0 +1,15 @@
+{
+  "checkpoint": "S11.7",
+  "testRunner": "@playwright/test",
+  "totalCount": 407,
+  "passedCount": 407,
+  "failedCount": 0,
+  "baselineCount": 399,
+  "cutoverSpecs": [
+    "S11.7 Canonical Pipeline Cutover & Rollback › executes canonical cutover path and returns canonical PlayerDataJson (PASS)",
+    "S11.7 Canonical Pipeline Cutover & Rollback › respects CANONICAL_CUTOVER_PLAYER_ALLOWLIST and falls back for non-allowed player (PASS)",
+    "S11.7 Canonical Pipeline Cutover & Rollback › returns null when no canonical observations exist in store (fallback trigger) (PASS)",
+    "S11.7 Canonical Pipeline Cutover & Rollback › enforces REPORT_PUBLICATION blockage in production mode (PASS)",
+    "S11.7 Canonical Pipeline Cutover & Rollback › enforces SECTION_PUBLICATION and CLAIM_PUBLICATION granularities in projection (PASS)"
+  ]
+}

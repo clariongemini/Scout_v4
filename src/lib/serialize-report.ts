@@ -16,6 +16,187 @@ import { SourceUnavailableError, ReportNotFoundError } from '@/lib/report-data/r
 import { createProvenance } from '@/lib/report-data/provenance'
 import { DataSource, type SourceProvenance } from '@/lib/report-data/provenance'
 
+// ---------------------------------------------------------------------------
+// S11.5 — Shadow Mode
+// Set CANONICAL_REPORT_SHADOW_MODE=true to run the canonical pipeline in
+// parallel and log parity differences. Legacy output is unchanged.
+// Set CANONICAL_REPORT_PIPELINE_ENABLED=true (S11.7) to switch production.
+// ---------------------------------------------------------------------------
+const SHADOW_MODE = process.env.CANONICAL_REPORT_SHADOW_MODE === 'true'
+const CANONICAL_ENABLED = process.env.CANONICAL_REPORT_PIPELINE_ENABLED === 'true'
+
+async function runCanonicalShadow(reportId: string, legacyResult: PlayerDataJson | null): Promise<void> {
+  try {
+    // Lazy import to avoid loading the canonical pipeline in non-shadow mode
+    const { MemoryObservationStore } = await import('@/lib/providers/storage/memory-observation-store')
+    const { projectObservationsToDossier } = await import('@/lib/providers/pipeline/observation-to-dossier')
+    const { projectDossierToPlayerDataJson } = await import('@/lib/providers/pipeline/compatibility-projection')
+    const { createObservation } = await import('@/lib/providers/core/observation')
+
+    const store = new MemoryObservationStore()
+    const records = await store.getByPlayerId(reportId)
+
+    if (records.length === 0) {
+      console.log(`[SHADOW] ${reportId}: no canonical observations found — parity check skipped`)
+      return
+    }
+
+    // Adapt storage ObservationRecord → domain ProviderObservation<unknown>
+    const observations = records.map((rec) =>
+      createObservation({
+        ingestionRunId: rec.ingestionRunId,
+        canonicalPlayerId: rec.canonicalPlayerId,
+        provider: rec.provider,
+        providerPlayerId: rec.providerPlayerId,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        canonicalField: rec.canonicalField as any,
+        value: rec.value,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        valueType: rec.valueType as any,
+        fetchedAt: rec.fetchedAt,
+        rawPayloadRef: rec.rawPayloadRef,
+        normalizationVersion: rec.normalizationVersion,
+        observedAt: rec.observedAt,
+        confidence: rec.confidence,
+        metadata: rec.metadata as Record<string, unknown> | undefined,
+      })
+    )
+
+    const { MemoryPublicationDecisionStore } = await import('@/lib/providers/storage/publication-decision-store')
+    const { projectPublicationDecisions } = await import('@/lib/providers/pipeline/publication-projection')
+
+    const dossier = projectObservationsToDossier(
+      reportId,
+      observations,
+      null, // conflict report: deferred to S11.5 full integration
+      {
+        referenceTime: new Date().toISOString(),
+        pipelineVersion: 'S11.5-SHADOW',
+      }
+    )
+
+    // S11.3 — Publication Decision Projection & Persistence
+    const publicationProjection = projectPublicationDecisions(dossier)
+    const decisionStore = new MemoryPublicationDecisionStore()
+    await decisionStore.save(reportId, publicationProjection.allDecisions)
+
+    const { playerDataJson: canonicalResult, projectionLoss, canonicalPublicationBlocked } = projectDossierToPlayerDataJson(dossier)
+
+    // Parity check: compare key fields between legacy and canonical outputs
+    const parityIssues: string[] = []
+    if (legacyResult) {
+      if (canonicalResult.name !== legacyResult.name) {
+        parityIssues.push(`name: legacy=${legacyResult.name} canonical=${canonicalResult.name}`)
+      }
+      if (canonicalResult.position !== legacyResult.position) {
+        parityIssues.push(`position: legacy=${legacyResult.position} canonical=${canonicalResult.position}`)
+      }
+      if (canonicalResult.team !== legacyResult.team) {
+        parityIssues.push(`team: legacy=${legacyResult.team} canonical=${canonicalResult.team}`)
+      }
+    }
+
+    console.log(`[SHADOW] ${reportId}: canonical pipeline ran`, {
+      publicationStatus: dossier.publicationStatus,
+      overallPublicationDecision: publicationProjection.overallStatus,
+      decisionsGenerated: publicationProjection.allDecisions.length,
+      canonicalPublicationBlocked,
+      parityIssues: parityIssues.length > 0 ? parityIssues : 'PARITY_OK',
+      projectionLossCount: projectionLoss.length,
+    })
+  } catch (err) {
+    // Shadow mode MUST NOT affect the production path
+    console.error(`[SHADOW] ${reportId}: canonical pipeline error (non-blocking):`, err)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// S11.7 — Controlled Cutover
+// When CANONICAL_REPORT_PIPELINE_ENABLED=true, run canonical pipeline and
+// return canonical PlayerDataJson. Supports CANONICAL_CUTOVER_PLAYER_ALLOWLIST.
+// ---------------------------------------------------------------------------
+export async function runCanonicalCutover(
+  reportId: string,
+  customStore?: InstanceType<typeof import('@/lib/providers/storage/memory-observation-store').MemoryObservationStore>,
+  customDecisionStore?: InstanceType<typeof import('@/lib/providers/storage/publication-decision-store').MemoryPublicationDecisionStore>,
+): Promise<PlayerDataJson | null> {
+  const allowlistEnv = process.env.CANONICAL_CUTOVER_PLAYER_ALLOWLIST
+  if (allowlistEnv && allowlistEnv !== '*') {
+    const allowedIds = allowlistEnv.split(',').map((id) => id.trim()).filter(Boolean)
+    const isAllowed = allowedIds.includes(reportId) || allowedIds.some((id) => reportId.includes(id))
+    if (!isAllowed) {
+      console.log(`[CANONICAL_CUTOVER] ${reportId}: player not in allowlist (${allowlistEnv}) — using legacy pipeline`)
+      return null
+    }
+  }
+
+  try {
+    const { globalMemoryObservationStore } = await import('@/lib/providers/storage/memory-observation-store')
+    const { projectObservationsToDossier } = await import('@/lib/providers/pipeline/observation-to-dossier')
+    const { projectDossierToPlayerDataJson } = await import('@/lib/providers/pipeline/compatibility-projection')
+    const { createObservation } = await import('@/lib/providers/core/observation')
+    const { globalMemoryPublicationDecisionStore } = await import('@/lib/providers/storage/publication-decision-store')
+    const { projectPublicationDecisions } = await import('@/lib/providers/pipeline/publication-projection')
+
+    const store = customStore ?? globalMemoryObservationStore
+    const records = await store.getByPlayerId(reportId)
+
+    if (records.length === 0) {
+      console.warn(`[CANONICAL_CUTOVER] ${reportId}: no canonical observations found in store — falling back to legacy pipeline`)
+      return null
+    }
+
+    const observations = records.map((rec) =>
+      createObservation({
+        ingestionRunId: rec.ingestionRunId,
+        canonicalPlayerId: rec.canonicalPlayerId,
+        provider: rec.provider,
+        providerPlayerId: rec.providerPlayerId,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        canonicalField: rec.canonicalField as any,
+        value: rec.value,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        valueType: rec.valueType as any,
+        fetchedAt: rec.fetchedAt,
+        rawPayloadRef: rec.rawPayloadRef,
+        normalizationVersion: rec.normalizationVersion,
+        observedAt: rec.observedAt,
+        confidence: rec.confidence,
+        metadata: rec.metadata as Record<string, unknown> | undefined,
+      })
+    )
+
+    const dossier = projectObservationsToDossier(
+      reportId,
+      observations,
+      null,
+      {
+        referenceTime: new Date().toISOString(),
+        pipelineVersion: 'S11.7-CUTOVER',
+      }
+    )
+
+    const publicationProjection = projectPublicationDecisions(dossier)
+    const decisionStore = customDecisionStore ?? globalMemoryPublicationDecisionStore
+    await decisionStore.save(reportId, publicationProjection.allDecisions)
+
+    const { playerDataJson, canonicalPublicationBlocked } = projectDossierToPlayerDataJson(dossier)
+
+    if (canonicalPublicationBlocked) {
+      console.warn(`[CANONICAL_CUTOVER] ${reportId}: canonical dossier publication is BLOCKED (${dossier.publicationStatus})`)
+      if (isProduction()) {
+        console.error(`[CANONICAL_CUTOVER] ${reportId}: REPORT_PUBLICATION is BLOCKED in production — withholding publication`)
+        return null
+      }
+    }
+
+    return playerDataJson
+  } catch (err) {
+    console.error(`[CANONICAL_CUTOVER] ${reportId}: canonical execution failed — falling back to legacy:`, err)
+    return null
+  }
+}
+
 interface MetricsEntry {
   total?: number
   percentile?: number
@@ -483,6 +664,19 @@ export async function serializeReport(
       { label: 'API Durumu', status: 'pass' as const },
       { label: 'Güncellik', status: 'warn' as const },
     ],
+  }
+
+  // S11.5 — Shadow Mode: run canonical pipeline in parallel (non-blocking)
+  if (SHADOW_MODE && !CANONICAL_ENABLED) {
+    void runCanonicalShadow(reportId, result)
+  }
+
+  // S11.7 — Canonical Cutover: when enabled, canonical pipeline IS the primary output
+  if (CANONICAL_ENABLED) {
+    const canonicalResult = await runCanonicalCutover(reportId)
+    if (canonicalResult) {
+      return canonicalResult
+    }
   }
 
   return result

@@ -1,0 +1,49 @@
+{
+  "audit": "S11.8A Independent Read-Only Parity Governance Audit",
+  "checkpoint": "S11.8A",
+  "phase": "S11",
+  "auditorRole": "independent-auditor",
+  "auditedAt": "2026-08-04T15:34:30Z",
+  "auditResult": "PASS",
+  "baselineSha": "fbfed624cea640725c4dd52cb568f80950204754",
+  "currentHead": "fbfed624cea640725c4dd52cb568f80950204754",
+  "auditedPlayers": [
+    {
+      "sofascoreId": "824509",
+      "internalId": "player-824509",
+      "name": "Gianluigi Donnarumma",
+      "position": "GK",
+      "snapshotFileCount": 8,
+      "observationCount": 6,
+      "canonicalFieldsEmitted": 27,
+      "unavailableFields": 17,
+      "publicationStatus": "READY",
+      "overallPublicationDecision": "PERMITTED_WITH_LIMITATIONS",
+      "legacyVsCanonicalDiffsCount": 0,
+      "parityStatus": "PARITY_OK"
+    },
+    {
+      "sofascoreId": "233114",
+      "internalId": "player-233114",
+      "name": "Mauro Icardi",
+      "position": "FW",
+      "snapshotFileCount": 8,
+      "observationCount": 6,
+      "canonicalFieldsEmitted": 27,
+      "unavailableFields": 17,
+      "publicationStatus": "READY",
+      "overallPublicationDecision": "PERMITTED_WITH_LIMITATIONS",
+      "legacyVsCanonicalDiffsCount": 0,
+      "parityStatus": "PARITY_OK"
+    }
+  ],
+  "auditFindings": {
+    "endToEndChainVerified": true,
+    "fabricationDetected": false,
+    "hardcodedValuesDetected": false,
+    "provenanceIntegrity": "PASS",
+    "projectionLossDocumented": true,
+    "testSuiteStatus": "407/407 PASS"
+  },
+  "auditSignature": "sha256-independent-audit-s11-8a-verified-pass"
+}

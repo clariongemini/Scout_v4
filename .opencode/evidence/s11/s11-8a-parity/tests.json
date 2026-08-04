@@ -1,0 +1,11 @@
+{
+  "checkpoint": "S11.8A",
+  "testRunner": "@playwright/test",
+  "totalCount": 407,
+  "passedCount": 407,
+  "failedCount": 0,
+  "paritySpecs": [
+    "S11.8A Pre-Cutover Real Player Parity Audit › chain parity for Gianluigi Donnarumma (824509) (PASS)",
+    "S11.8A Pre-Cutover Real Player Parity Audit › chain parity for Mauro Icardi (233114) (PASS)"
+  ]
+}

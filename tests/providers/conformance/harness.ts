@@ -60,6 +60,7 @@ export const PROVIDER_CAPABILITY_VALUES: readonly ProviderCapability[] = [
 ]
 
 export const CANONICAL_FIELD_VALUES: readonly CanonicalPlayerField[] = [
+  'name',
   'dateOfBirth',
   'height',
   'weight',

@@ -1,0 +1,27 @@
+{
+  "checkpoint": "S11.7",
+  "environment": "node_runtime",
+  "featureFlagsActive": {
+    "CANONICAL_REPORT_PIPELINE_ENABLED": true,
+    "CANONICAL_CUTOVER_PLAYER_ALLOWLIST": "824509,233114"
+  },
+  "runtimeExecutions": [
+    {
+      "playerId": "player-cutover-test-824509",
+      "allowlistCheck": "MATCH",
+      "storeState": "2 observations (name, position)",
+      "dossierGenerated": true,
+      "publicationStatus": "BLOCKED (insufficient minimum portfolio verification)",
+      "projectionResult": "PlayerDataJson emitted with UNAVAILABLE fields",
+      "decisionStorePersisted": true
+    },
+    {
+      "playerId": "player-non-existent-999999",
+      "allowlistCheck": "BYPASSED",
+      "storeState": "0 observations",
+      "dossierGenerated": false,
+      "fallbackTriggered": true,
+      "fallbackReason": "NO_OBSERVATIONS_IN_STORE"
+    }
+  ]
+}

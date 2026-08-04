@@ -1,0 +1,26 @@
+{
+  "checkpoint": "S11.7",
+  "negativeControls": [
+    {
+      "scenario": "Missing canonical observations",
+      "input": "Unrecorded playerId 'player-non-existent-999999'",
+      "expected": "runCanonicalCutover returns null",
+      "actual": "null (fallback triggered)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Player omitted from allowlist",
+      "input": "ALLOWLIST=233114, target player=824509",
+      "expected": "runCanonicalCutover returns null",
+      "actual": "null (legacy fallback triggered)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "BLOCKED report publication in production mode",
+      "input": "NODE_ENV=production, empty identity observation set",
+      "expected": "Publication blocked, returns null",
+      "actual": "null (publication withheld)",
+      "status": "PASS"
+    }
+  ]
+}

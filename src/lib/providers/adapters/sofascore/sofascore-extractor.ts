@@ -37,6 +37,7 @@ export function extractProfileFromRegistry(sofascoreId: string): ExtractedProfil
   }
 
   const fields: ExtractedField[] = [
+    { sofastKey: 'name', canonicalField: 'name', rawValue: playerInfo.name },
     { sofastKey: 'dateOfBirth', canonicalField: 'dateOfBirth', rawValue: undefined },
     { sofastKey: 'height', canonicalField: 'height', rawValue: playerInfo.height },
     { sofastKey: 'weight', canonicalField: 'weight', rawValue: playerInfo.weight },

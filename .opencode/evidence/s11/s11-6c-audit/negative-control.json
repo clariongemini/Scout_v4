@@ -1,0 +1,25 @@
+{
+  "checkpoint": "S11.6C",
+  "negativeControlCases": [
+    {
+      "case": "Unresolved identity dossier",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockingReason": "IDENTITY_UNRESOLVED",
+      "actualStatus": "BLOCKED",
+      "status": "PASS"
+    },
+    {
+      "case": "Missing position dossier",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockingReason": "POSITION_UNAVAILABLE",
+      "actualStatus": "BLOCKED",
+      "status": "PASS"
+    },
+    {
+      "case": "Missing market value",
+      "expectedFinancialValue": "N/A",
+      "expectedProjectionLossReason": "UNAVAILABLE_COERCED_TO_NA",
+      "status": "PASS"
+    }
+  ]
+}

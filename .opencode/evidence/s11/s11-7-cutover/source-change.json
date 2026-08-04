@@ -1,0 +1,31 @@
+{
+  "checkpoint": "S11.7",
+  "baselineSha": "fbfed624cea640725c4dd52cb568f80950204754",
+  "allowedPaths": [
+    "src/lib/serialize-report.ts",
+    "src/lib/providers/pipeline/observation-to-dossier.ts",
+    "src/lib/providers/pipeline/compatibility-projection.ts",
+    "src/lib/providers/pipeline/publication-projection.ts",
+    "src/lib/providers/storage/memory-observation-store.ts",
+    "src/lib/providers/storage/publication-decision-store.ts",
+    "src/lib/providers/adapters/sofascore/sofascore-extractor.ts",
+    "src/types/provider.ts",
+    "tests/providers/conformance/s11-7-cutover.spec.ts",
+    "tests/providers/conformance/s11-8a-real-player-parity.spec.ts"
+  ],
+  "forbiddenPathsViolated": [],
+  "modifiedFiles": [
+    "src/lib/serialize-report.ts",
+    "src/lib/providers/pipeline/observation-to-dossier.ts",
+    "src/lib/providers/pipeline/compatibility-projection.ts",
+    "src/lib/providers/pipeline/publication-projection.ts",
+    "src/lib/providers/storage/memory-observation-store.ts",
+    "src/lib/providers/storage/publication-decision-store.ts",
+    "src/lib/providers/adapters/sofascore/sofascore-extractor.ts",
+    "src/types/provider.ts"
+  ],
+  "newFiles": [
+    "tests/providers/conformance/s11-7-cutover.spec.ts"
+  ],
+  "scopeBudgetCompliant": true
+}

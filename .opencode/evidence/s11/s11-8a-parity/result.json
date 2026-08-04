@@ -1,0 +1,29 @@
+{
+  "checkpoint": "S11.8A",
+  "status": "PASS",
+  "summary": "Real Player Parity Audit completed for Gianluigi Donnarumma (824509) and Mauro Icardi (233114). Zero legacy vs canonical diffs (PARITY_OK).",
+  "auditedPlayers": [
+    {
+      "sofascoreId": "824509",
+      "internalId": "player-824509",
+      "name": "Gianluigi Donnarumma",
+      "position": "GK",
+      "observationCount": 6,
+      "canonicalFieldsEmittedCount": 27,
+      "unavailableFieldsCount": 17,
+      "diffsCount": 0,
+      "status": "PASS"
+    },
+    {
+      "sofascoreId": "233114",
+      "internalId": "player-233114",
+      "name": "Mauro Icardi",
+      "position": "FW",
+      "observationCount": 6,
+      "canonicalFieldsEmittedCount": 27,
+      "unavailableFieldsCount": 17,
+      "diffsCount": 0,
+      "status": "PASS"
+    }
+  ]
+}

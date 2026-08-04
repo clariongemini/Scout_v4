@@ -21,6 +21,7 @@ export type ProviderCapability =
   | 'POSITION_USAGE'
 
 export type CanonicalPlayerField =
+  | 'name'
   | 'dateOfBirth'
   | 'height'
   | 'weight'
