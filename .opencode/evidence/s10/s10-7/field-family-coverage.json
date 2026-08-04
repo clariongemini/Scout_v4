@@ -1,0 +1,3316 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-field-family-coverage",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "sourceOfTruth": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+  "rows": [
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "SOFASCORE",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "CAN_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset event coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "STATSBOMB",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset identity/team/history coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset identity/team/history coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset identity/team/history coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset identity/team/history coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "VERIFIED_AUTOMATED",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "ELIGIBLE_AUTOMATED",
+      "conflictEligibility": "CAN_CONFLICT",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Open dataset identity/team/history coverage only; independence unproven (weight 0)"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "VERIFIED_MANUAL_ONLY",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Observed fields are manual-review evidence only; automated ingestion PROHIBITED"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "FOTMOB",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "UNDERSTAT",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "PROHIBITED",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider is PROHIBITED for automated access; manual-review only"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No verified evidence for this family"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "DOCUMENTED_ONLY",
+      "evidenceStatus": "DOCUMENTED",
+      "automationEligibility": "INELIGIBLE",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Documented capability only; no live verification; cannot emit observations"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "CAPOLOGY",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "NOT_VERIFIED",
+      "evidenceStatus": "NOT_VERIFIED",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Zero repository evidence (S10.6.1); values must NOT be emitted until replayable evidence exists"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "VERIFIED_CONDITIONAL",
+      "evidenceStatus": "VERIFIED",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": []
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "MANUAL",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "NOT_AVAILABLE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "MANUAL_ONLY",
+      "conflictEligibility": "MANUAL_CONFLICT_ONLY",
+      "confidenceEligibility": "NO_INCREASE",
+      "manualReviewRequired": true,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "No evidence-backed coverage"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "OPTA",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "IDENTITY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "PHYSICAL_PROFILE",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "CURRENT_CLUB",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "POSITION",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "PERFORMANCE_AGGREGATES",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "MATCH_EVENTS",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "EXPECTED_METRICS",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "PASSING",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "DEFENDING",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "GOALKEEPING",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "TRANSFERS",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "CONTRACT",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "MARKET_VALUE",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "SALARY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "INJURY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "CAREER_HISTORY",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "LINEUP",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "TEAM",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "COMPETITION",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    },
+    {
+      "provider": "WYSCOUT",
+      "fieldFamily": "MATCH_RESULT",
+      "coverageStatus": "OUT_OF_SCOPE",
+      "evidenceStatus": "NONE",
+      "automationEligibility": "PROHIBITED",
+      "conflictEligibility": "NOT_ELIGIBLE",
+      "confidenceEligibility": "NONE",
+      "manualReviewRequired": false,
+      "sourceEvidenceRef": ".opencode/evidence/s10/s10-6-1/provider-field-coverage-matrix.json",
+      "limitations": [
+        "Provider requires permission and is not usable in the current product"
+      ]
+    }
+  ]
+}

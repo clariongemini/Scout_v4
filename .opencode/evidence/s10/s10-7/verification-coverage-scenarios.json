@@ -1,0 +1,83 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-verification-coverage-scenarios",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "scenarios": [
+    {
+      "id": "V1",
+      "sources": [
+        "SOFASCORE"
+      ],
+      "expected": "SINGLE_SOURCE_ONLY",
+      "note": "Sofascore alone"
+    },
+    {
+      "id": "V2",
+      "sources": [
+        "SOFASCORE",
+        "STATSBOMB"
+      ],
+      "family": "MATCH_EVENTS",
+      "expected": "SINGLE_SOURCE_WITH_OPEN_REFERENCE",
+      "note": "Sofascore + StatsBomb event fields, independence NOT separately proven"
+    },
+    {
+      "id": "V3",
+      "sources": [
+        "SOFASCORE",
+        "OPENFOOTBALL"
+      ],
+      "family": "IDENTITY",
+      "expected": "SINGLE_SOURCE_WITH_OPEN_REFERENCE",
+      "note": "Sofascore + OpenFootball identity/team fields, independence NOT proven"
+    },
+    {
+      "id": "V4",
+      "sources": [
+        "SOFASCORE",
+        "STATSBOMB"
+      ],
+      "family": "MATCH_EVENTS",
+      "independenceProven": true,
+      "expected": "MULTI_SOURCE_INDEPENDENT",
+      "note": "independence separately proven"
+    },
+    {
+      "id": "V5",
+      "sources": [
+        "FOTMOB",
+        "UNDERSTAT",
+        "TRANSFERMARKT",
+        "CAPOLOGY"
+      ],
+      "expected": "MANUAL_REVIEW_REQUIRED",
+      "note": "manual observations only; no automated confidence increase"
+    },
+    {
+      "id": "V6",
+      "sources": [
+        "API_FOOTBALL"
+      ],
+      "expected": "INSUFFICIENT",
+      "note": "documented-only providers contribute no observation"
+    },
+    {
+      "id": "V7",
+      "sources": [
+        "SOFASCORE",
+        "UNDERSTAT"
+      ],
+      "expected": "SINGLE_SOURCE_ONLY",
+      "note": "Understat PROHIBITED contributes nothing"
+    },
+    {
+      "id": "V8",
+      "sources": [
+        "STATSBOMB",
+        "OPENFOOTBALL"
+      ],
+      "expected": "MULTI_SOURCE_NON_INDEPENDENT",
+      "note": "two open references, independence unknown for both"
+    }
+  ]
+}

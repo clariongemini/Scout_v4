@@ -1,0 +1,37 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-manifest",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "files": [
+    {
+      "path": "provider-portfolio.json",
+      "sha256": "60b0dc4a3e925e30e8df5f91f7e93acf4910cb19d3ce7e70604f00c6e02e1474",
+      "sizeBytes": 3467
+    },
+    {
+      "path": "field-family-coverage.json",
+      "sha256": "0cb1926bd6156e47024cc4f35693286e6ebbf5adf0182cb079287a7b6af07124",
+      "sizeBytes": 125682
+    },
+    {
+      "path": "verification-coverage-scenarios.json",
+      "sha256": "06f13e12a02ccd55f7cf5b44142c0fecfe8ea92945f090e925fdb6abbbd404ae",
+      "sizeBytes": 1963
+    },
+    {
+      "path": "degraded-mode-scenarios.json",
+      "sha256": "64a75c5634682d777855839f7c38f8af4a171b61bf66f6c7d12d606938358f56",
+      "sizeBytes": 1936
+    },
+    {
+      "path": "publication-transparency.json",
+      "sha256": "600716c6a0dbe47eb2624fb1028a8b314b01d3ea6171d4a269cb38f93a0e8f46",
+      "sizeBytes": 1159
+    },
+    {
+      "path": "negative-control.json",
+      "sha256": "ba07d6fbf0e07dd26023ba0fc6ac790021286b416ebb6447bb212c4e2b441606",
+      "sizeBytes": 702
+    }
+  ]
+}

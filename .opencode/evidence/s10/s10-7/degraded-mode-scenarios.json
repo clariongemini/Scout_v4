@@ -1,0 +1,56 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-degraded-mode-scenarios",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "scenarios": [
+    {
+      "id": "D1",
+      "label": "fresh cached Sofascore",
+      "primaryStatus": "FRESH",
+      "expected": "normal operation",
+      "note": "fresh observations usable within freshness policy"
+    },
+    {
+      "id": "D2",
+      "label": "stale cached Sofascore",
+      "primaryStatus": "STALE",
+      "expected": "previous stored observations only when freshness policy allows; never fabricate current performance; stale fields remain STALE"
+    },
+    {
+      "id": "D3",
+      "label": "Sofascore unavailable + StatsBomb event reference",
+      "primaryStatus": "UNAVAILABLE",
+      "expected": "StatsBomb may supply only covered historical event fields"
+    },
+    {
+      "id": "D4",
+      "label": "Sofascore unavailable + OpenFootball identity reference",
+      "primaryStatus": "UNAVAILABLE",
+      "expected": "OpenFootball may supply only supported identity/team/history fields"
+    },
+    {
+      "id": "D5",
+      "label": "Sofascore unavailable + no usable broad source",
+      "primaryStatus": "UNAVAILABLE",
+      "expected": "unsupported fields become UNAVAILABLE; missing mandatory field families may block publication"
+    },
+    {
+      "id": "D6",
+      "label": "financial data missing",
+      "primaryStatus": "FRESH",
+      "expected": "financial fields UNAVAILABLE (not zero); no inferred market value / transfer fee / salary"
+    },
+    {
+      "id": "D7",
+      "label": "manual cited transfer/contract reference",
+      "primaryStatus": "FRESH",
+      "expected": "manual cited reference usable with citation; does not increase automated confidence"
+    },
+    {
+      "id": "D8",
+      "label": "prohibited provider invocation attempt",
+      "primaryStatus": "FRESH",
+      "expected": "attempt recorded as prohibitedSourceAttempts; provider not invoked"
+    }
+  ]
+}

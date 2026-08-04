@@ -1,0 +1,136 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-provider-portfolio",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "roles": [
+    {
+      "provider": "SOFASCORE",
+      "role": "PRIMARY_BROAD_PROVIDER",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "STATSBOMB",
+      "role": "OPEN_EVENT_REFERENCE",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "OPENFOOTBALL",
+      "role": "OPEN_IDENTITY_REFERENCE",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "FOTMOB",
+      "role": "MANUAL_REVIEW_REFERENCE",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "UNDERSTAT",
+      "role": "MANUAL_REVIEW_REFERENCE",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "TRANSFERMARKT",
+      "role": "MANUAL_REVIEW_REFERENCE",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "CAPOLOGY",
+      "role": "MANUAL_REVIEW_REFERENCE",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "API_FOOTBALL",
+      "role": "DEFERRED_CREDENTIAL_PROVIDER",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "FOOTBALL_DATA_ORG",
+      "role": "DOCUMENTED_INACTIVE_PROVIDER",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "OPTA",
+      "role": "DISABLED",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    },
+    {
+      "provider": "WYSCOUT",
+      "role": "DISABLED",
+      "reason": "Derived from S10.6.1 coverage evidence; roles do not override the S10.1 compliance gate"
+    }
+  ],
+  "eligibility": {
+    "SOFASCORE": [
+      "ELIGIBLE_AUTOMATED",
+      "CAN_CONFLICT",
+      "CAN_INCREASE",
+      false
+    ],
+    "STATSBOMB": [
+      "ELIGIBLE_AUTOMATED",
+      "CAN_CONFLICT",
+      "NO_INCREASE",
+      false
+    ],
+    "OPENFOOTBALL": [
+      "ELIGIBLE_AUTOMATED",
+      "CAN_CONFLICT",
+      "NO_INCREASE",
+      false
+    ],
+    "FOTMOB": [
+      "PROHIBITED",
+      "NOT_ELIGIBLE",
+      "NO_INCREASE",
+      true
+    ],
+    "UNDERSTAT": [
+      "PROHIBITED",
+      "NOT_ELIGIBLE",
+      "NO_INCREASE",
+      true
+    ],
+    "TRANSFERMARKT": [
+      "PROHIBITED",
+      "MANUAL_CONFLICT_ONLY",
+      "NO_INCREASE",
+      true
+    ],
+    "CAPOLOGY": [
+      "PROHIBITED",
+      "MANUAL_CONFLICT_ONLY",
+      "NO_INCREASE",
+      true
+    ],
+    "API_FOOTBALL": [
+      "INELIGIBLE",
+      "NOT_ELIGIBLE",
+      "NONE",
+      false
+    ],
+    "FOOTBALL_DATA_ORG": [
+      "INELIGIBLE",
+      "NOT_ELIGIBLE",
+      "NONE",
+      false
+    ],
+    "OPTA": [
+      "PROHIBITED",
+      "NOT_ELIGIBLE",
+      "NONE",
+      false
+    ],
+    "WYSCOUT": [
+      "PROHIBITED",
+      "NOT_ELIGIBLE",
+      "NONE",
+      false
+    ],
+    "MANUAL": [
+      "MANUAL_ONLY",
+      "MANUAL_CONFLICT_ONLY",
+      "NO_INCREASE",
+      true
+    ]
+  }
+}

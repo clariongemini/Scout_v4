@@ -1,0 +1,16 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-negative-control",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "fixture": {
+    "description": "Deliberately incorrect portfolio: FotMob automated, Capology verified salary coverage, Sofascore+unknown treated as independent.",
+    "fotmobAutomation": "ELIGIBLE_AUTOMATED (WRONG: must be PROHIBITED)",
+    "capologySalaryCoverage": "VERIFIED_AUTOMATED (WRONG: must be NOT_VERIFIED)",
+    "sofascorePlusUnknownIndependent": true
+  },
+  "expectedRejections": [
+    "fotmob automation must remain PROHIBITED",
+    "capology salary coverage must remain NOT_VERIFIED (zero evidence)",
+    "unknown independence group cannot count as an independent source"
+  ]
+}

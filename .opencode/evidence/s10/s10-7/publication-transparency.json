@@ -1,0 +1,20 @@
+{
+  "suite": "S10",
+  "chainStage": "s10-7-publication-transparency",
+  "generatedAt": "2026-08-03T00:00:00.000Z",
+  "model": {
+    "verificationCoverageByFieldFamily": "map of field family -> VerificationCoverage",
+    "automatedSourceCount": "number of automated-eligible sources used",
+    "independentSourceCount": "number of independently proven sources used",
+    "openReferenceSourceCount": "number of open-reference sources used",
+    "manualReviewSourceCount": "number of manual-review sources used",
+    "unavailableFieldFamilies": "families with no usable observation",
+    "staleFieldFamilies": "families with stale data beyond freshness policy",
+    "documentedOnlyFieldFamilies": "families only covered by documented-only providers",
+    "prohibitedSourceAttempts": "recorded prohibited provider invocation attempts",
+    "publicationLimitations": "explicit limitations carried to the consumer",
+    "publicationStatus": "READY | BLOCKED | WITH_LIMITATIONS",
+    "blockingReasons": "reasons that block publication"
+  },
+  "rule": "A report must never be labelled multi-source verified merely because multiple providers exist in the registry."
+}
